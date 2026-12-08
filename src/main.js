@@ -5,6 +5,7 @@ import { fillStats, fillLegends, fillStepAds } from './story/content.js';
 import { setupReleases } from './story/releases.js';
 import { setupNotes } from './story/notes.js';
 import { setupAds } from './story/ads.js';
+import { setupShelf } from './story/shelf.js';
 import { setupScrolly } from './story/scrolly.js';
 import { setupNotesExplorer } from './explore/notesExplorer.js';
 import { setupAdsExplorer } from './explore/adsExplorer.js';
@@ -24,6 +25,7 @@ async function init() {
     releases: setupReleases(data),
     notes: setupNotes(data),
     ads: setupAds(data, modal.open),
+    shelf: setupShelf(data),
   };
   setupScrolly(chapters);
 

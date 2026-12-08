@@ -11,10 +11,10 @@ const get = (name) => fetch(`${base}data/${name}`).then((r) => {
 });
 
 export async function loadData() {
-  const [meta, eras, milestones, categories, releases, notes, categoryShare, ads] = await Promise.all(
-    ['meta', 'eras', 'milestones', 'categories', 'releases', 'notes', 'category-share', 'ads'].map((n) => get(`${n}.json`))
+  const [meta, eras, milestones, categories, releases, notes, categoryShare, ads, shelf] = await Promise.all(
+    ['meta', 'eras', 'milestones', 'categories', 'releases', 'notes', 'category-share', 'ads', 'shelf'].map((n) => get(`${n}.json`))
   );
-  return { meta, eras, milestones, categories, releases, notes, categoryShare, ads };
+  return { meta, eras, milestones, categories, releases, notes, categoryShare, ads, shelf };
 }
 
 const GI = { women: 0, men: 1, unisex: 2 };

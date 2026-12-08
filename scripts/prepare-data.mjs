@@ -157,6 +157,32 @@ const categoryShare = Object.entries(catByDecade)
   .sort((a, b) => a.decade - b.decade);
 write('category-share.json', categoryShare);
 
+// ---------- today's shelf: popular recent perfumes, by label and by scent ----------
+// Scent families for the "brand shelf", built from each perfume's strongest
+// Fragrantica accord (GUESS: a simple grouping, not an industry standard).
+const SCENT_FAMILY = {
+  Floral: ['floral', 'white floral', 'rose', 'iris', 'yellow floral', 'tuberose', 'violet'],
+  Fresh: ['citrus', 'aromatic', 'green', 'marine', 'fresh spicy', 'lavender', 'herbal', 'aldehydic', 'soapy', 'fresh', 'ozonic', 'aquatic'],
+  Woody: ['woody', 'oud', 'patchouli', 'leather', 'tobacco', 'earthy', 'mossy', 'smoky'],
+  'Warm & spicy': ['warm spicy', 'amber', 'soft spicy', 'balsamic', 'cinnamon'],
+  Gourmand: ['vanilla', 'sweet', 'caramel', 'almond', 'honey', 'coconut', 'cherry', 'lactonic', 'coffee', 'chocolate', 'cacao'],
+  Fruity: ['fruity', 'tropical'],
+  'Musk & powder': ['musky', 'powdery', 'animalic'],
+};
+const familyOfAccord = (a) => Object.keys(SCENT_FAMILY).find((f) => SCENT_FAMILY[f].includes(a)) || 'Fresh';
+const PER_LABEL = 16;
+const recent = perfumes.filter((p) => p.Year >= 2010 && p.mainaccords?.length && GENDERS.includes(p.Gender))
+  .sort((a, b) => (b['Rating Count'] || 0) - (a['Rating Count'] || 0));
+const shelfItem = (p, extra = {}) => ({
+  name: titleCase(p.Perfume), brand: titleCase(p.Brand), year: Math.floor(p.Year), label: p.Gender,
+  accord: p.mainaccords[0], family: familyOfAccord(p.mainaccords[0]), ratings: p['Rating Count'], ...extra,
+});
+const shelf = GENDERS.flatMap((g) => recent.filter((p) => p.Gender === g).slice(0, PER_LABEL).map((p) => shelfItem(p)));
+const ckOne = perfumes.find((p) => p.Perfume === 'ck-one' && p.Brand === 'calvin-klein');
+if (ckOne) shelf.push(shelfItem(ckOne, { name: 'CK One', highlight: 'ck-one' }));
+notes.push(`Today's shelf uses the ${PER_LABEL} most-rated perfumes released since 2010 for each label (plus CK One). Scent families group each perfume's strongest accord into ${Object.keys(SCENT_FAMILY).length} families (GUESS).`);
+write('shelf.json', { families: Object.keys(SCENT_FAMILY), items: shelf });
+
 // ---------- ads ----------
 const ads = read(legacy('ad', 'ad_analysis.json'));
 const SUGGEST = { neutral: 'neutral', suggestive: 'suggestive', intimate: 'intimate', subtle: 'suggestive', humorous: 'neutral', playful: 'neutral', confident: 'neutral' };
