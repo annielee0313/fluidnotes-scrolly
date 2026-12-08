@@ -17,25 +17,37 @@
   <header class="hero">
     <div class="hero__stage">
       <!-- three.js canvas is inserted here (src/intro/heroScene.js) -->
-      <div class="hero__intro">
-        <p class="kicker">Fluidnotes</p>
-        <h1>Gender and fragrance are socially constructed, and both are fluid.</h1>
-        <p class="dek">What smells “feminine” or “masculine” isn’t chemistry. It’s culture, time and storytelling, and it changes just like our ideas of gender.</p>
-        <div class="stats">
-          <div class="stat"><strong data-stat="releasesTotal">–</strong><span>perfume releases since 1900</span></div>
-          <div class="stat"><strong data-stat="perfumes">–</strong><span>perfumes with full note lists</span></div>
-          <div class="stat"><strong data-stat="ads">–</strong><span>perfume ads, 1890–2025</span></div>
-          <div class="stat"><strong data-stat="milestones">–</strong><span>gender milestones</span></div>
+      <div class="hero__cover">
+        <div class="hero__bar hero__bar--top">
+          <span class="hero__mark">Fluidnotes</span>
+          <span class="hero__meta"><span data-stat="ads">231</span> perfume ads · 1890–2025</span>
+        </div>
+        <div class="hero__bottom">
+          <div class="hero__year" data-bind="hero-year" aria-hidden="true">1890</div>
+          <h1 class="hero__title">Fluidnotes</h1>
+          <p class="hero__sub">A century of gender, told through perfume</p>
+          <div class="hero__progress" aria-hidden="true"><span></span></div>
+          <div class="hero__actions">
+            <span class="hero__hint">Scroll to travel through time · click any ad</span>
+            <button type="button" class="hero__enter" data-action="enter">Enter the story ↓</button>
+          </div>
+          <ul class="legend hero__legend" data-legend="gender"></ul>
         </div>
       </div>
-      <div class="hero__time" aria-hidden="true">
-        <span class="hero__year" data-bind="hero-year">1890</span>
-        <ul class="legend" data-legend="gender"></ul>
-        <span class="hero__hint">Every ad in the archive, oldest first. Frame colour shows who the perfume targets. Click one to open it.</span>
-      </div>
-      <p class="scroll-cue">Scroll to travel through time ↓</p>
     </div>
   </header>
+
+  <section class="lede prose" id="lede">
+    <p class="kicker">Fluidnotes</p>
+    <h2 class="lede__title">Gender and fragrance are socially constructed, and both are fluid.</h2>
+    <p class="dek">What smells “feminine” or “masculine” isn’t chemistry. It’s culture, time and storytelling, and it changes just like our ideas of gender.</p>
+    <div class="stats">
+      <div class="stat"><strong data-stat="releasesTotal">–</strong><span>perfume releases since 1900</span></div>
+      <div class="stat"><strong data-stat="perfumes">–</strong><span>perfumes with full note lists</span></div>
+      <div class="stat"><strong data-stat="ads">–</strong><span>perfume ads, 1890–2025</span></div>
+      <div class="stat"><strong data-stat="milestones">–</strong><span>gender milestones</span></div>
+    </div>
+  </section>
 
   <!-- ===================== CHAPTER 1: RELEASES ===================== -->
   <section class="chapter-intro prose" id="releases">
