@@ -7,6 +7,7 @@ import { setupNotes } from './story/notes.js';
 import { setupAds } from './story/ads.js';
 import { setupShelf } from './story/shelf.js';
 import { setupScrolly } from './story/scrolly.js';
+import { createRail } from './story/rail.js';
 import { setupNotesExplorer } from './explore/notesExplorer.js';
 import { setupAdsExplorer } from './explore/adsExplorer.js';
 import { setupAdModal } from './explore/adModal.js';
@@ -27,7 +28,7 @@ async function init() {
     ads: setupAds(data, modal.open),
     shelf: setupShelf(data),
   };
-  setupScrolly(chapters);
+  setupScrolly(chapters, createRail(data));
 
   setupNotesExplorer(data);
   setupAdsExplorer(data, modal.open);

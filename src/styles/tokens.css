@@ -26,6 +26,11 @@
   --color-series-2: #7a7a7a;
   --color-series-3: #b5b5b5;
 
+  /* ---- History rail: the two tracks ---- */
+  --color-rail-gender: #1a1a1a;
+  --color-rail-fragrance: #9a9a9a;
+  --rail-h: 64px;                 /* height of the pinned history strip */
+
   /* ---- Data colours: regions (Today's shelf survey) ---- */
   --color-region-west: #2b2b2b;
   --color-region-east-asia: #8c8c8c;

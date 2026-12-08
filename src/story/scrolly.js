@@ -2,7 +2,7 @@
 // A chapter controller is { onStep(stepEl, index, direction) }.
 import scrollama from 'scrollama';
 
-export function setupScrolly(chapters) {
+export function setupScrolly(chapters, rail) {
   const scrollers = [];
   document.querySelectorAll('.scrolly').forEach((section) => {
     const chapter = chapters[section.dataset.chapter];
@@ -14,6 +14,7 @@ export function setupScrolly(chapters) {
       .onStepEnter(({ element, index, direction }) => {
         steps.forEach((s) => s.classList.toggle('is-active', s === element));
         chapter.onStep(element, index, direction);
+        rail?.onStep(element, section);
       });
     scrollers.push(scroller);
     // show the first state before the reader reaches the first step
