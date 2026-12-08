@@ -243,21 +243,16 @@
       </div>
       <div class="panels">
         <div class="panel-view chart" data-view="shelf"></div>
-        <div class="panel-view chart" data-view="sites">
-          <div class="placeholder" role="note">
-            <strong>Retailer survey chart</strong>
-            <span>How 39 retailer and brand sites sort fragrance. Waiting for the research dataset.</span>
-          </div>
-        </div>
+        <div class="panel-view chart" data-view="sites"></div>
       </div>
-      <figcaption class="figure__note">Bottles: the 16 most-rated perfumes released since 2010 for each label on Fragrantica, plus CK One. Colour shows the label each is sold under.</figcaption>
+      <ul class="legend" data-legend="region" style="margin-top: var(--space-2)"></ul>
+      <figcaption class="figure__note" data-bind="shelf-note"></figcaption>
     </figure>
 
     <div class="scrolly__steps">
       <div class="step" data-view="shelf" data-mode="label">
         <div class="step__card">
-          <p>Walk into a department store or open a retailer’s site, almost anywhere in the world, and fragrance is still shelved the old way: for women, for men, and a smaller section for unisex.</p>
-          <p><span class="guess">Check</span> Wording to confirm against the retailer survey.</p>
+          <p>Walk into a store or open a retailer’s site, in the US, Europe or Asia, and fragrance is still shelved the old way: for women, for men, and often a third box for unisex.</p>
         </div>
       </div>
       <div class="step" data-view="shelf" data-mode="scent">
@@ -267,12 +262,24 @@
       </div>
       <div class="step" data-view="shelf" data-mode="label" data-highlight="ck-one" data-move-to="women">
         <div class="step__card">
-          <p>Big houses sit in between: they keep the gender split and make only their premium lines genderless. And one irony: CK One, launched in 1994 “for a man or a woman”, sits in Calvin Klein’s women’s section.</p>
+          <p>One irony: CK One, launched in 1994 “for a man or a woman”, is filed under women on Calvin Klein’s own site today.</p>
         </div>
       </div>
-      <div class="step" data-view="sites">
+      <div class="step" data-view="sites" data-hi-group="retailer">
         <div class="step__card">
-          <p>Across the 39 sites we checked, … <span class="guess">Data coming</span></p>
+          <p>We checked how <span data-stat="sites:all"></span> fragrance shops and brand sites sort their menus. Of the <span data-stat="sites:retailer:checked"></span> retailers we could confirm, <mark><span data-stat="sites:retailer:gendered"></span> sort by gender</mark>, from Sephora’s “Unisex / Genderless” to Douglas’s “Damendüfte” and Watsons Taiwan’s 中性香水. Unisex became a third box, not the end of the boxes.</p>
+          <p>At SOGO Taiwan, Isetan and @cosme, only men get a box of their own. Women are the default.</p>
+        </div>
+      </div>
+      <div class="step" data-view="sites" data-hi-group="niche">
+        <div class="step__card">
+          <p>Every niche and lifestyle brand we checked has dropped gender from its menu. Jo Malone, Margiela and Tom Ford keep “for her” and “for him” only for gifts.</p>
+        </div>
+      </div>
+      <div class="step" data-view="sites" data-hi-group="heritage" data-hi-nav="yes">
+        <div class="step__card">
+          <p>Heritage houses keep the split in every region: Chanel, Dior, Gucci, YSL. Their genderless scents are the premium lines, like Les Exclusifs de Chanel and Dior’s La Collection Privée. <mark>Genderless costs more.</mark></p>
+          <p>Where brands control the shelf, the label went away. On the shared shelf, it stays.</p>
         </div>
       </div>
     </div>

@@ -27,6 +27,14 @@ export function fillStats(data) {
         if (n) for (const [y, arr] of Object.entries(n.years)) if (+y >= +s && +y <= +e) hit += arr[gi];
         return all ? pct(hit / all) : '–';
       }
+      case 'sites': { // sites:all | sites:retailer:checked | sites:retailer:gendered
+        const list = data.shelfSites || [];
+        if (args[0] === 'all') return String(list.length);
+        const g = list.filter((x) => x.group === args[0]);
+        if (args[1] === 'checked') return String(g.filter((x) => x.nav !== 'unverified').length);
+        if (args[1] === 'gendered') return String(g.filter((x) => x.nav === 'yes' || x.nav === 'coded').length);
+        return String(g.length);
+      }
       case 'gap': { // gap:A:B:DECADE → difference in note-family mix
         const row = familyGap(data.categoryShare, args[0], args[1]).find((r) => r.x === +args[2]);
         return row && row.y != null ? pct(row.y) : '–';
@@ -44,6 +52,10 @@ export function fillLegends(data) {
   });
   document.querySelectorAll('[data-legend="subject"]').forEach((ul) => {
     ul.innerHTML = SUBJECTS.map((s) => item(`--color-subject-${s}`, SUBJECT_LABEL[s])).join('');
+  });
+  document.querySelectorAll('[data-legend="region"]').forEach((ul) => {
+    ul.innerHTML = [['West', 'west'], ['East Asia', 'east-asia'], ['Southeast Asia', 'se-asia']]
+      .map(([label, k]) => `<li><span class="swatch" style="background:var(--color-region-${k});border-radius:50%"></span>${label}</li>`).join('');
   });
   document.querySelectorAll('[data-legend="category"]').forEach((ul) => {
     ul.innerHTML = data.categories.map((c) => item(`--cat-${c.name.toLowerCase()}`, c.name)).join('');

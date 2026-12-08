@@ -26,6 +26,11 @@
   --color-series-2: #7a7a7a;
   --color-series-3: #b5b5b5;
 
+  /* ---- Data colours: regions (Today's shelf survey) ---- */
+  --color-region-west: #2b2b2b;
+  --color-region-east-asia: #8c8c8c;
+  --color-region-se-asia: #c9c9c9;
+
   /* ---- Data colours: who appears in an ad ---- */
   --color-subject-women: var(--color-women);
   --color-subject-men: var(--color-men);

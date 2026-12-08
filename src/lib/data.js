@@ -14,7 +14,8 @@ export async function loadData() {
   const [meta, eras, milestones, categories, releases, notes, categoryShare, ads, shelf] = await Promise.all(
     ['meta', 'eras', 'milestones', 'categories', 'releases', 'notes', 'category-share', 'ads', 'shelf'].map((n) => get(`${n}.json`))
   );
-  return { meta, eras, milestones, categories, releases, notes, categoryShare, ads, shelf };
+  const shelfSites = await get('shelf-sites.json').catch(() => []);
+  return { meta, eras, milestones, categories, releases, notes, categoryShare, ads, shelf, shelfSites };
 }
 
 const GI = { women: 0, men: 1, unisex: 2 };

@@ -183,6 +183,52 @@ if (ckOne) shelf.push(shelfItem(ckOne, { name: 'CK One', highlight: 'ck-one' }))
 notes.push(`Today's shelf uses the ${PER_LABEL} most-rated perfumes released since 2010 for each label (plus CK One). Scent families group each perfume's strongest accord into ${Object.keys(SCENT_FAMILY).length} families (GUESS).`);
 write('shelf.json', { families: Object.keys(SCENT_FAMILY), items: shelf });
 
+// ---------- today's shelf: how 57 retailer and brand sites sort fragrance ----------
+// Source: data/todays_shelf_fragrance_nav_2026-12.csv (research snapshot, 8 Dec 2026;
+// column definitions in data/todays_shelf_README.md).
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') q = false;
+      else field += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); field = '';
+      if (row.some((c) => c !== '')) rows.push(row);
+      row = [];
+    } else field += ch;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const [head, ...body] = rows;
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+}
+const sitesCsv = path.join(root, 'data', 'todays_shelf_fragrance_nav_2026-12.csv');
+if (fs.existsSync(sitesCsv)) {
+  const NICHE = ['niche-luxury', 'niche-lifestyle', 'designer-niche', 'DTC beauty'];
+  const sites = parseCsv(fs.readFileSync(sitesCsv, 'utf8')).map((r) => ({
+    site: r.site,
+    group: r.type === 'retailer' ? 'retailer' : NICHE.includes(r.segment) ? 'niche' : 'heritage',
+    segment: r.segment,
+    region: r.region,
+    country: r.country,
+    nav: r.gender_nav,
+    unisex: r.unisex_bucket,
+    labels: r.labels_original,
+    labelsEn: r.labels_english,
+    confidence: r.confidence,
+    note: r.notes,
+    url: r.source_url,
+  }));
+  notes.push(`Today's shelf survey: ${sites.length} retailer and brand sites checked on 8 Dec 2026 (data/todays_shelf_fragrance_nav_2026-12.csv). Brands are grouped as niche (niche, lifestyle, DTC, Margiela Replica) or heritage & designer (couture, fashion, designer, Shiseido). Regional versions of the same brand count as separate sites.`);
+  write('shelf-sites.json', sites);
+}
+
 // ---------- ads ----------
 const ads = read(legacy('ad', 'ad_analysis.json'));
 const SUGGEST = { neutral: 'neutral', suggestive: 'suggestive', intimate: 'intimate', subtle: 'suggestive', humorous: 'neutral', playful: 'neutral', confident: 'neutral' };
