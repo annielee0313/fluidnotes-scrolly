@@ -26,7 +26,7 @@ npm run build          # static site in dist/, works from any sub-path
 | `src/intro/` | The three.js homepage: every ad on a turning spiral, oldest first; scrolling travels down it through time. |
 | `src/charts/` | Reusable D3 charts: `timeline.js` (releases: counts area → share lines, year readout), `noteBars.js` (top-10 notes), `lineChart.js` (note trends, label gap), `dotPlot.js` (how gendered each note is), `adUnits.js` (one square per ad), `emotionButterfly.js` (emotions, women vs men), `noteTrend.js` (one note over time). |
 | `src/story/` | One controller per chapter, mapping step attributes to chart states. |
-| `src/explore/` | The free-exploration section: notes explorer, ad treemap + emotions + gallery, ad detail modal. |
+| `src/explore/` | The free-exploration section: notes explorer, ad squares with filters + emotion comparison, ad detail modal. |
 | `scripts/prepare-data.mjs` | Cleans and compacts the thesis data. Every cleaning decision is written to `public/data/meta.json` and shown in the site's "About the data" footer. |
 
 ## Story structure (from the thesis presentation script)
