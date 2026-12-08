@@ -23,7 +23,7 @@ npm run build          # static site in dist/, works from any sub-path
 | `index.html` | The story text, step by step. Each `.step`'s `data-*` attributes drive its chart. Numbers in `<span data-stat="…">` are computed from the data at load. |
 | `src/styles/tokens.css` | **All design decisions**: colours (incl. gender, ad-subject and note-family colours used by the charts), fonts, type scale, spacing, motion. Restyle here. |
 | `src/styles/base.css` | Layout and components, built only from tokens. |
-| `src/intro/` | The three.js homepage: every ad on a turning spiral, oldest first; scrolling travels down it through time. |
+| `src/intro/` | The cover: the FLUID / NOTES letters drift into place (`logo.js`, one svg per letter), then every ad appears in a three.js grid that scrolls sideways through time (`heroScene.js`), with stacked release bars at the bottom as the scroll indicator (`yearBars.js`). |
 | `src/charts/` | Reusable D3 charts: `timeline.js` (releases: counts area → share lines, year readout), `noteBars.js` (top-10 notes), `lineChart.js` (note trends, label gap), `dotPlot.js` (how gendered each note is), `adUnits.js` (one square per ad), `emotionButterfly.js` (emotions, women vs men), `noteTrend.js` (one note over time). |
 | `src/story/` | One controller per chapter, mapping step attributes to chart states. |
 | `src/explore/` | The free-exploration section: notes explorer, ad squares with filters + emotion comparison, ad detail modal. |
@@ -31,7 +31,7 @@ npm run build          # static site in dist/, works from any sub-path
 
 ## Story structure (from the thesis presentation script)
 
-0. **Intro**: three.js spiral of all 231 ads; scroll travels from 1890 to today.
+0. **Cover**: the wordmark assembles, then all 231 ads; scroll travels from 1890 to today while the release bars fill in by gender.
 1. **A century of “for her” and “for him”**: release counts, then shares as three lines (2015 crossover, 50% line), milestones, year readout.
 2. **What a “feminine” scent is made of**: 1900s top-10 notes → leather/oakmoss/vetiver trend lines (with *Tigress*, Chanel No. 19) → the women/men note-family gap (“the labels changed faster than the scents”) → today’s dot plot.
 3. **Who is in the picture?**: one square per ad, regrouped by era: who the ad targets vs. who appears (Old Spice, CK One, today).

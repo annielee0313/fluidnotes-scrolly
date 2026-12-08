@@ -4,7 +4,7 @@
 // squeeze towards the edges. Motion is eased twice, so it starts and settles
 // softly, and fast scrolling makes the lens bulge and the rows ripple a little.
 // At the end of the cover the camera pushes in and the article begins.
-// No frames: each poster has its top-right corner folded over, and the back
+// No frames: each poster has its bottom-right corner folded over, and the back
 // of the poster is the colour of who the perfume targets (women / men / unisex
 // tokens). Hovering folds the corner further; clicking flips the poster over
 // to show its details on the back; clicking the back opens the full ad.
@@ -17,6 +17,8 @@ const FOV = 35;
 const LENS = 1.6;         // lens strength: higher = bigger centre, tighter edges
 const FOLD = 0.24;         // folded corner size, as a share of card width
 const FOLD_HOVER = 0.42;
+// each row slides sideways by its own share of a column, so posters don't line up in columns
+const ROW_SHIFT = [0, 0.55, 0.2, 0.75, 0.4, 0.9];
 
 // poster front: the ad image with its folded corner cut away
 const imgVert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
@@ -24,7 +26,7 @@ const imgFrag = `
   uniform sampler2D uMap; uniform float uHasMap; uniform float uOpacity; uniform vec2 uSize; uniform float uFold;
   varying vec2 vUv;
   void main(){
-    if ((1.0 - vUv.x) * uSize.x + (1.0 - vUv.y) * uSize.y < uFold) discard;
+    if ((1.0 - vUv.x) * uSize.x + vUv.y * uSize.y < uFold) discard;
     vec4 c = uHasMap > 0.5 ? texture2D(uMap, vUv) : vec4(0.93, 0.93, 0.93, 1.0);
     gl_FragColor = vec4(c.rgb, uOpacity);
     #include <colorspace_fragment>
@@ -32,6 +34,7 @@ const imgFrag = `
 
 // the folded-over flap: a right triangle whose right angle sits at (-1,-1),
 // scaled by the fold size and pinned to the card's top-right corner
+// (flipped vertically below, so it sits in the bottom-right corner)
 const flapGeo = new THREE.BufferGeometry();
 flapGeo.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, -1, -1, 0, 0, -1, 0], 3));
 
@@ -86,6 +89,10 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
   const loader = new THREE.TextureLoader();
   const geo = new THREE.PlaneGeometry(1, 1);
   const rand = mulberry32(7); // stable "hand-placed" jitter
+  // resolves once every thumbnail has loaded (or failed), so the intro can wait for it
+  let pending = sorted.length, settleAll;
+  const loaded = new Promise((res) => { settleAll = res; });
+  const settle = () => { if (--pending <= 0) settleAll(); };
   const cards = sorted.map((ad) => {
     const color = token(`--color-${ad.target}`) || '#999';
     const imgMat = new THREE.ShaderMaterial({
@@ -106,8 +113,9 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
     loader.load(asset(ad.thumb), (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       imgMat.uniforms.uMap.value = tex; imgMat.uniforms.uHasMap.value = 1;
-    });
-    const card = { ad, color, holder, flipper, img, flap, back, jitterX: rand() - 0.5, jitterY: rand() - 0.5, scale: 0.85 + rand() * 0.3, hover: 0, flip: 0, flipped: false, backReady: false };
+      settle();
+    }, undefined, settle);
+    const card = { ad, color, holder, flipper, img, flap, back, jitterX: rand() - 0.5, jitterY: rand() - 0.5, scale: 0.85 + rand() * 0.3, hover: 0, flip: 0, flipped: false, backReady: false, revealDelay: Math.random() * 1.6 };
     img.userData = { card }; back.userData = { card };
     return card;
   });
@@ -123,12 +131,12 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
     const visW = visH * camera.aspect;
     const narrow = width < 600;
     const rows = narrow ? 6 : 5;
-    const gridH = visH * (narrow ? 0.52 : 0.58);      // grid fills the top of the screen, title below
+    const gridH = visH * (narrow ? 0.74 : 0.8);       // grid fills the screen above the year bars
     const cellH = gridH / rows;
     const cardH = cellH * 0.62;
     const colW = cellH * (narrow ? 0.9 : 0.95);
     const cols = Math.ceil(cards.length / rows);
-    L = { visW, visH, rows, cellH, cardH, colW, cols, gridW: cols * colW, top: visH / 2 - visH * 0.06, gridH };
+    L = { visW, visH, rows, cellH, cardH, colW, cols, gridW: cols * colW, top: visH / 2 - visH * 0.04, gridH };
   }
 
   // eased twice: p1 follows the scroll, p2 follows p1, so motion eases in and out
@@ -137,12 +145,14 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
   let ripple = 0;                 // grows with scroll speed, relaxes back to 0
   const pointer = new THREE.Vector2(), smoothPointer = new THREE.Vector2();
   let hovered = null, running = true, lastYear = null;
+  let revealAt = Infinity;        // clock time the cards start appearing
+  let clear = null;               // screen box kept free for the title, in -1..1 units
   const raycaster = new THREE.Raycaster();
   const imgs = cards.flatMap((c) => [c.img, c.back]);
   function pick(ev) {
     const r = renderer.domElement.getBoundingClientRect();
     raycaster.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), camera);
-    const hit = raycaster.intersectObjects(imgs, false)[0];
+    const hit = raycaster.intersectObjects(imgs, false).find((h) => h.object.userData.card.alpha > 0.5);
     return hit ? hit.object : null;
   }
   stage.addEventListener('pointermove', (ev) => {
@@ -193,7 +203,7 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
     for (let i = 0; i < cards.length; i++) {
       const c = cards[i];
       const col = Math.floor(i / L.rows), row = i % L.rows;
-      const flatX = col * L.colW - offset + c.jitterX * L.colW * 0.22;
+      const flatX = (col + ROW_SHIFT[row % ROW_SHIFT.length]) * L.colW - offset + c.jitterX * L.colW * 0.4;
       const u = flatX / half;                          // -1..1 across the screen
       // convex lens (barrel): x is squeezed towards the edges, never past them
       const x = (half * 1.06 * Math.tanh(lens * u)) / norm;
@@ -216,8 +226,8 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
       const fold = w * (FOLD + (FOLD_HOVER - FOLD) * c.hover);
       const un = c.img.material.uniforms;
       un.uSize.value.set(w, h); un.uFold.value = fold;
-      c.flap.position.set(w / 2, h / 2, 0.003);
-      c.flap.scale.set(fold, fold, 1);
+      c.flap.position.set(w / 2, -h / 2, 0.003);
+      c.flap.scale.set(fold, -fold, 1);
       // ease in and out of the flip, with a little lift at the halfway point
       const e = c.flip * c.flip * (3 - 2 * c.flip);
       c.flipper.rotation.y = e * Math.PI;
@@ -225,7 +235,20 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
       if (c.flip > 0.01) c.holder.rotation.y *= 1 - e;
       // fade cards that are squeezed into the very edges, and everything as we "go in"
       const edge = THREE.MathUtils.clamp((2.3 - Math.abs(u)) / 0.7, 0, 1);
-      const a = edge * (1 - enter);
+      // intro: each card fades and drifts forward at its own moment
+      const r = THREE.MathUtils.clamp((time - revealAt - c.revealDelay) / 1.1, 0, 1);
+      const rv = r * r * (3 - 2 * r);
+      c.holder.position.z -= (1 - rv) * 1.5;
+      // cards fade out while they pass behind the title and subhead
+      let behind = 1;
+      if (clear) {
+        const ox = Math.abs(x / half - clear.x) - clear.w - w / (2 * half);
+        const oy = Math.abs(y / (L.visH / 2) - clear.y) - clear.h - h / L.visH;
+        const t = THREE.MathUtils.clamp(Math.max(ox, oy) / 0.12 + 1, 0, 1);
+        behind = 0.06 + 0.94 * t * t * (3 - 2 * t);
+      }
+      const a = edge * (1 - enter) * rv * behind;
+      c.alpha = a;
       un.uOpacity.value = a;
       c.flap.material.opacity = a;
       c.back.material.opacity = a;
@@ -236,9 +259,8 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
     camera.position.set(smoothPointer.x * 0.35, -smoothPointer.y * 0.25, CAM_Z - enter * 7);
     camera.lookAt(0, 0, -5);
 
-    // year of the column in the middle of the screen
-    const centreCol = Math.round(offset / L.colW);
-    const idx = THREE.MathUtils.clamp(centreCol * L.rows, 0, cards.length - 1);
+    // year the travel has reached: oldest ad at the start, newest at the end
+    const idx = Math.round(THREE.MathUtils.clamp(p2, 0, 1) * (cards.length - 1));
     const year = cards[idx].ad.year;
     if (year !== lastYear) { lastYear = year; onYear?.(year); }
 
@@ -261,6 +283,12 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
     setProgress(p) { target = THREE.MathUtils.clamp(p, 0, 1); },
     /** push into the grid at the end of the cover, 0–1 */
     setEnter(e) { enterTarget = THREE.MathUtils.clamp(e, 0, 1); },
+    /** resolves when every thumbnail has loaded or failed */
+    loaded,
+    /** start the staggered card reveal (instant with reduced motion) */
+    /** keep a screen box (fractions -1..1 from the centre) free of cards */
+    setClear(box) { clear = box; },
+    reveal() { if (revealAt === Infinity) revealAt = reduceMotion ? -10 : clock.elapsedTime; },
   };
 }
 

@@ -24,36 +24,47 @@ h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-lg); }
 
 /* ---------- cover (three.js grid of ads, horizontal travel) ---------- */
-.hero { position: relative; height: 420svh; }
+.hero { position: relative; height: 480svh; }
 .hero__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero__cover { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 80%; }
 .hero__cover button { pointer-events: auto; }
-.hero__bar { position: absolute; left: var(--space-6); right: var(--space-6); display: flex; justify-content: space-between; font-size: var(--text-sm); }
-.hero__bar--top { top: var(--space-4); }
-.hero__meta { color: var(--color-ink-muted); }
-.hero__year { font-family: var(--font-cover); font-variant-numeric: tabular-nums; color: var(--color-ink-muted); opacity: 0; transition: opacity 400ms; }
-.hero.is-travelling .hero__year { opacity: 1; }
-.hero__bottom { position: absolute; left: var(--space-6); right: var(--space-6); bottom: clamp(var(--space-6), 6svh, var(--space-16)); }
-.hero__title { font-family: var(--font-cover); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-cover);
-  font-size: clamp(3rem, 1.5rem + 7vw, 8rem); line-height: 0.9; margin: 0 0 var(--space-2) -0.04em; }
-/* three-colour line under the title (women / men / unisex), filled as you
-   travel through the cover */
-.hero__line { width: min(60vw, 36rem); height: 4px; background: var(--color-rule); }
-.hero__line span { display: block; height: 100%; transform-origin: left; transform: scaleX(0);
-  background: linear-gradient(90deg, var(--color-women) 0 33.33%, var(--color-men) 33.33% 66.66%, var(--color-unisex) 66.66%); }
-.hero__sub { margin: var(--space-3) 0 var(--space-4); font-size: var(--text-lg); }
-.hero__actions { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; font-size: var(--text-sm); color: var(--color-ink-muted); }
-.hero__enter { border: 1px solid var(--color-ink); background: var(--color-bg); border-radius: 999px; padding: var(--space-1) var(--space-4); cursor: pointer; color: var(--color-ink); }
-.hero__legend { margin: 0; }
+/* centre: stacked FLUID / NOTES wordmark (one svg per letter, src/intro/logo.js) and subhead */
+.hero__center { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  width: min(100% - 2 * var(--space-4), 24rem); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero__title { margin: 0; }
+.logo { position: relative; display: block; width: clamp(9rem, 6rem + 10vw, 15rem); aspect-ratio: 251 / 212; }
+.logo__letter { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--color-ink); }
+.hero__sub { margin: var(--space-6) 0 0; max-width: 22rem; font-family: var(--font-sub); font-size: var(--text-sm); line-height: 1.3; color: var(--color-ink); text-wrap: balance;
+  opacity: 0; transform: translateY(0.5rem); }
+.hero.is-revealed .hero__sub { opacity: 1; transform: none; transition: opacity 1200ms var(--ease) 600ms, transform 1200ms var(--ease) 600ms; }
+
+/* bottom: stacked release bars as the scroll indicator (src/intro/yearBars.js) */
+.yearbars { position: absolute; left: var(--space-6); right: var(--space-6); bottom: clamp(var(--space-4), 5svh, var(--space-12)); }
+.yearbars__track { display: flex; align-items: flex-end; gap: 3px; height: 1.5rem; }
+.yearbars__bar { flex: 1; height: calc(var(--h) * 100%); display: flex; flex-direction: column;
+  transform: scaleY(0); transform-origin: bottom; }
+/* intro: bars rise from the bottom, left to right, together with the subhead */
+.hero.is-revealed .yearbars__bar { transform: none;
+  transition: transform 900ms var(--ease) calc(600ms + var(--i) * 25ms); }
+.yearbars__seg { flex-basis: 0; min-height: 0; background: var(--color-rule); transition: background-color 400ms var(--ease); }
+.yearbars__bar.is-on .yearbars__seg { background: var(--c); }
+.yearbars__year { display: inline-block; opacity: 0; margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums; transition: transform 300ms var(--ease); }
+.hero.is-revealed .yearbars__year { opacity: 1; transition: transform 300ms var(--ease), opacity 1200ms var(--ease) 600ms; }
+@media (max-width: 600px) {
+  .hero__center { width: calc(100% - 2 * var(--space-12)); }
+  .yearbars { left: var(--space-4); right: var(--space-4); }
+  .yearbars__track { gap: 2px; height: 1.25rem; }
+}
 
 /* ---------- folded corner: the back of the poster shows who it targets ----------
    Put .fold on the wrapper and set --fold-color (e.g. var(--color-unisex)). */
 .fold { position: relative; display: block; }
-.fold::after { content: ''; position: absolute; top: 0; right: 0; pointer-events: none;
+.fold::after { content: ''; position: absolute; bottom: 0; right: 0; pointer-events: none;
   width: var(--fold); aspect-ratio: 1; transition: width 300ms ease;
-  /* top-right half: the card behind shows through the missing corner; bottom-left half: the flap */
-  background: linear-gradient(to bottom left, var(--color-surface) 50%, var(--fold-color) 50%); }
+  /* bottom-right half: the card behind shows through the missing corner; top-left half: the flap */
+  background: linear-gradient(to top left, var(--color-surface) 50%, var(--fold-color) 50%); }
 .fold:hover::after, .fold:focus-visible::after { width: calc(var(--fold) * 1.6); }
 .hero--static { height: auto; }
 .hero--static .hero__stage { position: relative; min-height: 100svh; }

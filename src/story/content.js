@@ -11,6 +11,7 @@ export function fillStats(data) {
     switch (kind) {
       case 'releasesTotal': return fmt.format(Math.round(data.meta.releasesTotal / 1000) * 1000).replace(/,000$/, 'k');
       case 'perfumes': return fmt.format(data.meta.perfumes);
+      case 'perfumesRounded': return `${fmt.format(Math.floor(data.meta.perfumes / 1000) * 1000)}+`;
       case 'ads': return fmt.format(data.meta.ads);
       case 'milestones': return fmt.format(data.meta.milestones);
       case 'peak': return args[0] === 'year' ? String(peak.year) : fmt.format(peak.total);
