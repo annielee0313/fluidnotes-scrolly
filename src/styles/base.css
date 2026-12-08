@@ -31,18 +31,35 @@ h3 { font-size: var(--text-lg); }
 .hero__cover button { pointer-events: auto; }
 .hero__bar { position: absolute; left: var(--space-6); right: var(--space-6); display: flex; justify-content: space-between; font-size: var(--text-sm); }
 .hero__bar--top { top: var(--space-4); }
-.hero__mark { font-weight: var(--weight-bold); }
 .hero__meta { color: var(--color-ink-muted); }
-.hero__bottom { position: absolute; left: var(--space-6); right: var(--space-6); bottom: var(--space-6); text-align: center; }
-.hero__title { font-size: clamp(3rem, 2rem + 8vw, 9rem); line-height: 0.9; margin: 0; letter-spacing: -0.02em; }
-.hero__sub { margin: var(--space-2) 0 var(--space-4); color: var(--color-ink-muted); }
-.hero__year { font-family: var(--font-display); font-size: var(--text-xl); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 400ms; }
+.hero__year { font-family: var(--font-cover); font-variant-numeric: tabular-nums; color: var(--color-ink-muted); opacity: 0; transition: opacity 400ms; }
 .hero.is-travelling .hero__year { opacity: 1; }
-.hero__progress { height: 2px; background: var(--color-rule); max-width: 24rem; margin: 0 auto var(--space-3); }
-.hero__progress span { display: block; height: 100%; background: var(--color-ink); transform-origin: left; transform: scaleX(0); }
-.hero__actions { display: flex; justify-content: center; align-items: center; gap: var(--space-4); flex-wrap: wrap; font-size: var(--text-sm); color: var(--color-ink-muted); }
+.hero__bottom { position: absolute; left: var(--space-6); right: var(--space-6); bottom: clamp(var(--space-6), 6svh, var(--space-16)); }
+.hero__title { font-family: var(--font-cover); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-cover);
+  font-size: clamp(3rem, 1.5rem + 7vw, 8rem); line-height: 0.9; margin: 0 0 var(--space-2) -0.04em; }
+/* three-colour line under the title: women → men → unisex, flowing softly.
+   Its fill grows with the cover's progress (set from hero.js as --p). */
+.hero__line { position: relative; width: min(60vw, 36rem); height: 4px; border-radius: 4px; overflow: visible; --p: 1; }
+.hero__line span { position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-women), var(--color-men), var(--color-unisex), var(--color-men), var(--color-women)) 0 0 / 200% 100%;
+  animation: hero-flow 12s ease-in-out infinite alternate; }
+.hero__line::after { content: ''; position: absolute; inset: -6px 0; border-radius: 999px; background: inherit;
+  background: linear-gradient(90deg, var(--color-women), var(--color-men), var(--color-unisex)); filter: blur(10px); opacity: 0.45; z-index: -1; }
+@keyframes hero-flow { from { background-position: 0 0; } to { background-position: 100% 0; } }
+.hero__sub { margin: var(--space-3) 0 var(--space-4); font-size: var(--text-lg); }
+.hero__actions { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; font-size: var(--text-sm); color: var(--color-ink-muted); }
 .hero__enter { border: 1px solid var(--color-ink); background: var(--color-bg); border-radius: 999px; padding: var(--space-1) var(--space-4); cursor: pointer; color: var(--color-ink); }
-.hero__legend { justify-content: center; margin-top: var(--space-3); }
+.hero__legend { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .hero__line span, .glow::before { animation: none; } }
+
+/* ---------- soft glow instead of a hard border ----------
+   Put .glow on a wrapper and set --glow to a colour (e.g. var(--color-women)). */
+@property --glow-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.glow { position: relative; isolation: isolate; }
+.glow::before { content: ''; position: absolute; inset: calc(var(--glow-spread) * -1); z-index: -1; border-radius: calc(var(--radius) + var(--glow-spread));
+  background: conic-gradient(from var(--glow-angle), var(--glow), transparent 25%, var(--glow) 50%, color-mix(in srgb, var(--glow) 40%, transparent) 75%, var(--glow));
+  filter: blur(var(--glow-blur)); opacity: 0.85; animation: glow-spin var(--glow-speed) linear infinite; }
+@keyframes glow-spin { to { --glow-angle: 360deg; } }
 .hero--static { height: auto; }
 .hero--static .hero__stage { position: relative; min-height: 100svh; }
 .hero__fallback { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 4px; opacity: 0.25; }

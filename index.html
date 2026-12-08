@@ -6,6 +6,9 @@
   <title>Fluidnotes: a century of gender in perfume</title>
   <meta name="description" content="How fragrance culture reflects, and sometimes challenges, our ideas of gender: 100+ years of perfume releases, notes and ads." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aboreto&display=swap" />
 </head>
 <body>
   <!--
@@ -19,19 +22,18 @@
       <!-- three.js canvas is inserted here (src/intro/heroScene.js) -->
       <div class="hero__cover">
         <div class="hero__bar hero__bar--top">
-          <span class="hero__mark">Fluidnotes</span>
           <span class="hero__meta"><span data-stat="ads">231</span> perfume ads · 1890–2025</span>
+          <span class="hero__year" data-bind="hero-year" aria-hidden="true">1890</span>
         </div>
         <div class="hero__bottom">
-          <div class="hero__year" data-bind="hero-year" aria-hidden="true">1890</div>
           <h1 class="hero__title">Fluidnotes</h1>
+          <div class="hero__line" aria-hidden="true"><span></span></div>
           <p class="hero__sub">A century of gender, told through perfume</p>
-          <div class="hero__progress" aria-hidden="true"><span></span></div>
           <div class="hero__actions">
+            <ul class="legend hero__legend" data-legend="gender"></ul>
             <span class="hero__hint">Scroll to travel through time · click any ad</span>
             <button type="button" class="hero__enter" data-action="enter">Enter the story ↓</button>
           </div>
-          <ul class="legend hero__legend" data-legend="gender"></ul>
         </div>
       </div>
     </div>

@@ -7,6 +7,11 @@ import { asset } from '../lib/data.js';
 
 export function createAdUnits(container, { onOpen } = {}) {
   const svg = d3.select(container).append('svg').attr('role', 'img');
+  // soft glow behind each thumbnail instead of a hard frame
+  const glowId = `unit-glow-${Math.random().toString(36).slice(2, 8)}`;
+  const blur = svg.append('defs').append('filter').attr('id', glowId)
+    .attr('x', '-50%').attr('y', '-50%').attr('width', '200%').attr('height', '200%')
+    .append('feGaussianBlur');
   const gHeads = svg.append('g');
   const gUnits = svg.append('g');
   const tip = d3.select('.tooltip');
@@ -77,8 +82,12 @@ export function createAdUnits(container, { onOpen } = {}) {
       (exit) => exit.transition(t).attr('opacity', 0).remove()
     );
 
+    const glow = images && s >= 14;
+    blur.attr('stdDeviation', Math.max(1, s * 0.07));
     units.select('rect')
       .attr('fill', (d) => subjectColor(d.subject))
+      .attr('filter', glow ? `url(#${glowId})` : null)
+      .attr('rx', glow ? s * 0.08 : 0)
       .transition(t).attr('width', s).attr('height', s);
     units.select('image')
       .attr('href', (d) => (images && s >= 14 ? asset(d.thumb) : null))

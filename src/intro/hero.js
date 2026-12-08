@@ -11,7 +11,6 @@ export function setupHero(data, openAd) {
   const stage = hero.querySelector('.hero__stage');
   const yearEl = hero.querySelector('[data-bind="hero-year"]');
   const cover = hero.querySelector('.hero__cover');
-  const bar = hero.querySelector('.hero__progress span');
 
   hero.querySelector('[data-action="enter"]').addEventListener('click', () => {
     document.getElementById('lede').scrollIntoView({ behavior: 'smooth' });
@@ -42,7 +41,6 @@ export function setupHero(data, openAd) {
     const enter = Math.max(0, (p - TRAVEL_END) / (1 - TRAVEL_END));
     scene.setProgress(travel);
     scene.setEnter(enter);
-    bar.style.transform = `scaleX(${travel})`;
     cover.style.opacity = String(1 - enter);
     cover.style.transform = `scale(${1 + enter * 0.15})`;
     hero.classList.toggle('is-travelling', p > 0.02);
