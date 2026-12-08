@@ -1,6 +1,6 @@
 // Cover page: every ad in the archive as a small card in a wide grid, oldest
 // on the left. Scrolling moves the grid sideways through time; near the edges
-// of the screen the grid bends towards the viewer. At the end of the cover the
+// of the screen the grid bends away from the viewer. At the end of the cover the
 // camera pushes into the grid and the article begins ("going in").
 // Card frames use the colour of who the perfume targets. Hover shows the ad's
 // name; click opens it.
@@ -10,7 +10,7 @@ import { asset } from '../lib/data.js';
 
 const CAM_Z = 10;
 const FOV = 35;
-const BEND_RADIUS = 6;    // larger = flatter; edges curl towards the viewer
+const BEND_RADIUS = 7;    // larger = flatter; edges curl away from the viewer
 
 export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -124,12 +124,13 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
       const col = Math.floor(i / L.rows), row = i % L.rows;
       const flatX = col * L.colW - offset + c.jitterX * L.colW * 0.25;
       const y = L.visH * 0.42 - (row + 0.5) * L.cellH + c.jitterY * L.cellH * 0.2;
-      // bend: map flat x onto the inside of a wide cylinder around the camera
+      // bend: wrap flat x around the outside of a wide drum, so the centre
+      // bulges towards the viewer and the edges fall away (convex)
       const theta = flatX / BEND_RADIUS;
       const x = Math.sin(theta) * BEND_RADIUS;
-      const z = (1 - Math.cos(theta)) * BEND_RADIUS * 0.9;
+      const z = (Math.cos(theta) - 1) * BEND_RADIUS;
       c.holder.position.set(x, y, z);
-      c.holder.rotation.y = -theta;
+      c.holder.rotation.y = theta;
       c.hover += ((hovered === c.img ? 1 : 0) - c.hover) * Math.min(1, dt * 10);
       const h = L.cardH * c.scale * (1 + c.hover * 0.35);
       const w = h * (c.ad.aspect || 0.75);
