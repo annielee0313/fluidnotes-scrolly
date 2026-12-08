@@ -20,10 +20,7 @@
   --color-women: #F2C3FF;
   --color-men: #5DAFFF;
   --color-unisex: #00D098;
-  /* soft, flowing glow used instead of hard borders (see .glow in base.css) */
-  --glow-blur: 14px;
-  --glow-spread: 8px;
-  --glow-speed: 9s;
+  --fold: 22%;                   /* folded poster corner (cover + story ads) */
 
   /* ---- Data colours: individual notes in trend charts ---- */
   --color-series-1: #1a1a1a;

@@ -65,7 +65,7 @@ export function fillLegends(data) {
 export function adFigure(ad, { caption = true } = {}) {
   if (!ad) return '';
   return `<figure class="step__ad" style="margin:0">
-    <button type="button" class="glow" data-open-ad="${ad.id}" style="--glow:var(--color-${ad.target});border:0;padding:0;background:none;cursor:zoom-in;width:100%;margin:var(--glow-spread) 0">
+    <button type="button" class="fold" data-open-ad="${ad.id}" style="--fold-color:var(--color-${ad.target});border:0;padding:0;background:none;cursor:zoom-in;width:100%">
       <img src="${asset(ad.image)}" alt="${ad.name} ad, ${ad.year}: ${ad.description.replace(/"/g, '&quot;')}" loading="lazy" />
     </button>
     ${caption ? `<figcaption>${ad.name}, ${ad.year}</figcaption>` : ''}

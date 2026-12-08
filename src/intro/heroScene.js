@@ -4,8 +4,10 @@
 // squeeze towards the edges. Motion is eased twice, so it starts and settles
 // softly, and fast scrolling makes the lens bulge and the rows ripple a little.
 // At the end of the cover the camera pushes in and the article begins.
-// Each card sits in a soft, slowly flowing glow in the colour of who the
-// perfume targets (women / men / unisex tokens). Hover names the ad; click opens it.
+// No frames: each poster has its top-right corner folded over, and the back
+// of the poster is the colour of who the perfume targets (women / men / unisex
+// tokens). Hovering folds the corner further; clicking flips the poster over
+// to show its details on the back; clicking the back opens the full ad.
 import * as THREE from 'three';
 import { token } from '../lib/tokens.js';
 import { asset } from '../lib/data.js';
@@ -13,25 +15,55 @@ import { asset } from '../lib/data.js';
 const CAM_Z = 10;
 const FOV = 35;
 const LENS = 1.6;         // lens strength: higher = bigger centre, tighter edges
-const GLOW_PAD = 0.5;     // glow size around a card, as a share of card height
+const FOLD = 0.24;         // folded corner size, as a share of card width
+const FOLD_HOVER = 0.42;
 
-const glowVert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
-const glowFrag = `
-  uniform vec3 uColor; uniform float uTime; uniform float uOpacity; uniform vec2 uCard; uniform vec2 uFull; uniform float uSeed;
+// poster front: the ad image with its folded corner cut away
+const imgVert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+const imgFrag = `
+  uniform sampler2D uMap; uniform float uHasMap; uniform float uOpacity; uniform vec2 uSize; uniform float uFold;
   varying vec2 vUv;
-  float sdBox(vec2 p, vec2 b){ vec2 d = abs(p) - b; return length(max(d,0.0)) + min(max(d.x,d.y),0.0); }
   void main(){
-    vec2 p = (vUv - 0.5) * uFull;
-    float pad = (uFull.y - uCard.y) * 0.5;
-    float d = sdBox(p, uCard * 0.5 - 0.02) - 0.02;
-    float a = atan(p.y, p.x);
-    // flowing brightness around the card
-    float flow = 0.55 + 0.45 * sin(a * 2.0 + uTime * 0.9 + uSeed * 6.28) * sin(a * 3.0 - uTime * 0.6 + uSeed * 3.1);
-    float fall = exp(-max(d, 0.0) / (pad * 0.38));
-    float alpha = fall * mix(0.35, 1.0, flow) * smoothstep(pad, pad * 0.6, d);
-    vec3 col = mix(uColor, vec3(1.0), 0.25 * (1.0 - flow));
-    gl_FragColor = vec4(col, alpha * uOpacity);
+    if ((1.0 - vUv.x) * uSize.x + (1.0 - vUv.y) * uSize.y < uFold) discard;
+    vec4 c = uHasMap > 0.5 ? texture2D(uMap, vUv) : vec4(0.93, 0.93, 0.93, 1.0);
+    gl_FragColor = vec4(c.rgb, uOpacity);
+    #include <colorspace_fragment>
   }`;
+
+// the folded-over flap: a right triangle whose right angle sits at (-1,-1),
+// scaled by the fold size and pinned to the card's top-right corner
+const flapGeo = new THREE.BufferGeometry();
+flapGeo.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, -1, -1, 0, 0, -1, 0], 3));
+
+function backTexture(ad, color) {
+  const W = 360, H = Math.round(W / (ad.aspect || 0.75));
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  g.fillStyle = color; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#111';
+  const font = getComputedStyle(document.documentElement).getPropertyValue('--font-body') || 'sans-serif';
+  const lines = (text, x, y, maxW, lh, f) => {
+    g.font = f; let line = ''; let yy = y;
+    for (const word of String(text).split(/\s+/)) {
+      const test = line ? `${line} ${word}` : word;
+      if (g.measureText(test).width > maxW && line) { g.fillText(line, x, yy); line = word; yy += lh; } else line = test;
+      if (yy > H - 70) break;
+    }
+    if (line && yy <= H - 70) g.fillText(line, x, yy);
+    return yy + lh;
+  };
+  let y = 54;
+  g.font = `600 22px ${font}`; g.fillText(String(ad.year), 24, y); y += 34;
+  y = lines(ad.name, 24, y, W - 48, 32, `600 28px ${font}`) + 8;
+  g.font = `16px ${font}`;
+  g.fillText(`For ${ad.target}`, 24, y); y += 22;
+  if (ad.subject) { g.fillText(`Shows: ${ad.subject}`, 24, y); y += 30; }
+  if (ad.description) lines(ad.description, 24, y, W - 48, 22, `15px ${font}`);
+  g.font = `600 16px ${font}`; g.fillText('Click to open the ad →', 24, H - 28);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
 
 export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,27 +87,29 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
   const geo = new THREE.PlaneGeometry(1, 1);
   const rand = mulberry32(7); // stable "hand-placed" jitter
   const cards = sorted.map((ad) => {
-    const glowMat = new THREE.ShaderMaterial({
-      vertexShader: glowVert, fragmentShader: glowFrag, transparent: true, depthWrite: false,
-      uniforms: {
-        uColor: { value: new THREE.Color(token(`--color-${ad.target}`) || '#999') },
-        uTime: { value: 0 }, uOpacity: { value: 1 }, uSeed: { value: rand() },
-        uCard: { value: new THREE.Vector2(1, 1) }, uFull: { value: new THREE.Vector2(1, 1) },
-      },
+    const color = token(`--color-${ad.target}`) || '#999';
+    const imgMat = new THREE.ShaderMaterial({
+      vertexShader: imgVert, fragmentShader: imgFrag, transparent: true,
+      uniforms: { uMap: { value: null }, uHasMap: { value: 0 }, uOpacity: { value: 1 }, uSize: { value: new THREE.Vector2(1, 1) }, uFold: { value: 0.1 } },
     });
-    const imgMat = new THREE.MeshBasicMaterial({ color: 0xeeeeee, transparent: true });
-    const frame = new THREE.Mesh(geo, glowMat);
     const img = new THREE.Mesh(geo, imgMat);
-    img.position.z = 0.002;
+    const flap = new THREE.Mesh(flapGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(color), transparent: true, side: THREE.DoubleSide }));
+    flap.position.z = 0.003;
+    const back = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color(color), transparent: true }));
+    back.rotation.y = Math.PI;
+    back.position.z = -0.003;
+    const flipper = new THREE.Group();
+    flipper.add(img, flap, back);
     const holder = new THREE.Group();
-    holder.add(frame, img);
+    holder.add(flipper);
     scene.add(holder);
     loader.load(asset(ad.thumb), (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
-      imgMat.map = tex; imgMat.color.set(0xffffff); imgMat.needsUpdate = true;
+      imgMat.uniforms.uMap.value = tex; imgMat.uniforms.uHasMap.value = 1;
     });
-    img.userData = { ad };
-    return { ad, holder, frame, img, jitterX: rand() - 0.5, jitterY: rand() - 0.5, scale: 0.85 + rand() * 0.3, hover: 0 };
+    const card = { ad, color, holder, flipper, img, flap, back, jitterX: rand() - 0.5, jitterY: rand() - 0.5, scale: 0.85 + rand() * 0.3, hover: 0, flip: 0, flipped: false, backReady: false };
+    img.userData = { card }; back.userData = { card };
+    return card;
   });
 
   // layout values, recomputed on resize
@@ -104,33 +138,32 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
   const pointer = new THREE.Vector2(), smoothPointer = new THREE.Vector2();
   let hovered = null, running = true, lastYear = null;
   const raycaster = new THREE.Raycaster();
-  const imgs = cards.map((c) => c.img);
+  const imgs = cards.flatMap((c) => [c.img, c.back]);
   function pick(ev) {
     const r = renderer.domElement.getBoundingClientRect();
     raycaster.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), camera);
     const hit = raycaster.intersectObjects(imgs, false)[0];
     return hit ? hit.object : null;
   }
-  const tip = document.querySelector('.tooltip');
   stage.addEventListener('pointermove', (ev) => {
     const r = stage.getBoundingClientRect();
     pointer.set(((ev.clientX - r.left) / r.width) * 2 - 1, ((ev.clientY - r.top) / r.height) * 2 - 1);
     if (ev.pointerType !== 'mouse') return;
-    hovered = pick(ev);
+    const hit = pick(ev);
+    hovered = hit ? hit.userData.card : null;
     stage.style.cursor = hovered ? 'pointer' : '';
-    if (!tip) return;
-    tip.classList.toggle('is-visible', Boolean(hovered));
-    if (hovered) {
-      const { ad } = hovered.userData;
-      tip.innerHTML = `<strong>${ad.name}</strong>, ${ad.year}<br>targets ${ad.target}`;
-      tip.style.left = `${ev.clientX + 12}px`; tip.style.top = `${ev.clientY + 12}px`;
-    }
   });
-  stage.addEventListener('pointerleave', () => { hovered = null; tip?.classList.remove('is-visible'); });
+  stage.addEventListener('pointerleave', () => { hovered = null; });
+  let flippedCard = null;
   stage.addEventListener('click', (ev) => {
     if (ev.target.closest('a, button')) return;
-    const obj = pick(ev);
-    if (obj) onOpen?.(obj.userData.ad.id);
+    const hit = pick(ev);
+    const card = hit?.userData.card;
+    if (!card) { if (flippedCard) { flippedCard.flipped = false; flippedCard = null; } return; }
+    if (card.flipped) { onOpen?.(card.ad.id); return; }
+    if (flippedCard) flippedCard.flipped = false;
+    if (!card.backReady) { card.back.material.map = backTexture(card.ad, card.color); card.back.material.color.set(0xffffff); card.back.material.needsUpdate = true; card.backReady = true; }
+    card.flipped = true; flippedCard = card;
   });
 
   const clock = new THREE.Clock();
@@ -173,22 +206,31 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
       c.holder.position.set(x, y, z);
       c.holder.rotation.y = -Math.sign(u) * (1 - Math.min(1, mag)) * 0.9;
 
-      c.hover += ((hovered === c.img ? 1 : 0) - c.hover) * Math.min(1, dt * 8);
-      const h = L.cardH * c.scale * (0.3 + 0.7 * Math.min(1.3, mag)) * (1 + c.hover * 0.3);
+      c.hover += ((hovered === c ? 1 : 0) - c.hover) * Math.min(1, dt * 6);
+      c.flip += ((c.flipped ? 1 : 0) - c.flip) * (reduceMotion ? 1 : Math.min(1, dt * 5));
+      const grow = 1 + c.hover * 0.12 + c.flip * 0.9;   // flipped cards come forward, readable
+      const h = L.cardH * c.scale * (0.3 + 0.7 * Math.min(1.3, mag)) * grow;
       const w = h * (c.ad.aspect || 0.75);
       c.img.scale.set(w, h, 1);
-      const pad = h * GLOW_PAD * (1 + c.hover * 0.4);
-      c.frame.scale.set(w + pad * 2, h + pad * 2, 1);
-      c.frame.position.z = -0.001;
-      const un = c.frame.material.uniforms;
-      un.uCard.value.set(w, h); un.uFull.value.set(w + pad * 2, h + pad * 2); un.uTime.value = time;
-      c.holder.position.z += c.hover * 0.3;
+      c.back.scale.set(w, h, 1);
+      const fold = w * (FOLD + (FOLD_HOVER - FOLD) * c.hover);
+      const un = c.img.material.uniforms;
+      un.uSize.value.set(w, h); un.uFold.value = fold;
+      c.flap.position.set(w / 2, h / 2, 0.003);
+      c.flap.scale.set(fold, fold, 1);
+      // ease in and out of the flip, with a little lift at the halfway point
+      const e = c.flip * c.flip * (3 - 2 * c.flip);
+      c.flipper.rotation.y = e * Math.PI;
+      c.holder.position.z += c.hover * 0.25 + Math.sin(e * Math.PI) * 0.6 + e * 1.2;
+      if (c.flip > 0.01) c.holder.rotation.y *= 1 - e;
       // fade cards that are squeezed into the very edges, and everything as we "go in"
       const edge = THREE.MathUtils.clamp((2.3 - Math.abs(u)) / 0.7, 0, 1);
       const a = edge * (1 - enter);
-      c.img.material.opacity = a;
-      un.uOpacity.value = a * 0.9;
+      un.uOpacity.value = a;
+      c.flap.material.opacity = a;
+      c.back.material.opacity = a;
       c.holder.visible = a > 0.01;
+      c.holder.renderOrder = c.flip > 0.01 ? 10 : 0;
     }
 
     camera.position.set(smoothPointer.x * 0.35, -smoothPointer.y * 0.25, CAM_Z - enter * 7);
