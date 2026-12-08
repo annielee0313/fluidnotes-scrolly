@@ -21,6 +21,11 @@
   --color-men: #6e6e6e;
   --color-unisex: #2b2b2b;
 
+  /* ---- Data colours: individual notes in trend charts ---- */
+  --color-series-1: #1a1a1a;
+  --color-series-2: #7a7a7a;
+  --color-series-3: #b5b5b5;
+
   /* ---- Data colours: who appears in an ad ---- */
   --color-subject-women: var(--color-women);
   --color-subject-men: var(--color-men);

@@ -2,6 +2,9 @@
 // small query helpers shared by the story and the explore section.
 
 const base = import.meta.env.BASE_URL;
+
+/** URL for a file in public/ (handles absolute URLs and the deploy base path). */
+export const asset = (p = '') => (/^https?:/.test(p) ? p : `${base}${p}`);
 const get = (name) => fetch(`${base}data/${name}`).then((r) => {
   if (!r.ok) throw new Error(`Could not load ${name} (${r.status}). Did you run "npm run prepare-data"?`);
   return r.json();
@@ -85,3 +88,40 @@ export function noteTrend(notesData, noteName, { step = 5, from = 1900, to = 202
 export const titleCase = (s = '') => s.replace(/\b([a-z])/g, (m) => m.toUpperCase());
 export const fmt = new Intl.NumberFormat('en-US');
 export const pct = (v) => `${Math.round(v * 100)}%`;
+
+/** Share of one label's perfumes containing a note, per decade (null where the sample is too small). */
+export function noteShareByDecade(notesData, noteName, gender, { from = 1900, to = 2020, minPerfumes = 30 } = {}) {
+  const gi = GI[gender];
+  const note = notesData.notes.find((n) => n.name === noteName);
+  const out = [];
+  for (let d = from; d <= to; d += 10) {
+    const perf = perfumeCounts(notesData, d, d + 9)[gender];
+    let hit = 0;
+    if (note) for (const [y, arr] of Object.entries(note.years)) if (+y >= d && +y <= d + 9) hit += arr[gi];
+    out.push({ x: d, y: perf >= minPerfumes ? hit / perf : null });
+  }
+  return out;
+}
+
+/** For each note, the share of women's / men's / unisex perfumes in [start, end] containing it. */
+export function noteSharesByLabel(notesData, start, end, names) {
+  const perf = perfumeCounts(notesData, start, end);
+  return names.map((name) => {
+    const note = notesData.notes.find((n) => n.name === name);
+    const hit = [0, 0, 0];
+    if (note) for (const [y, arr] of Object.entries(note.years)) if (+y >= start && +y <= end) { hit[0] += arr[0]; hit[1] += arr[1]; hit[2] += arr[2]; }
+    return { name, women: hit[0] / perf.women, men: hit[1] / perf.men, unisex: hit[2] / perf.unisex };
+  });
+}
+
+/**
+ * How different two labels' note families are, per decade: half the sum of the
+ * absolute differences in family shares (0 = identical mix, 1 = nothing shared).
+ */
+export function familyGap(categoryShare, a, b, { from = 1900, minMentions = 100 } = {}) {
+  return categoryShare.filter((r) => r.decade >= from).map((r) => {
+    if (r[a].n < minMentions || r[b].n < minMentions) return { x: r.decade, y: null };
+    const fams = Object.keys(r[a]).filter((k) => k !== 'n');
+    return { x: r.decade, y: fams.reduce((s, f) => s + Math.abs(r[a][f] - r[b][f]), 0) / 2 };
+  });
+}

@@ -167,6 +167,9 @@ let dupAds = 0;
 const relabels = {};
 const bump = (k) => (relabels[k] = (relabels[k] || 0) + 1);
 
+const sizesFile = path.join(root, 'public', 'ads', 'sizes.json');
+const sizes = fs.existsSync(sizesFile) ? read(sizesFile) : {};
+if (!Object.keys(sizes).length) console.warn('No thumbnails yet: run "npm run thumbs" then "npm run prepare-data" again.');
 const cleanAds = [];
 for (const a of ads) {
   const v = a.analysis?.vision || {};
@@ -190,15 +193,20 @@ for (const a of ads) {
   if (inter !== v.interaction_type) bump(`interaction "${v.interaction_type}" → "${inter}"`);
 
   const file = path.basename(a['ad-image']);
+  const id = `${slugify(file)}-${target}`;
+  const size = sizes[id];
   cleanAds.push({
-    id: `${slugify(file)}-${target}`,
+    id,
     name: a.name,
     brand: a.brand,
     year: a.year,
     era: eraFor(a.year),
     target,
     subject,
-    image: a.public_url,
+    image: size ? `ads/medium/${id}.jpg` : a.public_url,   // ~720px local copy
+    thumb: size ? `ads/thumb/${id}.jpg` : a.public_url,    // ~240px local copy
+    full: a.public_url,                                      // original, hosted on GitHub
+    aspect: size ? +(size.w / size.h).toFixed(3) : 0.75,     // width / height
     localImage: `legacy/ad/${a['ad-image']}`,
     copy: (a.copy || '').trim(),
     description: v.description || '',

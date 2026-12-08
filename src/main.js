@@ -9,6 +9,7 @@ import { setupScrolly } from './story/scrolly.js';
 import { setupNotesExplorer } from './explore/notesExplorer.js';
 import { setupAdsExplorer } from './explore/adsExplorer.js';
 import { setupAdModal } from './explore/adModal.js';
+import { setupHero } from './intro/hero.js';
 
 async function init() {
   const data = await loadData();
@@ -17,11 +18,12 @@ async function init() {
   fillStats(data);
   fillLegends(data);
   fillStepAds(data, modal.open);
+  setupHero(data, modal.open);
 
   const chapters = {
     releases: setupReleases(data),
     notes: setupNotes(data),
-    ads: setupAds(data),
+    ads: setupAds(data, modal.open),
   };
   setupScrolly(chapters);
 

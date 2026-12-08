@@ -1,5 +1,5 @@
 // Fills data-driven numbers, legends and ad thumbnails into the story HTML.
-import { fmt, pct } from '../lib/data.js';
+import { fmt, pct, asset, familyGap } from '../lib/data.js';
 import { GENDERS, SUBJECTS, GENDER_LABEL, SUBJECT_LABEL } from '../lib/tokens.js';
 
 export function fillStats(data) {
@@ -27,6 +27,10 @@ export function fillStats(data) {
         if (n) for (const [y, arr] of Object.entries(n.years)) if (+y >= +s && +y <= +e) hit += arr[gi];
         return all ? pct(hit / all) : '–';
       }
+      case 'gap': { // gap:A:B:DECADE → difference in note-family mix
+        const row = familyGap(data.categoryShare, args[0], args[1]).find((r) => r.x === +args[2]);
+        return row && row.y != null ? pct(row.y) : '–';
+      }
       default: return '–';
     }
   };
@@ -50,7 +54,7 @@ export function adFigure(ad, { caption = true } = {}) {
   if (!ad) return '';
   return `<figure class="step__ad" style="margin:0">
     <button type="button" data-open-ad="${ad.id}" style="border:0;padding:0;background:none;cursor:zoom-in;width:100%">
-      <img src="${ad.image}" alt="${ad.name} ad, ${ad.year}: ${ad.description.replace(/"/g, '&quot;')}" loading="lazy" />
+      <img src="${asset(ad.image)}" alt="${ad.name} ad, ${ad.year}: ${ad.description.replace(/"/g, '&quot;')}" loading="lazy" />
     </button>
     ${caption ? `<figcaption>${ad.name}, ${ad.year}</figcaption>` : ''}
   </figure>`;

@@ -1,6 +1,6 @@
 // Ad detail dialog, shared by the story and the gallery.
 import { GENDER_LABEL, SUBJECT_LABEL } from '../lib/tokens.js';
-import { titleCase } from '../lib/data.js';
+import { titleCase, asset } from '../lib/data.js';
 
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -23,7 +23,7 @@ export function setupAdModal(data) {
         `<li><span class="swatch" style="background:var(--color-subject-${p.gender === 'woman' ? 'women' : p.gender === 'man' ? 'men' : 'unclear'})"></span>
           ${esc(p.gender)}${p.expression ? `, ${esc(p.expression)}` : ''}: ${p.emotions.map(esc).join(', ')}</li>`).join('');
       body.innerHTML = `
-        <img src="${a.image}" alt="${esc(a.name)} ad, ${a.year}" />
+        <img src="${asset(a.image)}" alt="${esc(a.name)} ad, ${a.year}" />
         <div>
           <p class="kicker">${esc(eraName.get(a.era))} · ${a.year}</p>
           <h3>${esc(a.name)}</h3>
@@ -38,7 +38,7 @@ export function setupAdModal(data) {
             ${notes}
           </dl>
           ${people ? `<p class="figure__title" style="margin-top:var(--space-4)">People and emotions</p><ul class="legend" style="flex-direction:column;align-items:flex-start">${people}</ul>` : ''}
-          ${a.url ? `<p class="figure__note"><a href="${esc(a.url)}" target="_blank" rel="noopener">Fragrantica page</a></p>` : ''}
+          <p class="figure__note"><a href="${esc(a.full)}" target="_blank" rel="noopener">Full-size image</a>${a.url ? ` · <a href="${esc(a.url)}" target="_blank" rel="noopener">Fragrantica page</a>` : ''}</p>
         </div>`;
       dialog.showModal();
     },

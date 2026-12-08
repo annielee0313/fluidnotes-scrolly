@@ -1,13 +1,15 @@
 // Chapter 1: releases per year by gender (stacked area), with a strip that
 // colours each year by its dominant gender, and gender milestones.
 import * as d3 from 'd3';
-import { GENDERS, genderColor, duration, token } from '../lib/tokens.js';
+import { GENDERS, GENDER_LABEL, genderColor, duration, token } from '../lib/tokens.js';
 
 export function createTimeline(container, { releases, milestones }) {
   const margin = { top: 12, right: 12, bottom: 72, left: 44 };
   const svg = d3.select(container).append('svg').attr('role', 'img')
     .attr('aria-label', 'Perfume releases per year by gender, 1900 to 2025');
   const gArea = svg.append('g');
+  const gLines = svg.append('g');
+  const gGuide = svg.append('g');
   const gFocus = svg.append('g').attr('pointer-events', 'none');
   const gStrip = svg.append('g');
   const gMiles = svg.append('g');
@@ -18,8 +20,18 @@ export function createTimeline(container, { releases, milestones }) {
 
   const x = d3.scaleLinear().domain(d3.extent(releases, (d) => d.year));
   const y = d3.scaleLinear();
-  const milestoneYears = new Set(milestones.map((m) => m.year));
-  let state = { mode: 'count', focus: null, year: null, milestones: [] };
+  let state = { mode: 'count', focus: null, year: null, milestones: [], showCrossover: false };
+
+  // Shares per year. Before 1960 there are few releases a year, so those years
+  // use a centred 5-year average to calm the noise; later years are exact.
+  const rawShares = releases.map((d) => ({ year: d.year, women: d.women / d.total, men: d.men / d.total, unisex: d.unisex / d.total }));
+  const smoothShares = rawShares.map((d, i) => {
+    if (d.year >= 1960) return d;
+    const win = rawShares.slice(Math.max(0, i - 2), i + 3);
+    return { year: d.year, ...Object.fromEntries(GENDERS.map((g) => [g, d3.mean(win, (r) => r[g])])) };
+  });
+  const crossRow = rawShares.find((d) => d.year >= 1950 && d.unisex > d.women);
+  const crossover = crossRow ? { year: crossRow.year, share: crossRow.unisex } : null;
   let w = 0, h = 0;
 
   function layout() {
@@ -43,7 +55,39 @@ export function createTimeline(container, { releases, milestones }) {
 
     gArea.selectAll('path').data(stack, (d) => d.key).join('path')
       .attr('fill', (d) => genderColor(d.key))
-      .transition(t).attr('d', area);
+      .transition(t).attr('d', area).attr('opacity', share ? 0 : 1);
+
+    // share mode: one line per label on a shared axis (easier to see who leads)
+    const lineFor = (g) => d3.line().curve(d3.curveMonotoneX)
+      .x((d) => x(d.year)).y((d) => y(d[g]));
+    gLines.selectAll('path').data(GENDERS).join('path')
+      .attr('fill', 'none').attr('stroke', (g) => genderColor(g)).attr('stroke-width', 2.5)
+      .attr('stroke-linejoin', 'round')
+      .transition(t).attr('opacity', share ? 1 : 0).attr('d', (g) => lineFor(g)(smoothShares));
+    const lastRow = smoothShares[smoothShares.length - 1];
+    gGuide.selectAll('text.end').data(share ? GENDERS : []).join('text')
+      .attr('class', 'end label-strong halo').attr('dy', '0.35em').attr('text-anchor', 'end')
+      .attr('x', x(lastRow.year) - 4)
+      .attr('y', (g) => y(lastRow[g]) + (g === 'men' ? 10 : -10))
+      .text((g) => GENDER_LABEL[g]);
+
+    // 50% guide and the year unisex first overtakes women
+    gGuide.selectAll('line').data(share ? [0.5] : []).join('line')
+      .attr('x1', margin.left).attr('x2', w - margin.right)
+      .attr('y1', (v) => y(v)).attr('y2', (v) => y(v))
+      .attr('stroke', token('--color-ink')).attr('stroke-dasharray', '4 4').attr('opacity', 0.6);
+    gGuide.selectAll('text.half').data(share ? ['50% of releases'] : []).join('text')
+      .attr('class', 'half halo').attr('x', margin.left + 4).attr('y', y(0.5) - 6).text((d) => d);
+    const cross = share && state.showCrossover ? [crossover] : [];
+    const cg = gGuide.selectAll('g.cross').data(cross).join((enter) => {
+      const g = enter.append('g').attr('class', 'cross');
+      g.append('circle').attr('r', 5).attr('fill', 'none').attr('stroke-width', 2);
+      g.append('text').attr('class', 'label-strong halo').attr('text-anchor', 'end').attr('dy', '0.35em');
+      return g;
+    });
+    cg.attr('transform', (d) => `translate(${x(d.year)},${y(d.share)})`);
+    cg.select('circle').attr('stroke', token('--color-ink'));
+    cg.select('text').attr('x', -10).attr('y', 18).text((d) => `${d.year}: unisex overtakes women`);
 
     // dim everything outside the focus range
     const [f0, f1] = state.focus || x.domain();
@@ -100,7 +144,7 @@ export function createTimeline(container, { releases, milestones }) {
     gY.selectAll('.tick line').attr('stroke-opacity', 0.5);
     yLabel.attr('x', margin.left).attr('y', margin.top - 2).attr('text-anchor', 'start')
       .text(share ? 'Share of releases' : 'Releases per year');
-    gY.raise(); yLabel.raise();
+    gY.raise(); yLabel.raise(); gGuide.raise(); gMiles.raise();
   }
 
   layout(); render(false);
@@ -108,30 +152,21 @@ export function createTimeline(container, { releases, milestones }) {
 
   return {
     update(next) { state = { ...state, ...next }; render(true); },
-    milestoneYears,
   };
 }
 
-export function createDonut(svgEl) {
-  const size = 110, r = size / 2;
-  const svg = d3.select(svgEl).attr('viewBox', `${-r} ${-r} ${size} ${size}`);
-  const pie = d3.pie().sort(null).value((d) => d.value);
-  const arc = d3.arc().innerRadius(r * 0.58).outerRadius(r - 2);
-  let prev = GENDERS.map((g) => ({ key: g, value: 1 }));
-
+/** Year readout: three big numbers and a 100% bar. */
+export function createShareReadout(el) {
+  el.innerHTML = `<div class="readout__bar">${GENDERS.map((g) => `<span data-g="${g}" style="background:var(--color-${g})"></span>`).join('')}</div>
+    <dl class="readout__nums">${GENDERS.map((g) => `<div><dt><span class="swatch" style="background:var(--color-${g})"></span>${GENDER_LABEL[g]}</dt><dd data-g="${g}">–</dd></div>`).join('')}</dl>`;
   return {
     update(counts) {
-      const data = GENDERS.map((g) => ({ key: g, value: counts[g] || 0 }));
-      const arcs = pie(data);
-      const old = pie(prev);
-      svg.selectAll('path').data(arcs, (d) => d.data.key).join('path')
-        .attr('fill', (d) => genderColor(d.data.key))
-        .transition().duration(duration())
-        .attrTween('d', function (d, i) {
-          const interp = d3.interpolate(old[i], d);
-          return (tt) => arc(interp(tt));
-        });
-      prev = data;
+      const total = GENDERS.reduce((a, g) => a + (counts[g] || 0), 0) || 1;
+      GENDERS.forEach((g) => {
+        const share = (counts[g] || 0) / total;
+        el.querySelector(`.readout__bar [data-g="${g}"]`).style.flexGrow = share;
+        el.querySelector(`dd[data-g="${g}"]`).textContent = `${Math.round(share * 100)}%`;
+      });
     },
   };
 }
