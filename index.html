@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluidnotes: a century of gender in perfume</title>
+  <meta name="description" content="How fragrance culture reflects, and sometimes challenges, our ideas of gender: 100+ years of perfume releases, notes and ads." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <!--
+    Story text lives in this file. Numbers wrapped in <span data-stat="…"> are
+    filled in from the data at load time (see src/story/stats.js), so the copy
+    stays in sync with the dataset. Each .step's data-* attributes drive the chart.
+  -->
+
+  <header class="hero">
+    <div>
+      <p class="kicker">Fluidnotes</p>
+      <h1>Gender and fragrance are socially constructed, and both are fluid.</h1>
+      <p class="dek">What smells “feminine” or “masculine” isn’t chemistry. It’s culture, time and storytelling, and it changes just like our ideas of gender.</p>
+      <div class="stats">
+        <div class="stat"><strong data-stat="releasesTotal">–</strong><span>perfume releases since 1900</span></div>
+        <div class="stat"><strong data-stat="perfumes">–</strong><span>perfumes with full note lists</span></div>
+        <div class="stat"><strong data-stat="ads">–</strong><span>perfume ads, 1890–2025</span></div>
+        <div class="stat"><strong data-stat="milestones">–</strong><span>gender milestones</span></div>
+      </div>
+      <p class="scroll-cue">Scroll to begin ↓</p>
+    </div>
+  </header>
+
+  <!-- ===================== CHAPTER 1: RELEASES ===================== -->
+  <section class="chapter-intro prose" id="releases">
+    <p class="kicker">Part 1</p>
+    <h2>A century of “for her” and “for him”</h2>
+    <p>Every perfume is released with a label: for women, for men, or unisex. Tracing those labels year by year, next to milestones in gender history, shows how slowly, and then how quickly, the categories moved.</p>
+  </section>
+
+  <section class="scrolly" data-chapter="releases">
+    <figure class="scrolly__figure" aria-live="polite">
+      <div class="figure__head">
+        <p class="figure__title">New perfumes per year, by gender label</p>
+        <ul class="legend" data-legend="gender"></ul>
+      </div>
+      <div class="timeline-wrap">
+        <div class="chart" data-chart="timeline"></div>
+        <div class="donut-box">
+          <svg data-chart="donut" aria-hidden="true"></svg>
+          <div>
+            <div class="figure__big" data-bind="donut-year">–</div>
+            <div class="milestone" data-bind="donut-text"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="figure__note">Source: Fragrantica release counts. The strip under the chart colours each year by its most common label.</figcaption>
+    </figure>
+
+    <div class="scrolly__steps">
+      <div class="step" data-mode="count">
+        <div class="step__card">
+          <p>Each layer is a year of new perfumes. For most of the century a few hundred launched each year. From the 1990s the industry explodes, reaching <span data-stat="peak:total"></span> releases in <span data-stat="peak:year"></span>.</p>
+        </div>
+      </div>
+      <div class="step" data-mode="share" data-focus="1900,1949" data-year="1920" data-milestones="1918,1920,1921">
+        <div class="step__card">
+          <p>Seen as shares instead of counts, one thing is clear: <mark>for most of the 20th century, women’s perfumes dominated.</mark></p>
+          <p>In 1920, the year American women won the vote, <span data-stat="share:1920:women"></span> of new perfumes were made “for her”. A year later Chanel No. 5 was sold to a new, independent woman.</p>
+        </div>
+      </div>
+      <div class="step" data-mode="share" data-focus="1950,1979" data-year="1969" data-milestones="1969,1973">
+        <div class="step__card">
+          <p>Men’s fragrance grew after the war. By 1969, the year of the Stonewall riots, <span data-stat="share:1969:men"></span> of releases were for men, yet unisex scents were still only <span data-stat="share:1969:unisex"></span>.</p>
+        </div>
+      </div>
+      <div class="step" data-mode="share" data-focus="1990,2009" data-year="1994" data-milestones="1994,2001,2006">
+        <div class="step__card">
+          <p>In 1994 CK One sold one bottle to everyone. Unisex grew from <span data-stat="share:1990:unisex"></span> of releases in 1990 to <span data-stat="share:2009:unisex"></span> by 2009, helped by niche houses like Le Labo.</p>
+        </div>
+      </div>
+      <div class="step" data-mode="share" data-focus="2010,2025" data-year="2015" data-milestones="2015">
+        <div class="step__card">
+          <p>In 2015, the year same-sex marriage became legal across the US, <mark>unisex became the leading category for the first time</mark>: <span data-stat="share:2015:unisex"></span> of releases, ahead of women’s <span data-stat="share:2015:women"></span>.</p>
+        </div>
+      </div>
+      <div class="step" data-mode="share" data-focus="2018,2025" data-year="2018" data-milestones="2017,2020">
+        <div class="step__card">
+          <p>By 2018 unisex made up <span data-stat="share:2018:unisex"></span> of all new releases, and it has stayed above half every year since: a cultural and commercial turning point.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CHAPTER 2: NOTES ===================== -->
+  <section class="chapter-intro prose" id="notes">
+    <p class="kicker">Part 2</p>
+    <h2>What a “feminine” scent is made of</h2>
+    <p>Labels are one thing. The notes inside the bottle show what each era believed women and men should smell like.</p>
+  </section>
+
+  <section class="scrolly" data-chapter="notes">
+    <figure class="scrolly__figure" aria-live="polite">
+      <div class="figure__head">
+        <div>
+          <p class="figure__title" data-bind="notes-title">Top 10 notes</p>
+          <div class="figure__big" data-bind="notes-period">–</div>
+        </div>
+        <ul class="legend" data-legend="gender"></ul>
+      </div>
+      <div class="chart" data-chart="notes-story"></div>
+      <ul class="legend" data-legend="category" style="margin-top: var(--space-2)"></ul>
+      <figcaption class="figure__note">Bar length: share of perfumes in the period that contain the note. Dot: note family. Source: 22,027 dated Fragrantica perfumes. Before 1970, years are grouped by decade.</figcaption>
+    </figure>
+
+    <div class="scrolly__steps">
+      <div class="step" data-start="1900" data-end="1929" data-gender="women">
+        <div class="step__card">
+          <p>In the early 1900s, women’s perfumes were built around flowers. Jasmine and rose lead the list, a reflection of an ideal of femininity that expected women to be soft, graceful and romantic.</p>
+          <p><span class="guess">Check</span> The data shows florals leading but not “almost entirely floral”: musk and woods sit right beside them.</p>
+        </div>
+      </div>
+      <div class="step" data-start="1950" data-end="1969" data-gender="women">
+        <div class="step__card">
+          <p>As women’s roles expanded, so did their scents. By mid-century, notes long coded masculine show up in women’s perfumes: leather is in <span data-stat="note:leather:women:1940:1959"></span> of them, up from <span data-stat="note:leather:women:1900:1919"></span> in the 1900s–10s.</p>
+        </div>
+      </div>
+      <div class="step" data-start="1970" data-end="1979" data-gender="women">
+        <div class="step__card">
+          <p>No longer limited to one ideal, women were portrayed in new and unexpected ways. Fabergé’s <em>Tigress</em> sold women as fierce and animalistic.</p>
+          <div class="step__ad" data-ad="1970-faberge-png-women"></div>
+        </div>
+      </div>
+      <div class="step" data-start="1979" data-end="1979" data-gender="women">
+        <div class="step__card">
+          <p>Chanel No. 19 put a woman in a suit, relaxed and composed among a room full of businessmen. Chanel called it “The unexpected Chanel”.</p>
+          <div class="step__ads" data-ads="1979-chanel19-2-png-women,1979-chanel19-1-png-women"></div>
+        </div>
+      </div>
+      <div class="step" data-start="2020" data-end="2024" data-gender="all">
+        <div class="step__card">
+          <p>Today the top of the list looks much the same for every label. Musk, once an animalic base note, now leads, and most of the people wearing it are buying “unisex”.</p>
+          <p>You can explore every year, gender and note family yourself <a href="#explore">below</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CHAPTER 3: ADS ===================== -->
+  <section class="chapter-intro prose" id="ads">
+    <p class="kicker">Part 3</p>
+    <h2>Who is in the picture?</h2>
+    <p>I collected <span data-stat="ads"></span> perfume ads and grouped them into four eras by their approach to gender. For each ad: who it targets, who appears in it, and how they are portrayed.</p>
+  </section>
+
+  <section class="scrolly" data-chapter="ads">
+    <figure class="scrolly__figure" aria-live="polite">
+      <div class="figure__head">
+        <div>
+          <p class="figure__title" data-bind="era-years">–</p>
+          <div class="figure__big" data-bind="era-name">–</div>
+        </div>
+        <ul class="legend" data-legend="subject"></ul>
+      </div>
+      <p class="figure__note" data-bind="era-desc" style="margin: 0 0 var(--space-3)"></p>
+      <div class="chart" data-chart="ads-story"></div>
+      <figcaption class="figure__note">Each box is a group of ads: who the perfume targets (columns) and who appears in the ad (cells).</figcaption>
+    </figure>
+
+    <div class="scrolly__steps">
+      <div class="step" data-era="idealized-femininity">
+        <div class="step__card">
+          <p><strong>Idealized Femininity, 1900–1949.</strong> Perfume was a symbol of grace and social ritual. Most ads target women and show women, alone, among flowers.</p>
+          <div class="step__ad" data-ad="1910-femmes-png-women"></div>
+        </div>
+      </div>
+      <div class="step" data-era="binary-boom" data-hi-target="men">
+        <div class="step__card">
+          <p><strong>Binary Boom, 1950–1989.</strong> Gender roles were rigid. Scent was sold as a way to attract the opposite sex, not as self-expression.</p>
+          <p>These two Old Spice ads target men but feature only women: “The whole idea of a man’s cologne is to start a kind of fire in a woman.”</p>
+          <div class="step__ads" data-ads="1970-oldspice-png-men,1970-oldspice-2-png-men"></div>
+        </div>
+      </div>
+      <div class="step" data-era="fluidity-emerges" data-hi-target="unisex">
+        <div class="step__card">
+          <p><strong>Fluidity Emerges, 1990–2009.</strong> In 1994 CK One launched with a diverse cast: casually dressed, unposed and unconcerned with gender rules. It became a massive hit and the start of modern unisex marketing.</p>
+          <div class="step__ads" data-ads="1994-ckone-1-png-unisex,1994-ckone-2-png-unisex"></div>
+        </div>
+      </div>
+      <div class="step" data-era="age-of-expression" data-hi-target="unisex">
+        <div class="step__card">
+          <p><strong>Age of Expression, 2010–today.</strong> Ads are more playful, diverse and fluid. Many show no one at all, just a mood, a place or a story.</p>
+          <div class="step__ads" data-ads="2025-phlur-png-unisex,2017-glossier-png-unisex"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="outro prose">
+    <p>Scents aren’t “his” or “hers” anymore. They’re just yours, if they feel right. Look back, trace the shifts, and follow the journey that brought us here.</p>
+  </section>
+
+  <!-- ===================== EXPLORE ===================== -->
+  <section class="explore" id="explore">
+    <div class="explore__inner">
+      <div class="prose" style="padding: 0; margin: 0 0 var(--space-8)">
+        <p class="kicker">Explore</p>
+        <h2>Your turn</h2>
+      </div>
+
+      <div class="panel">
+        <h3>Notes through time</h3>
+        <div class="controls">
+          <div class="control">
+            <label for="year-slider">Year: <strong data-bind="explore-period">–</strong></label>
+            <input id="year-slider" type="range" min="1900" max="2024" step="1" value="2000" />
+          </div>
+          <div class="control"><span class="visually-hidden" id="g-label">Gender</span>
+            <div class="seg" role="group" aria-labelledby="g-label" data-seg="gender">
+              <button type="button" data-value="all" aria-pressed="true">All</button>
+              <button type="button" data-value="women" aria-pressed="false">Women</button>
+              <button type="button" data-value="men" aria-pressed="false">Men</button>
+              <button type="button" data-value="unisex" aria-pressed="false">Unisex</button>
+            </div>
+          </div>
+          <div class="control"><span class="visually-hidden" id="l-label">Note layer</span>
+            <div class="seg" role="group" aria-labelledby="l-label" data-seg="layer">
+              <button type="button" data-value="any" aria-pressed="true">All layers</button>
+              <button type="button" data-value="top" aria-pressed="false">Top</button>
+              <button type="button" data-value="middle" aria-pressed="false">Heart</button>
+              <button type="button" data-value="base" aria-pressed="false">Base</button>
+            </div>
+          </div>
+          <div class="control">
+            <label for="cat-select">Note family</label>
+            <select id="cat-select"><option value="all">All families</option></select>
+          </div>
+          <div class="control">
+            <label for="note-search">Search notes</label>
+            <input id="note-search" type="search" placeholder="e.g. vanilla" autocomplete="off" />
+          </div>
+        </div>
+        <div class="explore-notes">
+          <div>
+            <div class="chart" data-chart="notes-explore"></div>
+            <p class="figure__note">Click a note to see its rise and fall.</p>
+          </div>
+          <div class="note-detail" hidden>
+            <p class="figure__title">Share of perfumes containing <span data-bind="note-name"></span></p>
+            <ul class="legend" data-legend="gender"></ul>
+            <div class="chart" data-chart="note-trend"></div>
+            <p class="figure__note">5-year bins; gaps where a label has fewer than 15 perfumes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>The ad archive</h3>
+        <div class="controls">
+          <div class="control"><span class="visually-hidden" id="era-label">Era</span>
+            <div class="seg" role="group" aria-labelledby="era-label" data-seg="era"></div>
+          </div>
+          <ul class="legend" data-legend="subject"></ul>
+        </div>
+        <div class="ads-explore">
+          <div class="chart" data-chart="ads-explore"></div>
+          <div class="emotions" data-bind="emotions"></div>
+        </div>
+        <div class="gallery" data-bind="gallery"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="methods prose" id="methods">
+    <h3>About the data</h3>
+    <ul data-bind="methods"></ul>
+  </footer>
+
+  <div class="tooltip" role="tooltip"></div>
+  <dialog class="ad-modal" aria-label="Ad details">
+    <button class="ad-modal__close" type="button" aria-label="Close">×</button>
+    <div class="ad-modal__body"></div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

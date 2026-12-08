@@ -1,0 +1,79 @@
+/* ==========================================================================
+   DESIGN TOKENS — the only file you need to restyle the site.
+   Everything visual (colour, type, spacing, motion) reads from these
+   variables, including the D3 charts (see src/lib/tokens.js).
+   The current values are deliberately neutral placeholders.
+   ========================================================================== */
+
+:root {
+  /* ---- Surfaces & ink ---- */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f4f4f4;        /* alternating sections, chart panels */
+  --color-surface: #ffffff;       /* step cards, modals */
+  --color-ink: #1a1a1a;           /* body text */
+  --color-ink-muted: #6b6b6b;     /* captions, axis labels */
+  --color-rule: #d9d9d9;          /* gridlines, borders */
+  --color-accent: #1a1a1a;        /* links, focus, active controls */
+  --color-highlight: #ffe9a8;     /* <mark> in step text */
+
+  /* ---- Data colours: gender (perfume label / ad target) ---- */
+  --color-women: #b8b8b8;
+  --color-men: #6e6e6e;
+  --color-unisex: #2b2b2b;
+
+  /* ---- Data colours: who appears in an ad ---- */
+  --color-subject-women: var(--color-women);
+  --color-subject-men: var(--color-men);
+  --color-subject-both: #9a9a9a;
+  --color-subject-unclear: #d4d4d4;
+  --color-subject-none: #ececec;
+
+  /* ---- Data colours: note categories (from notes_mapping.json) ---- */
+  --cat-floral: #f7e3e3;
+  --cat-oriental: #eddacc;
+  --cat-woody: #dfd1c7;
+  --cat-aromatic: #e3dbe4;
+  --cat-citrus: #efeddb;
+  --cat-green: #e2e9df;
+  --cat-water: #e4e5f0;
+  --cat-fruity: #f2e9d4;
+  --cat-gourmand: #e5d9dd;
+  --cat-others: #e7e5e5;
+
+  /* ---- Type ---- */
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-chart: var(--font-body);
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-hero: clamp(2.25rem, 1.4rem + 4vw, 5rem);
+  --leading: 1.55;
+  --weight-bold: 650;
+
+  /* ---- Space & shape ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --measure: 38rem;               /* max width of reading text */
+  --page-max: 80rem;
+  --radius: 4px;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.12);
+
+  /* ---- Motion ---- */
+  --duration: 600ms;              /* chart transitions */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}
