@@ -1,0 +1,1312 @@
+[
+  {
+    "name": "CK2",
+    "year": 2016,
+    "gender": "unisex",
+    "brand": "Calvin Klein",
+    "country": "united-states",
+    "ad-image": "2016-calvin-klein-ck2.jpg",
+    "copy": "a new scent for #the2ofus by calvin klein",
+    "source_url": "https://www.wallpaper.com/lifestyle/calvin-klein-launches-new-version-of-old-classic-ck2-with-campaign-by-ryan-mcginley",
+    "credit": "Ryan McGinley",
+    "caption": "a new scent for #the2ofus by calvin klein",
+    "caption_url": "",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "A four-panel collage around a tall clear ck2 bottle: two young women hang upside down from a chain-link fence laughing; a young man holds a young woman from behind at dusk; two shirtless young men lean together in orange light; two people kiss underwater.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "smiling",
+            "pose_action": "hanging upside down from a chain-link fence, arms raised",
+            "emotion_tags": [
+              "joyful",
+              "playful",
+              "happy",
+              "relaxed",
+              "connected"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "smiling",
+            "pose_action": "hanging upside down beside her friend, hair falling",
+            "emotion_tags": [
+              "joyful",
+              "playful",
+              "happy",
+              "relaxed",
+              "connected"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "standing, held from behind, looking at the camera",
+            "emotion_tags": [
+              "calm",
+              "composed",
+              "intimate",
+              "connected",
+              "serious"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "standing behind her, hands on her waist",
+            "emotion_tags": [
+              "intimate",
+              "calm",
+              "close",
+              "serious",
+              "composed"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "serious",
+            "pose_action": "shirtless, leaning against his friend, staring at the camera",
+            "emotion_tags": [
+              "intense",
+              "composed",
+              "close",
+              "connected",
+              "mysterious"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "shirtless, head resting on his friend's shoulder",
+            "emotion_tags": [
+              "intense",
+              "calm",
+              "close",
+              "connected",
+              "thoughtful"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "hidden face",
+            "pose_action": "kissing underwater, hands in the other's hair",
+            "emotion_tags": [
+              "romantic",
+              "passionate",
+              "intimate",
+              "affectionate",
+              "close"
+            ]
+          },
+          {
+            "gender": "unclear",
+            "facial_expression": "hidden face",
+            "pose_action": "kissing underwater, holding the other",
+            "emotion_tags": [
+              "romantic",
+              "passionate",
+              "intimate",
+              "affectionate",
+              "close"
+            ]
+          }
+        ],
+        "people_count": 8,
+        "nudity": "partial",
+        "sexual_suggestiveness": "suggestive",
+        "interaction_type": "group",
+        "mood_tags": [
+          "youthful",
+          "playful",
+          "intimate",
+          "vibrant",
+          "modern"
+        ]
+      }
+    },
+    "unique_id": "CK2_2016_2016-calvin-klein-ck2.jpg",
+    "url": "https://www.fragrantica.com/perfume/Calvin-Klein/CK2-32563.html",
+    "Top": [
+      "wasabi",
+      "violet leaf",
+      "mandarin orange",
+      "pear"
+    ],
+    "Middle": [
+      "pebbles",
+      "hedione",
+      "orris root",
+      "peony",
+      "rose"
+    ],
+    "Base": [
+      "vetiver",
+      "white musk",
+      "incense",
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Bloom",
+    "year": 2017,
+    "gender": "women",
+    "brand": "Gucci",
+    "country": "italy",
+    "ad-image": "2017-gucci-bloom.jpg",
+    "copy": "Bringing to life the idea of Gucci Bloom, the campaign stars Dakota Johnson, Petra Collins and Hari Nef.",
+    "source_url": "https://www.dazeddigital.com/fashion/article/36953/1/see-hari-petra-dakotas-flower-tastic-gucci-fragrance-ad",
+    "credit": "Glen Luchford",
+    "caption": "Bringing to life the idea of Gucci Bloom, the campaign stars Dakota Johnson, Petra Collins and Hari Nef.",
+    "caption_url": "https://www.gucci.com/us/en/st/stories/article/pre-fall-2017-bloom-fragrance-adv-shoppable",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "Three women in floral Gucci dresses stand waist-deep in an overgrown flower garden in front of old townhouses; two on the right link arms.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "serious",
+            "pose_action": "standing in the flowers, hands clasped, looking at the camera",
+            "emotion_tags": [
+              "composed",
+              "poised",
+              "calm",
+              "mysterious",
+              "confident"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "standing arm in arm with her friend, looking at the camera",
+            "emotion_tags": [
+              "calm",
+              "composed",
+              "thoughtful",
+              "poised",
+              "connected"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "leaning on her friend's arm, hand raised to her chest",
+            "emotion_tags": [
+              "close",
+              "connected",
+              "calm",
+              "dreamy",
+              "poised"
+            ]
+          }
+        ],
+        "people_count": 3,
+        "nudity": "no",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "group",
+        "mood_tags": [
+          "romantic",
+          "floral",
+          "vintage",
+          "dreamy",
+          "artistic"
+        ]
+      }
+    },
+    "unique_id": "Bloom_2017_2017-gucci-bloom.jpg",
+    "url": "https://www.fragrantica.com/perfume/gucci/gucci-bloom-44894.html",
+    "Top": [
+      "jasmine"
+    ],
+    "Middle": [
+      "tuberose"
+    ],
+    "Base": [
+      "rangoon creeper"
+    ]
+  },
+  {
+    "name": "Gabrielle",
+    "year": 2017,
+    "gender": "women",
+    "brand": "Chanel",
+    "country": "france",
+    "ad-image": "2017-chanel-gabrielle.jpg",
+    "copy": "",
+    "source_url": "https://www.dazeddigital.com/fashion/article/37181/1/watch-kristen-stewart-strip-bare-new-chanel-fragrance-karl-lagerfeld-gabrielle",
+    "credit": "",
+    "caption": "",
+    "caption_url": "",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "A close profile portrait of a woman with short tousled hair and bare shoulders against a warm golden background, gazing ahead.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "serious",
+            "pose_action": "in profile, bare shoulder turned to the camera, gazing into the distance",
+            "emotion_tags": [
+              "focused",
+              "intense",
+              "strong",
+              "composed",
+              "confident"
+            ]
+          }
+        ],
+        "people_count": 1,
+        "nudity": "partial",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "alone",
+        "mood_tags": [
+          "elegant",
+          "bold",
+          "refined",
+          "warm",
+          "timeless"
+        ]
+      }
+    },
+    "unique_id": "Gabrielle_2017_2017-chanel-gabrielle.jpg",
+    "url": "https://www.fragrantica.com/perfume/chanel/gabrielle-43718.html",
+    "Top": [
+      "grapefruit",
+      "mandarin orange",
+      "black currant"
+    ],
+    "Middle": [
+      "orange blossom",
+      "jasmine",
+      "ylang-ylang",
+      "tuberose",
+      "lily-of-the-valley",
+      "pear",
+      "pink pepper"
+    ],
+    "Base": [
+      "musk",
+      "sandalwood",
+      "cashmeran",
+      "orris"
+    ]
+  },
+  {
+    "name": "Mémoire d'une Odeur",
+    "year": 2019,
+    "gender": "unisex",
+    "brand": "Gucci",
+    "country": "italy",
+    "ad-image": "2019-gucci-memoire-dune-odeur.jpg",
+    "copy": "inclusive, genderless, and ageless",
+    "source_url": "https://fashionista.com/2019/08/gucci-harry-styles-memoire-d-une-odeur-fragrance-campaign",
+    "credit": "Glen Luchford",
+    "caption": "inclusive, genderless, and ageless",
+    "caption_url": "https://www.fragrantica.com/news/Harry-Styles-as-the-Face-of-the-New-Gucci-Fragrance-M%C3%A9moire-d-une-Odeur-12379.html",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "A scrapbook-style collage: a group picnics in long grass in front of a ruined stone building, surrounded by photo-booth strips, a handwritten note and a large green Mémoire d'une Odeur bottle. (People counted in the main photograph only.)",
+        "people": [
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "sitting on a cushion in the grass, hand on his knee",
+            "emotion_tags": [
+              "relaxed",
+              "calm",
+              "content",
+              "thoughtful",
+              "connected"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "standing, reading aloud from a small red book",
+            "emotion_tags": [
+              "focused",
+              "engaged",
+              "calm",
+              "composed",
+              "thoughtful"
+            ]
+          },
+          {
+            "gender": "unclear",
+            "facial_expression": "neutral",
+            "pose_action": "reclining in the foreground holding an apple",
+            "emotion_tags": [
+              "relaxed",
+              "calm",
+              "dreamy",
+              "content",
+              "thoughtful"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "sitting on the rug eating an apple",
+            "emotion_tags": [
+              "relaxed",
+              "content",
+              "calm",
+              "engaged",
+              "connected"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "sitting cross-legged in a white dress and feathered headdress",
+            "emotion_tags": [
+              "calm",
+              "serene",
+              "relaxed",
+              "dreamy",
+              "content"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "thoughtful",
+            "pose_action": "sitting on a stool, chin in hand",
+            "emotion_tags": [
+              "thoughtful",
+              "calm",
+              "relaxed",
+              "engaged",
+              "content"
+            ]
+          },
+          {
+            "gender": "unclear",
+            "facial_expression": "neutral",
+            "pose_action": "standing in the background in a long blue cape",
+            "emotion_tags": [
+              "calm",
+              "composed",
+              "mysterious",
+              "poised",
+              "serene"
+            ]
+          }
+        ],
+        "people_count": 7,
+        "nudity": "no",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "group",
+        "mood_tags": [
+          "whimsical",
+          "artistic",
+          "dreamy",
+          "vintage",
+          "natural"
+        ]
+      }
+    },
+    "unique_id": "MmoireduneOdeur_2019_2019-gucci-memoire-dune-odeur.jpg",
+    "url": "https://www.fragrantica.com/perfume/gucci/memoire-d-une-odeur-56096.html",
+    "Top": [
+      "chamomile",
+      "bitter almond"
+    ],
+    "Middle": [
+      "musk",
+      "indian jasmine",
+      "jasmine"
+    ],
+    "Base": [
+      "sandalwood",
+      "cedar",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Born in Roma Donna",
+    "year": 2019,
+    "gender": "women",
+    "brand": "Valentino",
+    "country": "italy",
+    "ad-image": "2019-valentino-born-in-roma.jpg",
+    "copy": "The new Born In Roma fragrances: a disruption of the classic, representing a new generation of openness and diversity",
+    "source_url": "https://cosmeticsbusiness.com/valentino-casts-models-adut-akech-and-anwar-hadid-for-new-born-in-roma-fragrance-campaign--158780",
+    "credit": "Inez & Vinoodh",
+    "caption": "The new Born In Roma fragrances: a disruption of the classic, representing a new generation of openness and diversity",
+    "caption_url": "https://www.youtube.com/watch?v=JYbOTO2Tlrc",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "In front of a Roman villa, a woman in a strapless pink gown looks back over her bare shoulder at the camera while a young man in a leather jacket leans his face against her back.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "seductive",
+            "pose_action": "looking back over her bare shoulder at the camera",
+            "emotion_tags": [
+              "confident",
+              "alluring",
+              "poised",
+              "sensual",
+              "mysterious"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "thoughtful",
+            "pose_action": "leaning his face against her back, eyes lowered",
+            "emotion_tags": [
+              "intimate",
+              "calm",
+              "close",
+              "thoughtful",
+              "sensual"
+            ]
+          }
+        ],
+        "people_count": 2,
+        "nudity": "partial",
+        "sexual_suggestiveness": "suggestive",
+        "interaction_type": "romantic",
+        "mood_tags": [
+          "romantic",
+          "sensual",
+          "elegant",
+          "intimate",
+          "mysterious"
+        ]
+      }
+    },
+    "unique_id": "BorninRomaDonna_2019_2019-valentino-born-in-roma.jpg",
+    "url": "https://www.fragrantica.com/perfume/Valentino/Valentino-Donna-Born-In-Roma-55805.html",
+    "Top": [
+      "black currant",
+      "pink pepper",
+      "bergamot"
+    ],
+    "Middle": [
+      "jasmine",
+      "jasmine sambac",
+      "jasmine tea"
+    ],
+    "Base": [
+      "bourbon vanilla",
+      "cashmeran",
+      "guaiac wood"
+    ]
+  },
+  {
+    "name": "Born in Roma Uomo",
+    "year": 2019,
+    "gender": "men",
+    "brand": "Valentino",
+    "country": "italy",
+    "ad-image": "2019-valentino-born-in-roma.jpg",
+    "copy": "The new Born In Roma fragrances: a disruption of the classic, representing a new generation of openness and diversity",
+    "source_url": "https://cosmeticsbusiness.com/valentino-casts-models-adut-akech-and-anwar-hadid-for-new-born-in-roma-fragrance-campaign--158780",
+    "credit": "Inez & Vinoodh",
+    "caption": "The new Born In Roma fragrances: a disruption of the classic, representing a new generation of openness and diversity",
+    "caption_url": "https://www.youtube.com/watch?v=JYbOTO2Tlrc",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "In front of a Roman villa, a woman in a strapless pink gown looks back over her bare shoulder at the camera while a young man in a leather jacket leans his face against her back.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "seductive",
+            "pose_action": "looking back over her bare shoulder at the camera",
+            "emotion_tags": [
+              "confident",
+              "alluring",
+              "poised",
+              "sensual",
+              "mysterious"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "thoughtful",
+            "pose_action": "leaning his face against her back, eyes lowered",
+            "emotion_tags": [
+              "intimate",
+              "calm",
+              "close",
+              "thoughtful",
+              "sensual"
+            ]
+          }
+        ],
+        "people_count": 2,
+        "nudity": "partial",
+        "sexual_suggestiveness": "suggestive",
+        "interaction_type": "romantic",
+        "mood_tags": [
+          "romantic",
+          "sensual",
+          "elegant",
+          "intimate",
+          "mysterious"
+        ]
+      }
+    },
+    "unique_id": "BorninRomaUomo_2019_2019-valentino-born-in-roma.jpg",
+    "url": "https://www.fragrantica.com/perfume/Valentino/Valentino-Uomo-Born-in-Roma-55963.html",
+    "Top": [
+      "mineral notes",
+      "violet leaf",
+      "salt"
+    ],
+    "Middle": [
+      "sage",
+      "ginger"
+    ],
+    "Base": [
+      "woody notes",
+      "vetiver"
+    ]
+  },
+  {
+    "name": "Libre",
+    "year": 2019,
+    "gender": "women",
+    "brand": "Yves Saint Laurent",
+    "country": "france",
+    "ad-image": "2019-ysl-libre.jpg",
+    "copy": "",
+    "source_url": "https://cosmeticsbusiness.com/yves-saint-laurent-beaut-reveals-libre-fragrance-campaign-starring-ambassador-dua-lipa-157860",
+    "credit": "Nabil Elderkin",
+    "caption": "",
+    "caption_url": "",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "A woman in a short black dress with a plunging neckline strides alone down the centre of a steel-arch desert bridge under a clear blue sky.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "confident",
+            "pose_action": "walking towards the camera down the middle of the road",
+            "emotion_tags": [
+              "confident",
+              "bold",
+              "strong",
+              "assertive",
+              "composed"
+            ]
+          }
+        ],
+        "people_count": 1,
+        "nudity": "partial",
+        "sexual_suggestiveness": "suggestive",
+        "interaction_type": "alone",
+        "mood_tags": [
+          "bold",
+          "confident",
+          "modern",
+          "chic",
+          "glamorous"
+        ]
+      }
+    },
+    "unique_id": "Libre_2019_2019-ysl-libre.jpg",
+    "url": "https://www.fragrantica.com/perfume/Yves-Saint-Laurent/Libre-56077.html",
+    "Top": [
+      "lavender",
+      "mandarin orange",
+      "black currant",
+      "petitgrain"
+    ],
+    "Middle": [
+      "lavender",
+      "orange blossom",
+      "jasmine"
+    ],
+    "Base": [
+      "madagascar vanilla",
+      "musk",
+      "cedar",
+      "ambergris"
+    ]
+  },
+  {
+    "name": "Lil Fleur",
+    "year": 2020,
+    "gender": "unisex",
+    "brand": "Byredo",
+    "country": "sweden",
+    "ad-image": "2020-byredo-lil-fleur.jpg",
+    "copy": "Walking around with no worries in a musical art life",
+    "source_url": "https://hypebeast.com/2020/6/byredo-lil-fleur-eau-de-parfum-ben-gorham-craig-mcdean-campaign-unisex",
+    "credit": "Craig McDean",
+    "caption": "Walking around with no worries in a musical art life",
+    "caption_url": "",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "A portrait of a smiling young woman with braces in denim overalls against a lilac background; hand-drawn eyes, lips, flowers and the words 'walking around with no worries in a musical art life' are sketched over her face.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "smiling",
+            "pose_action": "facing the camera, a freesia tucked into her overalls",
+            "emotion_tags": [
+              "happy",
+              "playful",
+              "joyful",
+              "content",
+              "charming"
+            ]
+          }
+        ],
+        "people_count": 1,
+        "nudity": "no",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "alone",
+        "mood_tags": [
+          "playful",
+          "youthful",
+          "whimsical",
+          "artistic",
+          "charming"
+        ]
+      }
+    },
+    "unique_id": "LilFleur_2020_2020-byredo-lil-fleur.jpg",
+    "url": "https://www.fragrantica.com/perfume/Byredo/Lil-Fleur-60487.html",
+    "Top": [
+      "saffron",
+      "cassis",
+      "tangerine"
+    ],
+    "Middle": [
+      "damask rose",
+      "leather"
+    ],
+    "Base": [
+      "ambergris",
+      "woody notes",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Fenty Eau de Parfum",
+    "year": 2021,
+    "gender": "unisex",
+    "brand": "Fenty Beauty",
+    "country": "united-states",
+    "ad-image": "2021-fenty-eau-de-parfum.jpg",
+    "copy": "I wanted a rich color that really represented all genders from across all walks of life. Brown is my favorite color. Brown is who I am. Brown is what I come from.",
+    "source_url": "https://www.marieclaire.com/beauty/a37193871/rihanna-fenty-parfum-launch/",
+    "credit": "",
+    "caption": "I wanted a rich color that really represented all genders from across all walks of life. Brown is my favorite color. Brown is who I am. Brown is what I come from.",
+    "caption_url": "https://www.fragrantica.com/perfume/Fenty/Fenty-68677.html",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "Two halves: a black-and-white portrait of a woman with long straight hair and a leather jacket slipping off her shoulder, and the amber Fenty bottle casting a warm shadow on white.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "serious",
+            "pose_action": "head tilted, gazing past the camera",
+            "emotion_tags": [
+              "confident",
+              "strong",
+              "composed",
+              "intense",
+              "poised"
+            ]
+          }
+        ],
+        "people_count": 1,
+        "nudity": "partial",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "alone",
+        "mood_tags": [
+          "bold",
+          "confident",
+          "modern",
+          "sophisticated",
+          "warm"
+        ]
+      }
+    },
+    "unique_id": "FentyEaudeParfum_2021_2021-fenty-eau-de-parfum.jpg",
+    "url": "https://www.fragrantica.com/perfume/Fenty/Fenty-68677.html",
+    "Top": [
+      "blueberry",
+      "tangerine"
+    ],
+    "Middle": [
+      "bulgarian rose",
+      "geranium",
+      "magnolia"
+    ],
+    "Base": [
+      "patchouli",
+      "musk"
+    ]
+  },
+  {
+    "name": "Hero",
+    "year": 2021,
+    "gender": "men",
+    "brand": "Burberry",
+    "country": "united-kingdom",
+    "ad-image": "2021-burberry-hero.jpg",
+    "copy": "",
+    "source_url": "https://theimpression.com/burberry-hero-fragrance-fall-2021-ad-campaign/",
+    "credit": "Mario Sorrenti",
+    "caption": "",
+    "caption_url": "",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "A man with wet, tousled hair stares straight into the camera from shoulder-deep in the sea, his reflection in the water below.",
+        "people": [
+          {
+            "gender": "man",
+            "facial_expression": "serious",
+            "pose_action": "submerged to the chin in open water, staring at the camera",
+            "emotion_tags": [
+              "intense",
+              "focused",
+              "strong",
+              "serious",
+              "mysterious"
+            ]
+          }
+        ],
+        "people_count": 1,
+        "nudity": "partial",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "alone",
+        "mood_tags": [
+          "intense",
+          "masculine",
+          "natural",
+          "mysterious",
+          "bold"
+        ]
+      }
+    },
+    "unique_id": "Hero_2021_2021-burberry-hero.jpg",
+    "url": "https://www.fragrantica.com/perfume/burberry/hero-68627.html",
+    "Top": [
+      "bergamot"
+    ],
+    "Middle": [
+      "juniper",
+      "black pepper"
+    ],
+    "Base": [
+      "atlas cedar",
+      "virginian cedar",
+      "himalayan cedar"
+    ]
+  },
+  {
+    "name": "Eyes Closed",
+    "year": 2022,
+    "gender": "unisex",
+    "brand": "Byredo",
+    "country": "sweden",
+    "ad-image": "2022-byredo-eyes-closed.jpg",
+    "copy": "",
+    "source_url": "https://www.attitude.co.uk/style/byredo-eyes-closed-fragrance-campaign-celebrates-same-sex-kisses-414549/",
+    "credit": "Alasdair McLellan",
+    "caption": "",
+    "caption_url": "",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "Two young men kiss with their eyes closed under green trees; one in a black sleeveless top holds the other, who is shirtless, by the neck.",
+        "people": [
+          {
+            "gender": "man",
+            "facial_expression": "intimate",
+            "pose_action": "kissing, eyes closed, in a black sleeveless top",
+            "emotion_tags": [
+              "intimate",
+              "passionate",
+              "romantic",
+              "affectionate",
+              "close"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "intimate",
+            "pose_action": "shirtless, kissing back, a hand on his neck",
+            "emotion_tags": [
+              "intimate",
+              "passionate",
+              "romantic",
+              "sensual",
+              "connected"
+            ]
+          }
+        ],
+        "people_count": 2,
+        "nudity": "partial",
+        "sexual_suggestiveness": "intimate",
+        "interaction_type": "romantic",
+        "mood_tags": [
+          "intimate",
+          "romantic",
+          "sensual",
+          "passionate",
+          "natural"
+        ]
+      }
+    },
+    "unique_id": "EyesClosed_2022_2022-byredo-eyes-closed.jpg",
+    "url": "https://www.fragrantica.com/perfume/Byredo/Eyes-Closed-76339.html",
+    "Top": [
+      "cinnamon",
+      "cardamom"
+    ],
+    "Middle": [
+      "orris",
+      "carrot",
+      "ginger"
+    ],
+    "Base": [
+      "papyrus",
+      "patchouli"
+    ]
+  },
+  {
+    "name": "Paradoxe",
+    "year": 2022,
+    "gender": "women",
+    "brand": "Prada",
+    "country": "italy",
+    "ad-image": "2022-prada-paradoxe.jpg",
+    "copy": "Prada Paradoxe, the new women’s fragrance that celebrates the multi-dimensionality of a woman impossible to frame.",
+    "source_url": "https://www.1913group.com/en/news-media/news-section/prada-paradoxe.html",
+    "credit": "",
+    "caption": "Prada Paradoxe, the new women’s fragrance that celebrates the multi-dimensionality of a woman impossible to frame.",
+    "caption_url": "https://www.prnewswire.com/news-releases/prada-reveals-prada-paradoxe-fragrance-film-campaign-301608597.html",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "A print ad: a woman with a short pixie cut and a Prada triangle earring rests her chin on her arm beside the pink triangular Paradoxe bottle on a mint-green background, with 'The new refillable fragrance' and a QR code.",
+        "people": [
+          {
+            "gender": "woman",
+            "facial_expression": "confident",
+            "pose_action": "chin resting on her arm, looking straight at the camera",
+            "emotion_tags": [
+              "confident",
+              "composed",
+              "focused",
+              "poised",
+              "bold"
+            ]
+          }
+        ],
+        "people_count": 1,
+        "nudity": "no",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "alone",
+        "mood_tags": [
+          "modern",
+          "bold",
+          "chic",
+          "confident",
+          "sophisticated"
+        ]
+      }
+    },
+    "unique_id": "Paradoxe_2022_2022-prada-paradoxe.jpg",
+    "url": "https://www.fragrantica.com/perfume/prada/prada-paradoxe-75668.html",
+    "Top": [
+      "pear",
+      "tangerine",
+      "bergamot"
+    ],
+    "Middle": [
+      "orange blossom",
+      "neroli essence",
+      "neroli",
+      "jasmine sambac"
+    ],
+    "Base": [
+      "bourbon vanilla",
+      "amber",
+      "white musk",
+      "benzoin"
+    ]
+  },
+  {
+    "name": "Guilty Elixir de Parfum pour Femme",
+    "year": 2023,
+    "gender": "women",
+    "brand": "Gucci",
+    "country": "italy",
+    "ad-image": "2023-gucci-guilty.jpg",
+    "copy": "Julia Garner, Elliot Page and A$AP Rocky co-create a world of open-hearted bliss in the new Gucci Guilty campaign. In this space of imagination, they celebrate the countless iterations of love, embodying self-acceptance and showing how openness unleashes the purest form of expression.",
+    "source_url": "https://cosmeticsbusiness.com/a-ap-rocky-julia-garner-and-elliot-page-are-the-new-faces-of-gucci-guilty-207059",
+    "credit": "Glen Luchford",
+    "caption": "Julia Garner, Elliot Page and A$AP Rocky co-create a world of open-hearted bliss in the new Gucci Guilty campaign. In this space of imagination, they celebrate the countless iterations of love, embodying self-acceptance and showing how openness unleashes the purest form of expression.",
+    "caption_url": "https://www.youtube.com/watch?v=s2rD36QwGcQ",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "Three side-by-side portraits against brown curtains: a man in a ruffled shirt with a lily, a man with a fringe in a tropical-print shirt, and a woman with platinum curls in a mint fur.",
+        "people": [
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "head tilted, lips parted, a pink lily at his collar",
+            "emotion_tags": [
+              "confident",
+              "calm",
+              "alluring",
+              "relaxed",
+              "composed"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "facing the camera straight on",
+            "emotion_tags": [
+              "calm",
+              "composed",
+              "thoughtful",
+              "poised",
+              "serious"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "serious",
+            "pose_action": "facing the camera, chin slightly raised",
+            "emotion_tags": [
+              "composed",
+              "mysterious",
+              "poised",
+              "serious",
+              "glamorous"
+            ]
+          }
+        ],
+        "people_count": 3,
+        "nudity": "no",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "group",
+        "mood_tags": [
+          "bold",
+          "artistic",
+          "glamorous",
+          "modern",
+          "vintage"
+        ]
+      }
+    },
+    "unique_id": "GuiltyElixirdeParfumpourFemme_2023_2023-gucci-guilty.jpg",
+    "url": "https://www.fragrantica.com/perfume/gucci/gucci-guilty-elixir-de-parfum-pour-femme-84546.html",
+    "Top": [
+      "violet",
+      "mandora",
+      "bergamot"
+    ],
+    "Middle": [
+      "wisteria",
+      "osmanthus",
+      "rose"
+    ],
+    "Base": [
+      "tonka bean",
+      "patchouli",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Guilty Elixir de Parfum pour Homme",
+    "year": 2023,
+    "gender": "men",
+    "brand": "Gucci",
+    "country": "italy",
+    "ad-image": "2023-gucci-guilty.jpg",
+    "copy": "Julia Garner, Elliot Page and A$AP Rocky co-create a world of open-hearted bliss in the new Gucci Guilty campaign. In this space of imagination, they celebrate the countless iterations of love, embodying self-acceptance and showing how openness unleashes the purest form of expression.",
+    "source_url": "https://cosmeticsbusiness.com/a-ap-rocky-julia-garner-and-elliot-page-are-the-new-faces-of-gucci-guilty-207059",
+    "credit": "Glen Luchford",
+    "caption": "Julia Garner, Elliot Page and A$AP Rocky co-create a world of open-hearted bliss in the new Gucci Guilty campaign. In this space of imagination, they celebrate the countless iterations of love, embodying self-acceptance and showing how openness unleashes the purest form of expression.",
+    "caption_url": "https://www.youtube.com/watch?v=s2rD36QwGcQ",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "Three side-by-side portraits against brown curtains: a man in a ruffled shirt with a lily, a man with a fringe in a tropical-print shirt, and a woman with platinum curls in a mint fur.",
+        "people": [
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "head tilted, lips parted, a pink lily at his collar",
+            "emotion_tags": [
+              "confident",
+              "calm",
+              "alluring",
+              "relaxed",
+              "composed"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "facing the camera straight on",
+            "emotion_tags": [
+              "calm",
+              "composed",
+              "thoughtful",
+              "poised",
+              "serious"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "serious",
+            "pose_action": "facing the camera, chin slightly raised",
+            "emotion_tags": [
+              "composed",
+              "mysterious",
+              "poised",
+              "serious",
+              "glamorous"
+            ]
+          }
+        ],
+        "people_count": 3,
+        "nudity": "no",
+        "sexual_suggestiveness": "neutral",
+        "interaction_type": "group",
+        "mood_tags": [
+          "bold",
+          "artistic",
+          "glamorous",
+          "modern",
+          "vintage"
+        ]
+      }
+    },
+    "unique_id": "GuiltyElixirdeParfumpourHomme_2023_2023-gucci-guilty.jpg",
+    "url": "https://www.fragrantica.com/perfume/Gucci/Guilty-Elixir-de-Parfum-pour-Homme-84547.html",
+    "Top": [
+      "orange blossom",
+      "nutmeg",
+      "pimento seeds"
+    ],
+    "Middle": [
+      "orange blossom",
+      "orris",
+      "osmanthus"
+    ],
+    "Base": [
+      "vanilla",
+      "ambrofix",
+      "benzoin",
+      "patchouli"
+    ]
+  },
+  {
+    "name": "CK Everyone",
+    "year": 2020,
+    "gender": "unisex",
+    "brand": "Calvin Klein",
+    "country": "united-states",
+    "ad-image": "2020-calvin-klein-ck-everyone.jpg",
+    "copy": "I am one, I am many. I love everyone of me.",
+    "source_url": "https://www.businesswire.com/news/home/20200129005245/en/",
+    "credit": "Glen Luchford",
+    "caption": "I am one, I am many. I love everyone of me.",
+    "caption_url": "https://www.businesswire.com/news/home/20200129005245/en/",
+    "source_added": "2026-12-11",
+    "analysis_by": "claude",
+    "analysis": {
+      "vision": {
+        "description": "A print ad: a crowd of young models in black tanks, bras and underwear pile together on a pale backdrop, the same faces repeating across the frame, ringed by a handwritten loop of \"I love her attitude, I love their music, I love his energy...\". The clear CK Everyone bottle stands in front above the line \"I love everyone of me.\"",
+        "people": [
+          {
+            "gender": "unclear",
+            "facial_expression": "neutral",
+            "pose_action": "kissing the cheek of the person beside them",
+            "emotion_tags": [
+              "affectionate",
+              "close",
+              "playful",
+              "connected",
+              "intimate"
+            ]
+          },
+          {
+            "gender": "unclear",
+            "facial_expression": "neutral",
+            "pose_action": "leaning into the group, arm around a shoulder",
+            "emotion_tags": [
+              "close",
+              "connected",
+              "calm",
+              "relaxed",
+              "engaged"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "standing in a bra and underwear at the centre",
+            "emotion_tags": [
+              "confident",
+              "composed",
+              "bold",
+              "poised",
+              "calm"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "standing in a bra, hand on the shoulder in front",
+            "emotion_tags": [
+              "confident",
+              "calm",
+              "composed",
+              "connected",
+              "relaxed"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "pink-haired, arm around the man beside him",
+            "emotion_tags": [
+              "confident",
+              "close",
+              "connected",
+              "relaxed",
+              "bold"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "confident",
+            "pose_action": "pink-haired, shirtless in the middle of the group",
+            "emotion_tags": [
+              "confident",
+              "bold",
+              "strong",
+              "relaxed",
+              "connected"
+            ]
+          },
+          {
+            "gender": "man",
+            "facial_expression": "neutral",
+            "pose_action": "pink-haired, in an open black shirt",
+            "emotion_tags": [
+              "composed",
+              "confident",
+              "connected",
+              "calm",
+              "bold"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "in front, holding the arm of the person beside her",
+            "emotion_tags": [
+              "close",
+              "affectionate",
+              "connected",
+              "calm",
+              "engaged"
+            ]
+          },
+          {
+            "gender": "unclear",
+            "facial_expression": "neutral",
+            "pose_action": "leaning on the shoulder of the person in front",
+            "emotion_tags": [
+              "close",
+              "affectionate",
+              "connected",
+              "relaxed",
+              "intimate"
+            ]
+          },
+          {
+            "gender": "unclear",
+            "facial_expression": "neutral",
+            "pose_action": "bending forward, head tilted, in a black tank",
+            "emotion_tags": [
+              "playful",
+              "engaged",
+              "curious",
+              "relaxed",
+              "connected"
+            ]
+          },
+          {
+            "gender": "woman",
+            "facial_expression": "neutral",
+            "pose_action": "on the right edge, leaning towards the group",
+            "emotion_tags": [
+              "engaged",
+              "connected",
+              "curious",
+              "calm",
+              "playful"
+            ]
+          }
+        ],
+        "people_count": 11,
+        "nudity": "partial",
+        "sexual_suggestiveness": "suggestive",
+        "interaction_type": "group",
+        "mood_tags": [
+          "bold",
+          "youthful",
+          "playful",
+          "intimate",
+          "modern"
+        ]
+      }
+    },
+    "unique_id": "CKEveryone_2020_2020-calvin-klein-ck-everyone.jpg",
+    "url": "https://www.fragrantica.com/perfume/calvin-klein/ck-everyone-eau-de-toilette-59021.html",
+    "Top": [
+      "orange oil",
+      "ginger"
+    ],
+    "Middle": [
+      "watery notes",
+      "tea"
+    ],
+    "Base": [
+      "musk",
+      "cedar",
+      "amber",
+      "patchouli"
+    ]
+  }
+]

@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCsv } from './lib/csv.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const legacy = (...p) => path.join(root, 'legacy', ...p);
@@ -186,28 +187,6 @@ write('shelf.json', { families: Object.keys(SCENT_FAMILY), items: shelf });
 // ---------- today's shelf: how 57 retailer and brand sites sort fragrance ----------
 // Source: data/todays_shelf_fragrance_nav_2026-12.csv (research snapshot, 8 Dec 2026;
 // column definitions in data/todays_shelf_README.md).
-function parseCsv(text) {
-  const rows = [];
-  let row = [], field = '', q = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (q) {
-      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (ch === '"') q = false;
-      else field += ch;
-    } else if (ch === '"') q = true;
-    else if (ch === ',') { row.push(field); field = ''; }
-    else if (ch === '\n' || ch === '\r') {
-      if (ch === '\r' && text[i + 1] === '\n') i++;
-      row.push(field); field = '';
-      if (row.some((c) => c !== '')) rows.push(row);
-      row = [];
-    } else field += ch;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  const [head, ...body] = rows;
-  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
-}
 const sitesCsv = path.join(root, 'data', 'todays_shelf_fragrance_nav_2026-12.csv');
 if (fs.existsSync(sitesCsv)) {
   const NICHE = ['niche-luxury', 'niche-lifestyle', 'designer-niche', 'DTC beauty'];
@@ -243,11 +222,14 @@ const sizesFile = path.join(root, 'public', 'ads', 'sizes.json');
 const sizes = fs.existsSync(sizesFile) ? read(sizesFile) : {};
 if (!Object.keys(sizes).length) console.warn('No thumbnails yet: run "npm run thumbs" then "npm run prepare-data" again.');
 const cleanAds = [];
-for (const a of ads) {
+// One ad record (thesis or new) → the compact shape the site uses.
+//   localImage: path of the original image from the project root
+//   full:       link for "Full-size image" in the detail view
+function addAd(a, { localImage, full, source = null }) {
   const v = a.analysis?.vision || {};
   const target = (a.gender || '').toLowerCase();
-  const key = `${a['ad-image']}|${target}`;
-  if (seenAd.has(key)) { dupAds++; continue; }
+  const key = `${localImage}|${target}`;
+  if (seenAd.has(key)) { dupAds++; return; }
   seenAd.add(key);
 
   const people = (v.people || []).map((p) => {
@@ -264,7 +246,7 @@ for (const a of ads) {
   const inter = INTERACT[v.interaction_type] || 'none';
   if (inter !== v.interaction_type) bump(`interaction "${v.interaction_type}" → "${inter}"`);
 
-  const file = path.basename(a['ad-image']);
+  const file = path.basename(localImage);
   const id = `${slugify(file)}-${target}`;
   const size = sizes[id];
   cleanAds.push({
@@ -275,11 +257,11 @@ for (const a of ads) {
     era: eraFor(a.year),
     target,
     subject,
-    image: size ? `ads/medium/${id}.jpg` : a.public_url,   // ~720px local copy
-    thumb: size ? `ads/thumb/${id}.jpg` : a.public_url,    // ~240px local copy
-    full: a.public_url,                                      // original, hosted on GitHub
+    image: size ? `ads/medium/${id}.jpg` : full,   // ~720px local copy
+    thumb: size ? `ads/thumb/${id}.jpg` : full,    // ~240px local copy
+    full: full || `ads/medium/${id}.jpg`,
     aspect: size ? +(size.w / size.h).toFixed(3) : 0.75,     // width / height
-    localImage: `legacy/ad/${a['ad-image']}`,
+    localImage,
     copy: (a.copy || '').trim(),
     description: v.description || '',
     people,
@@ -289,11 +271,32 @@ for (const a of ads) {
     moods: v.mood_tags || [],
     notes: { top: a.Top || [], middle: a.Middle || [], base: a.Base || [] },
     url: a.url || '',
+    ...(source ? { source } : {}),
   });
 }
+
+// thesis ads (originals hosted on GitHub)
+for (const a of ads) addAd(a, { localImage: `legacy/ad/${a['ad-image']}`, full: a.public_url });
+
 notes.push(
   `ad_analysis.json: ${ads.length} records. Two shared the same unique_id but were different ads (Lucien Lelong 1930 has two images; Dolce & Gabbana 1992 is one image used for a women's and a men's scent), so ids are rebuilt from image + target. ${dupAds} exact repeats dropped; ${cleanAds.length} ads kept.`
 );
+// new ads collected after the thesis: images in data/ads_inbox/, analysis in
+// data/ads_recent.json (see data/ads_inbox/README.md)
+const recentFile = path.join(root, 'data', 'ads_recent.json');
+const recentAds = fs.existsSync(recentFile) ? read(recentFile) : [];
+let recentKept = 0;
+for (const a of recentAds) {
+  const localImage = `data/ads_inbox/${a['ad-image']}`;
+  if (!a.analysis?.vision) { console.warn(`ads_recent.json: ${a['ad-image']} has no analysis yet, skipped`); continue; }
+  if (!fs.existsSync(path.join(root, localImage))) { console.warn(`ads_recent.json: image missing: ${localImage}, skipped`); continue; }
+  const before = cleanAds.length;
+  addAd(a, { localImage, full: '', source: { url: a.source_url || '', credit: a.credit || '', added: a.source_added || '', copyUrl: a.caption_url || '' } });
+  recentKept += cleanAds.length - before;
+}
+if (recentAds.length) {
+  notes.push(`data/ads_recent.json: ${recentKept} ads added after the thesis (images in data/ads_inbox/, sources and credits in each ad's detail view). Their vision tags were written by Claude, not GPT-4o like the thesis ads, using the same questions and vocabulary (GUESS: the two may judge borderline cases such as "suggestive" differently).`);
+}
 notes.push(
   'Off-schema labels from the vision analysis were folded back into the main categories (GUESS): ' +
     Object.entries(relabels).map(([k, v]) => `${k} ×${v}`).join('; ')

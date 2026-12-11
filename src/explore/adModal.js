@@ -38,7 +38,10 @@ export function setupAdModal(data) {
             ${notes}
           </dl>
           ${people ? `<p class="figure__title" style="margin-top:var(--space-4)">People and emotions</p><ul class="legend" style="flex-direction:column;align-items:flex-start">${people}</ul>` : ''}
-          <p class="figure__note"><a href="${esc(a.full)}" target="_blank" rel="noopener">Full-size image</a>${a.url ? ` · <a href="${esc(a.url)}" target="_blank" rel="noopener">Fragrantica page</a>` : ''}</p>
+          <p class="figure__note"><a href="${esc(a.full)}" target="_blank" rel="noopener">Full-size image</a>${a.url ? ` · <a href="${esc(a.url)}" target="_blank" rel="noopener">Fragrantica page</a>` : ''}${
+            a.source?.url ? ` · <a href="${esc(a.source.url)}" target="_blank" rel="noopener">Source</a>` : ''}${
+            a.source?.credit ? ` · ${esc(a.source.credit)}` : ''}${
+            a.source?.copyUrl ? ` · <a href="${esc(a.source.copyUrl)}" target="_blank" rel="noopener">Quote source</a>` : ''}</p>
         </div>`;
       dialog.showModal();
     },
