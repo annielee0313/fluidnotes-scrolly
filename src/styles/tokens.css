@@ -10,32 +10,29 @@
   --color-bg: #ffffff;
   --color-bg-alt: #f4f4f4;        /* alternating sections, chart panels */
   --color-surface: #ffffff;       /* step cards, modals */
-  --color-ink: #1a1a1a;           /* body text */
+  --color-ink: #262B2E;           /* body text */
   --color-ink-muted: #6b6b6b;     /* captions, axis labels */
   --color-rule: #d9d9d9;          /* gridlines, borders */
-  --color-accent: #1a1a1a;        /* links, focus, active controls */
+  --color-accent: #262B2E;        /* links, focus, active controls */
   --color-highlight: #ffe9a8;     /* <mark> in step text */
 
-  /* ---- Data colours: gender (perfume label / ad target) ---- */
+  /* ---- Data colours: gender (perfume label / ad target) ----
+     The only hues in the charts. Scents stay neutral; emphasis is bold vs faded. */
   --color-women: #F2C3FF;
   --color-men: #5DAFFF;
   --color-unisex: #00D098;
   --fold: 22%;                   /* folded poster corner (cover + story ads) */
 
   /* ---- Data colours: individual notes in trend charts ---- */
-  --color-series-1: #1a1a1a;
+  --color-series-1: #262B2E;
   --color-series-2: #7a7a7a;
   --color-series-3: #b5b5b5;
 
   /* ---- History rail: the two tracks ---- */
-  --color-rail-gender: #1a1a1a;
+  --color-rail-gender: #262B2E;
   --color-rail-fragrance: #9a9a9a;
   --rail-h: 64px;                 /* height of the pinned history strip */
 
-  /* ---- Data colours: regions (Today's shelf survey) ---- */
-  --color-region-west: #2b2b2b;
-  --color-region-east-asia: #8c8c8c;
-  --color-region-se-asia: #c9c9c9;
 
   /* ---- Data colours: who appears in an ad ---- */
   --color-subject-women: var(--color-women);
@@ -44,33 +41,46 @@
   --color-subject-unclear: #d4d4d4;
   --color-subject-none: #ececec;
 
-  /* ---- Data colours: note categories (from notes_mapping.json) ---- */
-  --cat-floral: #f7e3e3;
-  --cat-oriental: #eddacc;
-  --cat-woody: #dfd1c7;
-  --cat-aromatic: #e3dbe4;
-  --cat-citrus: #efeddb;
-  --cat-green: #e2e9df;
-  --cat-water: #e4e5f0;
-  --cat-fruity: #f2e9d4;
-  --cat-gourmand: #e5d9dd;
-  --cat-others: #e7e5e5;
-
-  /* ---- Type ---- */
-  --font-display: Georgia, 'Times New Roman', serif;
-  --font-sub: 'Besley', Georgia, serif;   /* cover subhead (Google Fonts) */
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  /* ---- Type ----
+     Two voices: Gowun Batang (serif) for titles and subheads, Apfel Grotezk
+     (sans) for everything you read or scan: body, labels, charts, UI.
+     Sizes and leading follow Apple's HIG text styles (17px body) with
+     Notion-style 1.5 body leading: tighter as type gets bigger. */
+  --font-title: 'Aboreto', Georgia, serif;          /* title page headline (Google Fonts, caps only) */
+  --tracking-title: -0.1em;
+  --font-display: 'Gowun Batang', Georgia, serif;   /* chapter titles, big numbers, quotes (Google Fonts) */
+  --font-sub: var(--font-display);                  /* subheads */
+  --font-body: 'Apfel Grotezk', system-ui, -apple-system, 'Segoe UI', sans-serif; /* public/fonts/apfel-grotezk (OFL) */
+  --font-mono: 'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace; /* kickers ("Part 1") (Google Fonts) */
   --font-chart: var(--font-body);
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-  --text-hero: clamp(2.25rem, 1.4rem + 4vw, 5rem);
-  --leading: 1.55;
-  --weight-bold: 650;
+  /* Type roles: use these, never raw px. Each role is a size + leading pair;
+     pick by what the text IS, not how big it should look.
+       display  title page headline        Aboreto
+       title    chapter titles, big numbers Gowun Batang
+       sub      subheads                    Gowun Batang
+       dek      the lede dek                Gowun Batang
+       lead     the cover subhead           Gowun Batang
+       body     reading text, UI, labels    Apfel Grotezk
+       small    kickers, legends, captions  Apfel Grotezk
+       micro    chart axes and tick labels  Apfel Grotezk */
+  --type-display: clamp(1.875rem, 0.8rem + 3.7vw, 3.75rem); /* 30–60 */
+  --type-title: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); /* 28–40 */
+  --type-sub: 1.3125rem;   /* 21 */
+  --type-dek: 1.125rem;    /* 18  lede dek */
+  --type-lead: 1rem;       /* 16  cover subhead */
+  --type-body: 0.875rem;   /* 14 */
+  --type-small: 0.75rem;   /* 12 */
+  --type-micro: 0.6875rem; /* 11 */
+
+  --leading-display: 1.08;
+  --leading-title: 1.15;
+  --leading-sub: 1.3;
+  --leading-body: 1.6;     /* small text needs more air */
+  --leading-small: 1.4;
+  --tracking-display: -0.01em;
+  --tracking-caps: 0.08em; /* small uppercase labels */
+  --weight-bold: 500;      /* Apfel Grotezk Mittel */
 
   /* ---- Space & shape ---- */
   --space-1: 0.25rem;
@@ -81,7 +91,8 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --measure: 38rem;               /* max width of reading text */
+  --space-section: clamp(5rem, 3rem + 6vw, 9rem); /* 80–144  between sections */
+  --measure: 34rem;               /* max width of reading text: ~75 characters of 14px body */
   --page-max: 80rem;
   --radius: 4px;
   --shadow-card: 0 1px 3px rgb(0 0 0 / 0.12);
@@ -89,6 +100,21 @@
   /* ---- Motion ---- */
   --duration: 600ms;              /* chart transitions */
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Traditional Chinese: Noto TC for the characters, a touch larger and looser */
+:root:lang(zh) {
+  --font-title: 'Noto Serif TC', 'Songti TC', serif;
+  --tracking-title: 0.02em;
+  --font-display: 'Noto Serif TC', 'Songti TC', serif;
+  --font-body: 'Apfel Grotezk', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-mono: 'Space Mono', 'Noto Sans TC', 'PingFang TC', monospace;
+  --type-body: 0.9375rem;  /* 15 */
+  --leading-display: 1.3;
+  --leading-title: 1.3;
+  --leading-sub: 1.6;
+  --leading-body: 1.8;
+  --tracking-display: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

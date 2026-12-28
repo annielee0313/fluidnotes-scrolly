@@ -4,6 +4,7 @@
 import * as d3 from 'd3';
 import { GENDERS, SUBJECTS, subjectColor, duration, GENDER_LABEL, SUBJECT_LABEL } from '../lib/tokens.js';
 import { asset } from '../lib/data.js';
+import { t as tr, isZh } from '../i18n/index.js';
 
 export function createAdUnits(container, { onOpen } = {}) {
   const svg = d3.select(container).append('svg').attr('role', 'img');
@@ -46,11 +47,11 @@ export function createAdUnits(container, { onOpen } = {}) {
     })));
 
     svg.attr('aria-label', GENDERS.map((g, i) =>
-      `${groups[i].length} ads target ${g}: ${SUBJECTS.map((sub) => `${groups[i].filter((a) => a.subject === sub).length} ${SUBJECT_LABEL[sub]}`).join(', ')}`).join('. '));
+      `${tr('{n} ads target {g}', { n: groups[i].length, g: tr(g) })}: ${SUBJECTS.map((sub) => `${groups[i].filter((a) => a.subject === sub).length} ${SUBJECT_LABEL[sub]}`).join(', ')}`).join('. '));
 
     gHeads.selectAll('text').data(GENDERS).join('text').attr('class', 'label-strong')
       .attr('x', (_, i) => i * (colW + colGap)).attr('y', 16)
-      .text((g, i) => `${colW < 110 ? GENDER_LABEL[g] : `Targets ${g}`} · ${groups[i].length}`);
+      .text((g, i) => `${colW < 110 ? (isZh ? tr(g) : GENDER_LABEL[g]) : tr('Targets {g}', { g: tr(g) })} · ${groups[i].length}`);
 
     const isHi = (d) => !highlight ||
       ((!highlight.target || highlight.target === d.target) && (!highlight.subject || highlight.subject === d.subject));
@@ -67,7 +68,7 @@ export function createAdUnits(container, { onOpen } = {}) {
           .on('click', (_, d) => onOpen?.(d.id))
           .on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onOpen?.(d.id); } })
           .on('pointerenter', (ev, d) => tip.classed('is-visible', true)
-            .html(`<strong>${d.name}</strong>, ${d.year}<br>${SUBJECT_LABEL[d.subject]} · targets ${d.target}`))
+            .html(`<strong>${d.name}</strong>, ${d.year}<br>${SUBJECT_LABEL[d.subject]} · ${tr('targets {g}', { g: tr(d.target) })}`))
           .on('pointermove', (ev) => tip.style('left', `${ev.clientX + 12}px`).style('top', `${ev.clientY + 12}px`))
           .on('pointerleave', () => tip.classed('is-visible', false));
         g.append('rect').attr('class', 'unit-frame');
@@ -75,7 +76,8 @@ export function createAdUnits(container, { onOpen } = {}) {
         return g;
       },
       (update) => update,
-      (exit) => exit.transition(t).attr('opacity', 0).remove()
+      // a leaving square fires no pointerleave, so close its tooltip with it
+      (exit) => { if (exit.size()) tip.classed('is-visible', false); return exit.attr('pointer-events', 'none').transition(t).attr('opacity', 0).remove(); }
     );
 
     units.select('rect')

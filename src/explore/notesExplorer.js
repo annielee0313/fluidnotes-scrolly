@@ -3,6 +3,7 @@ import { createNoteBars } from '../charts/noteBars.js';
 import { createNoteTrend } from '../charts/noteTrend.js';
 import { topNotes, perfumeCounts, periodFor, noteTrend, titleCase } from '../lib/data.js';
 import { bindSeg } from './controls.js';
+import { t, scent, period } from '../i18n/index.js';
 
 export function setupNotesExplorer(data) {
   const state = { year: 2000, gender: 'all', layer: 'any', category: 'all', search: '', note: null };
@@ -12,7 +13,7 @@ export function setupNotesExplorer(data) {
   const slider = document.getElementById('year-slider');
   const catSelect = document.getElementById('cat-select');
 
-  catSelect.insertAdjacentHTML('beforeend', data.categories.map((c) => `<option>${c.name}</option>`).join(''));
+  catSelect.insertAdjacentHTML('beforeend', data.categories.map((c) => `<option value="${c.name}">${t(c.name)}</option>`).join(''));
 
   const bars = createNoteBars(wrap.querySelector('[data-chart="notes-explore"]'), {
     onSelect(name) { state.note = name; renderDetail(); },
@@ -21,7 +22,7 @@ export function setupNotesExplorer(data) {
 
   function render() {
     const p = periodFor(state.year);
-    periodEl.textContent = p.label;
+    periodEl.textContent = period(p.label);
     const rows = topNotes(data.notes, { start: p.start, end: p.end, ...state });
     bars.update({ rows, gender: state.gender, perfumes: perfumeCounts(data.notes, p.start, p.end) });
   }
@@ -30,7 +31,7 @@ export function setupNotesExplorer(data) {
     detail.hidden = !on;
     wrap.classList.toggle('has-detail', on);
     if (!on) return;
-    detail.querySelector('[data-bind="note-name"]').textContent = titleCase(state.note);
+    detail.querySelector('[data-bind="note-name"]').textContent = scent(titleCase(state.note));
     // wait a frame so the panel has a size before drawing
     requestAnimationFrame(() => trend.update(noteTrend(data.notes, state.note)));
   }

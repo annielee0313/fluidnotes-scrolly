@@ -1,5 +1,6 @@
-// Chapter 3 controller: one square per ad, regrouped for each era.
+// Chapter 2 controller (ads): one square per ad, regrouped for each era.
 import { createAdUnits } from '../charts/adUnits.js';
+import { t } from '../i18n/index.js';
 
 export function setupAds(data, openAd) {
   const root = document.querySelector('[data-chapter="ads"]');
@@ -15,9 +16,8 @@ export function setupAds(data, openAd) {
         ? { target: el.dataset.hiTarget, subject: el.dataset.hiSubject }
         : null;
       units.update({ ads, highlight });
-      bind('era-name').textContent = era.name;
-      bind('era-years').textContent = `${era.start}–${era.end} · ${ads.length} ads · ${era.approach}`;
-      bind('era-desc').textContent = era.description;
+      bind('era-name').textContent = t(era.name);
+      bind('era-years').textContent = `${era.start}–${era.end} · ${t('{n} ads', { n: ads.length })}`;
     },
   };
 }

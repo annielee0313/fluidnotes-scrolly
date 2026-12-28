@@ -8,9 +8,9 @@ import { renderLogo, animateLogo } from './logo.js';
 import { createYearBars } from './yearBars.js';
 import { asset } from '../lib/data.js';
 
-// share of the cover's scroll spent travelling, then resting on 2025, then "going in"
+// share of the cover's scroll spent travelling, then resting on the last year, then "going in"
 const TRAVEL_END = 0.7;
-const HOLD_END = 0.86;
+export const HOLD_END = 0.86;
 const LOAD_TIMEOUT = 4000; // don't wait longer than this for thumbnails after the letters land
 
 export function setupHero(data, openAd) {
@@ -33,6 +33,7 @@ export function setupHero(data, openAd) {
     revealed = true;
     intro.finish();
     hero.classList.add('is-revealed');
+    hero.dispatchEvent(new Event('hero:revealed'));
     scene?.reveal();
   }
   const timeout = new Promise((res) => setTimeout(res, LOAD_TIMEOUT));

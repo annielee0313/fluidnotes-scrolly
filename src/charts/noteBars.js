@@ -2,8 +2,9 @@
 // Bar length = share of perfumes in the period that contain the note,
 // split into gender segments (or a single gender when filtered).
 import * as d3 from 'd3';
-import { GENDERS, genderColor, categoryColor, duration } from '../lib/tokens.js';
+import { GENDERS, genderColor, duration } from '../lib/tokens.js';
 import { titleCase, pct } from '../lib/data.js';
+import { t as tr, scent, listSep } from '../i18n/index.js';
 
 export function createNoteBars(container, { onSelect } = {}) {
   const svg = d3.select(container).append('svg').attr('role', 'img');
@@ -38,8 +39,8 @@ export function createNoteBars(container, { onSelect } = {}) {
     const band = d3.scaleBand().domain(data.map((d) => d.name)).range([0, h]).paddingInner(0.28);
     const bh = Math.min(28, band.bandwidth());
 
-    svg.attr('aria-label', `Top notes: ${data.map((d) => `${d.name} ${pct(d.share)}`).join(', ')}`);
-    empty.attr('x', w / 2).attr('y', h / 2).text(data.length ? '' : 'No notes match these filters');
+    svg.attr('aria-label', tr('Top notes: {list}', { list: data.map((d) => `${scent(d.name)} ${pct(d.share)}`).join(listSep) }));
+    empty.attr('x', w / 2).attr('y', h / 2).text(data.length ? '' : tr('No notes match these filters'));
 
     const row = gRows.selectAll('g.bar-row').data(data, (d) => d.name).join(
       (enter) => {
@@ -48,7 +49,7 @@ export function createNoteBars(container, { onSelect } = {}) {
           .attr('tabindex', onSelect ? 0 : null)
           .on('click', (_, d) => select(d.name))
           .on('keydown', (ev, d) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(d.name); } });
-        g.append('circle').attr('r', 5);
+        g.append('rect').attr('class', 'row-bg').attr('rx', 4); // hover / selected background
         g.append('text').attr('class', 'bar-label').attr('dy', '0.35em');
         g.append('g').attr('class', 'segs');
         g.append('text').attr('class', 'bar-value').attr('dy', '0.35em');
@@ -60,10 +61,11 @@ export function createNoteBars(container, { onSelect } = {}) {
     row.classed('is-selected', (d) => d.name === selected)
       .transition(t).attr('opacity', 1)
       .attr('transform', (d) => `translate(0,${band(d.name) + band.bandwidth() / 2})`);
-    row.select('circle').attr('cx', 6).attr('fill', (d) => categoryColor(d.category))
-      .attr('stroke', 'currentColor').attr('stroke-opacity', 0.25);
-    row.select('.bar-label').attr('x', 16).text((d) => titleCase(d.name))
-      .each(function () { truncate(this, labelW - 20); });
+    // full row, a little wider than the text so the label isn't flush with the edge
+    const rowH = band.step() - 4;
+    row.select('.row-bg').attr('x', -8).attr('width', w + 16).attr('y', -rowH / 2).attr('height', rowH);
+    row.select('.bar-label').attr('x', 0).text((d) => scent(titleCase(d.name)))
+      .each(function () { truncate(this, labelW - 8); });
     row.select('.segs').attr('transform', `translate(${labelW},0)`)
       .selectAll('rect').data((d) => d.segs, (s) => s.key).join('rect')
       .attr('y', -bh / 2).attr('height', bh).attr('fill', (s) => genderColor(s.key))

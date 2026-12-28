@@ -2,3 +2,6 @@ node_modules/
 dist/
 .DS_Store
 *.log
+
+# raw downloads (large, licensed separately; prepare-data reads them)
+data/raw/

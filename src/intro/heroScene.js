@@ -9,14 +9,15 @@
 // tokens). Hovering folds the corner further; clicking flips the poster over
 // to show its details on the back; clicking the back opens the full ad.
 import * as THREE from 'three';
-import { token } from '../lib/tokens.js';
+import { token, SUBJECT_LABEL } from '../lib/tokens.js';
 import { asset } from '../lib/data.js';
+import { t, isZh } from '../i18n/index.js';
 
 const CAM_Z = 10;
 const FOV = 35;
 const LENS = 1.6;         // lens strength: higher = bigger centre, tighter edges
-const FOLD = 0.24;         // folded corner size, as a share of card width
-const FOLD_HOVER = 0.42;
+const FOLD = 0.15;         // folded corner size, as a share of card width
+const FOLD_HOVER = 0.28;
 // each row slides sideways by its own share of a column, so posters don't line up in columns
 const ROW_SHIFT = [0, 0.55, 0.2, 0.75, 0.4, 0.9];
 
@@ -43,7 +44,7 @@ function backTexture(ad, color) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d');
   g.fillStyle = color; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#111';
+  g.fillStyle = '#262B2E';
   const font = getComputedStyle(document.documentElement).getPropertyValue('--font-body') || 'sans-serif';
   const lines = (text, x, y, maxW, lh, f) => {
     g.font = f; let line = ''; let yy = y;
@@ -59,10 +60,10 @@ function backTexture(ad, color) {
   g.font = `600 22px ${font}`; g.fillText(String(ad.year), 24, y); y += 34;
   y = lines(ad.name, 24, y, W - 48, 32, `600 28px ${font}`) + 8;
   g.font = `16px ${font}`;
-  g.fillText(`For ${ad.target}`, 24, y); y += 22;
-  if (ad.subject) { g.fillText(`Shows: ${ad.subject}`, 24, y); y += 30; }
+  g.fillText(t('For {g}', { g: t(ad.target) }), 24, y); y += 22;
+  if (ad.subject) { g.fillText(t('Shows: {s}', { s: isZh ? SUBJECT_LABEL[ad.subject] : ad.subject }), 24, y); y += 30; }
   if (ad.description) lines(ad.description, 24, y, W - 48, 22, `15px ${font}`);
-  g.font = `600 16px ${font}`; g.fillText('Click to open the ad →', 24, H - 28);
+  g.font = `600 16px ${font}`; g.fillText(t('Click to open the ad →'), 24, H - 28);
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -130,13 +131,16 @@ export function createHeroScene(stage, ads, { onOpen, onYear } = {}) {
     const visH = 2 * CAM_Z * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const visW = visH * camera.aspect;
     const narrow = width < 600;
-    const rows = narrow ? 6 : 5;
-    const gridH = visH * (narrow ? 0.74 : 0.8);       // grid fills the screen above the year bars
+    const rows = 6;
+    // breathing room: a clear band above the grid and above the year bars (5% from the bottom)
+    const padTop = visH * 0.12;   // centre cards grow under the lens, so leave extra room
+    const padBottom = visH * (narrow ? 0.22 : 0.2);
+    const gridH = visH - padTop - padBottom;
     const cellH = gridH / rows;
     const cardH = cellH * 0.62;
     const colW = cellH * (narrow ? 0.9 : 0.95);
     const cols = Math.ceil(cards.length / rows);
-    L = { visW, visH, rows, cellH, cardH, colW, cols, gridW: cols * colW, top: visH / 2 - visH * 0.04, gridH };
+    L = { visW, visH, rows, cellH, cardH, colW, cols, gridW: cols * colW, top: visH / 2 - padTop, gridH };
   }
 
   // eased twice: p1 follows the scroll, p2 follows p1, so motion eases in and out

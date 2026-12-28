@@ -1,10 +1,10 @@
 // Fills data-driven numbers, legends and ad thumbnails into the story HTML.
 import { fmt, pct, asset, familyGap } from '../lib/data.js';
 import { GENDERS, SUBJECTS, GENDER_LABEL, SUBJECT_LABEL } from '../lib/tokens.js';
+import { t } from '../i18n/index.js';
 
 export function fillStats(data) {
   const byYear = new Map(data.releases.map((d) => [d.year, d]));
-  const peak = data.releases.reduce((a, b) => (b.total > a.total ? b : a));
 
   const resolve = (key) => {
     const [kind, ...args] = key.split(':');
@@ -12,9 +12,18 @@ export function fillStats(data) {
       case 'releasesTotal': return fmt.format(Math.round(data.meta.releasesTotal / 1000) * 1000).replace(/,000$/, 'k');
       case 'perfumes': return fmt.format(data.meta.perfumes);
       case 'perfumesRounded': return `${fmt.format(Math.floor(data.meta.perfumes / 1000) * 1000)}+`;
+      case 'perfumesFloor': return fmt.format(Math.floor(data.meta.perfumes / 1000) * 1000); // for "over 140,000"
       case 'ads': return fmt.format(data.meta.ads);
       case 'milestones': return fmt.format(data.meta.milestones);
-      case 'peak': return args[0] === 'year' ? String(peak.year) : fmt.format(peak.total);
+      case 'accord': { // accord:NAME:GENDER:ERA → share of that label's perfumes the accord defines in the era (e.g. "2020–25")
+        const a = data.accords?.accords.find((x) => x.name === args[0]);
+        const e = data.accords?.eras.findIndex((x) => x.label === args[2]);
+        return a && e >= 0 && a.share[args[1]][e] != null ? pct(a.share[args[1]][e]) : '–';
+      }
+      case 'unisexRead': { // unisexRead:ACCORD:READ → share of voted unisex perfumes with the accord that read that way
+        const r = data.accords?.unisexRead[args[0]];
+        return r ? pct(r[args[1]]) : '–';
+      }
       case 'share': { // share:YEAR:GENDER
         const d = byYear.get(+args[0]);
         return d ? pct(d[args[1]] / d.total) : '–';
@@ -28,13 +37,22 @@ export function fillStats(data) {
         if (n) for (const [y, arr] of Object.entries(n.years)) if (+y >= +s && +y <= +e) hit += arr[gi];
         return all ? pct(hit / all) : '–';
       }
-      case 'sites': { // sites:all | sites:retailer:checked | sites:retailer:gendered
-        const list = data.shelfSites || [];
-        if (args[0] === 'all') return String(list.length);
-        const g = list.filter((x) => x.group === args[0]);
-        if (args[1] === 'checked') return String(g.filter((x) => x.nav !== 'unverified').length);
-        if (args[1] === 'gendered') return String(g.filter((x) => x.nav === 'yes' || x.nav === 'coded').length);
-        return String(g.length);
+      case 'noteMix': { // noteMix:NAME:GENDER:START:END → share of perfumes containing NAME that carry that label
+        const [name, g, s, e] = args;
+        const n = data.notes.notes.find((x) => x.name === name);
+        if (!n) return '–';
+        const sum = [0, 0, 0];
+        for (const [y, arr] of Object.entries(n.years)) if (+y >= +s && +y <= +e) GENDERS.forEach((_, i) => { sum[i] += arr[i]; });
+        const all = sum[0] + sum[1] + sum[2];
+        return all ? pct(sum[GENDERS.indexOf(g)] / all) : '–';
+      }
+      case 'perceived': { // perceived:LABEL:READ → share of that label's voted perfumes read that way
+        const t = data.perceived?.byLabel[args[0]];
+        return t ? pct(t[args[1]]) : '–';
+      }
+      case 'perceivedPeriod': { // perceivedPeriod:LABEL:START:READ
+        const r = data.perceived?.byPeriod[args[0]].find((d) => d.start === +args[1]);
+        return r ? pct(r[args[2]]) : '–';
       }
       case 'gap': { // gap:A:B:DECADE → difference in note-family mix
         const row = familyGap(data.categoryShare, args[0], args[1]).find((r) => r.x === +args[2]);
@@ -54,20 +72,13 @@ export function fillLegends(data) {
   document.querySelectorAll('[data-legend="subject"]').forEach((ul) => {
     ul.innerHTML = SUBJECTS.map((s) => item(`--color-subject-${s}`, SUBJECT_LABEL[s])).join('');
   });
-  document.querySelectorAll('[data-legend="region"]').forEach((ul) => {
-    ul.innerHTML = [['West', 'west'], ['East Asia', 'east-asia'], ['Southeast Asia', 'se-asia']]
-      .map(([label, k]) => `<li><span class="swatch" style="background:var(--color-region-${k});border-radius:50%"></span>${label}</li>`).join('');
-  });
-  document.querySelectorAll('[data-legend="category"]').forEach((ul) => {
-    ul.innerHTML = data.categories.map((c) => item(`--cat-${c.name.toLowerCase()}`, c.name)).join('');
-  });
 }
 
 export function adFigure(ad, { caption = true } = {}) {
   if (!ad) return '';
   return `<figure class="step__ad" style="margin:0">
-    <button type="button" class="fold" data-open-ad="${ad.id}" style="--fold-color:var(--color-${ad.target});border:0;padding:0;background:none;cursor:zoom-in;width:100%">
-      <img src="${asset(ad.image)}" alt="${ad.name} ad, ${ad.year}: ${ad.description.replace(/"/g, '&quot;')}" loading="lazy" />
+    <button type="button" class="fold" data-open-ad="${ad.id}" style="--fold-color:var(--color-${ad.target});border:0;padding:0;background:none;cursor:zoom-in">
+      <img src="${asset(ad.image)}" alt="${t('{name} ad, {year}', ad)}: ${ad.description.replace(/"/g, '&quot;')}" loading="lazy" />
     </button>
     ${caption ? `<figcaption>${ad.name}, ${ad.year}</figcaption>` : ''}
   </figure>`;

@@ -1,5 +1,5 @@
 // Cover scroll indicator: a strip of stacked bars, one per period of perfume
-// releases (1900–2025). Bars start grey; as the cover scrolls through time,
+// releases (1900–2024). Bars start grey; as the cover scrolls through time,
 // every period up to the current year shows its women / men / unisex mix.
 // Bar height follows the number of releases (log scale), so busy decades
 // stand taller without the early years disappearing.

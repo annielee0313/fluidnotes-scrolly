@@ -3,10 +3,11 @@
 import * as d3 from 'd3';
 import { genderColor, duration } from '../lib/tokens.js';
 import { pct } from '../lib/data.js';
+import { t as tr, mood } from '../i18n/index.js';
 
 const SIDES = [
-  { key: 'woman', color: 'women', label: 'Women pictured' },
-  { key: 'man', color: 'men', label: 'Men pictured' },
+  { key: 'woman', color: 'women', label: tr('Women pictured') },
+  { key: 'man', color: 'men', label: tr('Men pictured') },
 ];
 
 export function createEmotionButterfly(container) {
@@ -39,8 +40,8 @@ export function createEmotionButterfly(container) {
     const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.woman, r.man)) || 1]).range([0, half - 30]);
     const band = d3.scaleBand().domain(rows.map((r) => r.e)).range([headH, h]).paddingInner(0.25);
 
-    empty.attr('x', w / 2).attr('y', h / 2).text(rows.length ? '' : 'No people in these ads');
-    svg.attr('aria-label', rows.map((r) => `${r.e}: women ${pct(r.woman)}, men ${pct(r.man)}`).join('; '));
+    empty.attr('x', w / 2).attr('y', h / 2).text(rows.length ? '' : tr('No people in these ads'));
+    svg.attr('aria-label', rows.map((r) => `${mood(r.e)}: ${tr('women')} ${pct(r.woman)}, ${tr('men')} ${pct(r.man)}`).join('; '));
 
     gHead.selectAll('text').data(SIDES).join('text').attr('class', 'label-strong')
       .attr('y', 12).attr('x', (s, i) => (i === 0 ? half - 4 : half + labelW + 4))
@@ -62,7 +63,7 @@ export function createEmotionButterfly(container) {
     );
     const bh = band.bandwidth();
     row.transition(t).attr('opacity', 1).attr('transform', (r) => `translate(0,${band(r.e)})`);
-    row.select('.name').attr('x', half + labelW / 2).attr('y', bh / 2).text((r) => r.e);
+    row.select('.name').attr('x', half + labelW / 2).attr('y', bh / 2).text((r) => mood(r.e));
     row.select('.l').attr('fill', genderColor('women')).attr('height', bh)
       .transition(t).attr('x', (r) => half - x(r.woman)).attr('width', (r) => x(r.woman));
     row.select('.r').attr('fill', genderColor('men')).attr('height', bh).attr('x', half + labelW)

@@ -1,6 +1,8 @@
 // Loads the cleaned files written by scripts/prepare-data.mjs and offers
 // small query helpers shared by the story and the explore section.
 
+import { scent } from '../i18n/index.js';
+
 const base = import.meta.env.BASE_URL;
 
 /** URL for a file in public/ (handles absolute URLs and the deploy base path). */
@@ -11,11 +13,11 @@ const get = (name) => fetch(`${base}data/${name}`).then((r) => {
 });
 
 export async function loadData() {
-  const [meta, eras, milestones, categories, releases, notes, categoryShare, ads, shelf] = await Promise.all(
-    ['meta', 'eras', 'milestones', 'categories', 'releases', 'notes', 'category-share', 'ads', 'shelf'].map((n) => get(`${n}.json`))
+  const [meta, eras, milestones, categories, releases, notes, categoryShare, ads] = await Promise.all(
+    ['meta', 'eras', 'milestones', 'categories', 'releases', 'notes', 'category-share', 'ads'].map((n) => get(`${n}.json`))
   );
-  const shelfSites = await get('shelf-sites.json').catch(() => []);
-  return { meta, eras, milestones, categories, releases, notes, categoryShare, ads, shelf, shelfSites };
+  const [perceived, accords] = await Promise.all([get('perceived.json').catch(() => null), get('accords.json')]);
+  return { meta, eras, milestones, categories, releases, notes, categoryShare, ads, perceived, accords };
 }
 
 const GI = { women: 0, men: 1, unisex: 2 };
@@ -50,7 +52,7 @@ export function topNotes(notesData, { start, end, gender = 'all', layer = 'any',
   const q = search.trim().toLowerCase();
   const rows = [];
   for (const n of notesData.notes) {
-    if (q && !n.name.includes(q)) continue;
+    if (q && !n.name.includes(q) && !scent(n.name).includes(q)) continue;
     if (category !== 'all' && n.category !== category) continue;
     let w = 0, m = 0, u = 0;
     for (const [y, arr] of Object.entries(n.years)) {

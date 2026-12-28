@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400;1,400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aboreto&family=Gowun+Batang&family=Space+Mono&display=swap" />
 </head>
 <body>
   <!--
@@ -23,36 +23,94 @@
       <div class="hero__cover">
         <div class="hero__center">
           <h1 class="hero__title"><span class="visually-hidden">Fluidnotes</span><span class="logo" aria-hidden="true"></span></h1>
-          <p class="hero__sub">Mapping <span data-stat="perfumesRounded">24,000+</span> perfumes, <span data-stat="ads">231</span> ads and a century of gender history to see how fragrance culture reflects, and sometimes challenges, our ideas of gender.</p>
+          <p class="hero__sub">Mapping over <span data-stat="perfumesFloor">140,000</span> perfumes and 100 years of gender history to explore how fragrance culture reflects — and sometimes challenges — our evolving understanding of gender.</p>
         </div>
         <div class="yearbars" aria-hidden="true"></div>
       </div>
     </div>
   </header>
 
-  <section class="lede prose" id="lede">
-    <p class="kicker">Fluidnotes</p>
-    <h2 class="lede__title">Gender and fragrance are socially constructed, and both are fluid.</h2>
-    <p class="dek">What smells “feminine” or “masculine” isn’t chemistry. It’s culture, time and storytelling, and it changes just like our ideas of gender.</p>
-    <div class="stats">
-      <div class="stat"><strong data-stat="releasesTotal">–</strong><span>perfume releases since 1900</span></div>
-      <div class="stat"><strong data-stat="perfumes">–</strong><span>perfumes with full note lists</span></div>
-      <div class="stat"><strong data-stat="ads">–</strong><span>perfume ads, 1890–2025</span></div>
-      <div class="stat"><strong data-stat="milestones">–</strong><span>gender milestones</span></div>
+  <section class="lede page" id="lede">
+    <div class="lede__inner page__inner prose">
+      <p class="lede__logo"><span class="visually-hidden">Fluidnotes</span><span class="logo" aria-hidden="true"></span></p>
+      <h2 class="lede__title"><span class="lede__line">Gender and fragrance</span> <span class="lede__line">are socially constructed,</span> <span class="lede__line">and both are fluid.</span></h2>
+      <div class="lede__after">
+        <p class="dek">What smells “feminine” or “masculine” isn’t chemistry. It’s culture, time and storytelling. It changes — just like our ideas of gender.</p>
+        <p class="lede__byline">By Annie Lee <span aria-hidden="true">·</span> <span data-bind="read-time">10</span> min read</p>
+        <p class="lede__lang"><a data-lang="en" lang="en" href="?lang=en">EN</a><span aria-hidden="true">/</span><a data-lang="zh" lang="zh-Hant-TW" href="?lang=zh">中文</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRELUDE: A GENDERLESS CRAFT ===================== -->
+  <section class="chapter-intro page" id="history">
+    <div class="page__inner prose">
+      <p class="kicker">Part 1</p>
+      <h2>A Genderless Craft</h2>
+      <p>For most of its 5,000-year history, perfume had no gender. Priests and kings, queens and bathers all wore it. Then we gave it one.</p>
+    </div>
+  </section>
+
+  <section class="scrolly" data-chapter="history" data-cards="slide">
+    <figure class="scrolly__figure history-fig" aria-live="polite">
+      <div class="figure__head">
+        <div>
+          <p class="figure__title" data-bind="history-title">–</p>
+          <div class="figure__big" data-bind="history-period">–</div>
+        </div>
+      </div>
+      <div class="history__stage">
+        <div class="history__objects" data-bind="history-objects"></div>
+      </div>
+      <div class="history__line chart" data-bind="history-line"></div>
+    </figure>
+
+    <div class="scrolly__steps">
+      <div class="step" data-moment="egypt">
+        <div class="step__card">
+          <p>Perfume began as smoke. In ancient Egypt, incense such as kyphi and scented oils were first offered to the gods, and only priests could use them. Over time they spread to everyday Egyptians, who soaked their skin in scented oils. Egypt even had a god of perfume, Nefertum.</p>
+          <p>A king’s ointment jar and a queen’s unguent vase: <mark>scent belonged to whoever could afford it.</mark></p>
+        </div>
+      </div>
+      <div class="step" data-moment="greece">
+        <div class="step__card">
+          <p>The Greeks made the first liquid perfumes, and the philosopher Theophrastus wrote a whole book about smells, <em>Concerning Odours</em>. Small flasks like these held scented oil for the body.</p>
+        </div>
+      </div>
+      <div class="step" data-moment="distill">
+        <div class="step__card">
+          <p>Distillation, developed in the Arab world, is what made perfume practical to produce: rose water and essential oils that could be bottled and traded far from where the flowers grew.</p>
+        </div>
+      </div>
+      <div class="step" data-moment="europe">
+        <div class="step__card">
+          <p>By the 1600s and 1700s, Europe’s courts were drenched in scent, and it signaled rank more than gender. Louis XIV of France was nicknamed the “perfume king”. In 1709 an Italian perfumer in Cologne launched <em>Eau de Cologne</em>, a fresh citrus water.</p>
+          <p>But by the late 1700s, a man could be laughed at for wearing too much. In 1782 the English poet William Cowper mocked a “fine puss gentleman that’s all perfume”.</p>
+        </div>
+      </div>
+      <div class="step" data-moment="split">
+        <div class="step__card">
+          <p>Then, in the 1800s, perfume split. Scent came to be seen as frivolous, and frivolity as feminine. Perfumes that had been worn by both sexes became more and more a women’s product: sweet florals for women, and for men, if they wore scent at all, woods and spice.</p>
+          <p><mark>Perfume now had a gender.</mark></p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ===================== CHAPTER 1: RELEASES ===================== -->
-  <section class="chapter-intro prose" id="releases">
-    <p class="kicker">Part 1</p>
-    <h2>A century of “for her” and “for him”</h2>
-    <p>Every perfume is released with a label: for women, for men, or unisex. Tracing those labels year by year, next to milestones in gender history, shows how slowly, and then how quickly, the categories moved.</p>
+  <section class="chapter-intro page" id="releases">
+    <div class="page__inner prose">
+      <p class="kicker">Part 2</p>
+      <h2>A Century of “For Her”<br> and “For Him”</h2>
+      <p>Once perfume had two sides, it had two scripts. She was soft, floral and elegant. He was strong, woody and confident. The labels on new perfumes, next to milestones in gender history, show how long those scripts held, and how they came apart.</p>
+  
+    </div>
   </section>
 
   <section class="scrolly" data-chapter="releases">
     <figure class="scrolly__figure" aria-live="polite">
       <div class="figure__head">
-        <p class="figure__title">New perfumes per year, by gender label</p>
+        <p class="figure__title">Share of new perfumes, by gender label</p>
         <ul class="legend" data-legend="gender"></ul>
       </div>
       <div class="timeline-wrap">
@@ -60,119 +118,52 @@
         <div class="readout">
           <div>
             <div class="figure__big" data-bind="readout-year">–</div>
-            <div class="milestone" data-bind="readout-text"></div>
           </div>
           <div data-chart="readout"></div>
         </div>
       </div>
-      <figcaption class="figure__note">Source: Fragrantica release counts. The strip under the chart colours each year by its most common label. Shares before 1960 are 5-year averages.</figcaption>
     </figure>
 
     <div class="scrolly__steps">
-      <div class="step" data-mode="count">
+      <div class="step" data-focus="1900,1949" data-year="1920" data-milestones="1918,1920,1921">
         <div class="step__card">
-          <p>Each layer is a year of new perfumes. For most of the century a few hundred launched each year. From the 1990s the industry explodes, reaching <span data-stat="peak:total"></span> releases in <span data-stat="peak:year"></span>.</p>
+          <p>Follow the two lines into the 20th century and perfume is a <mark>binary</mark>: almost every new scent is for her or for him, and most are for her. The ideal woman was soft, graceful and at home, and perfume was part of the picture.</p>
+          <p>She was already changing. In 1920 American women won the vote. A year later came Chanel No. 5, an abstract perfume for a new, independent woman. Coco Chanel is often quoted as wanting a scent that would make a woman “smell like a woman, not a rose”.</p>
         </div>
       </div>
-      <div class="step" data-mode="share" data-focus="1900,1949" data-year="1920" data-milestones="1918,1920,1921">
+      <div class="step" data-focus="1950,1989" data-year="1969" data-milestones="1969,1973">
         <div class="step__card">
-          <p>Seen as shares instead of counts, one thing is clear: <mark>for most of the 20th century, women’s perfumes dominated.</mark></p>
-          <p>In 1920, the year American women won the vote, <span data-stat="share:1920:women"></span> of new perfumes were made “for her”. A year later Chanel No. 5 was sold to a new, independent woman.</p>
+          <p>Men’s fragrance grew after the war, and it came with a script of its own: strong, confident, successful.</p>
+          <p>By the 1960s and 70s, people were openly challenging the rules of gender, from Stonewall to the women’s movement. <mark>Perfume still asked: for her, or for him?</mark></p>
         </div>
       </div>
-      <div class="step" data-mode="share" data-focus="1950,1979" data-year="1969" data-milestones="1969,1973">
+      <div class="step" data-focus="1990,2009" data-year="1994" data-milestones="1994,2001,2006">
         <div class="step__card">
-          <p>Men’s fragrance grew after the war. By 1969, the year of the Stonewall riots, <span data-stat="share:1969:men"></span> of releases were for men, yet unisex scents were still only <span data-stat="share:1969:unisex"></span>.</p>
+          <p>Then the lines began to blur. In 1994 CK One sold one bottle to everyone. Niche houses like Le Labo followed, naming perfumes after what’s inside instead of who should wear them.</p>
         </div>
       </div>
-      <div class="step" data-mode="share" data-focus="1990,2009" data-year="1994" data-milestones="1994,2001,2006">
+      <div class="step" data-focus="2010,2024" data-year="2015" data-milestones="2015" data-crossover>
         <div class="step__card">
-          <p>In 1994 CK One sold one bottle to everyone. Unisex grew from <span data-stat="share:1990:unisex"></span> of releases in 1990 to <span data-stat="share:2009:unisex"></span> by 2009, helped by niche houses like Le Labo.</p>
+          <p>In 2015, the year same-sex marriage became legal across the US, <mark>unisex became the leading category for the first time</mark>.</p>
         </div>
       </div>
-      <div class="step" data-mode="share" data-focus="2010,2025" data-year="2015" data-milestones="2015" data-crossover>
+      <div class="step" data-focus="2018,2024" data-year="2018" data-milestones="2017,2020" data-crossover>
         <div class="step__card">
-          <p>In 2015, the year same-sex marriage became legal across the US, <mark>unisex became the leading category for the first time</mark>: <span data-stat="share:2015:unisex"></span> of releases, ahead of women’s <span data-stat="share:2015:women"></span>.</p>
-        </div>
-      </div>
-      <div class="step" data-mode="share" data-focus="2018,2025" data-year="2018" data-milestones="2017,2020" data-crossover>
-        <div class="step__card">
-          <p>By 2018 unisex made up <span data-stat="share:2018:unisex"></span> of all new releases, and it has stayed above half every year since: a cultural and commercial turning point.</p>
+          <p>Today most new perfumes don’t pick a side. A woman can be soft, or fierce, or both. So can a man. <mark>In a century, perfume went from binary to fluid</mark>, alongside our ideas of gender.</p>
+          <p>But a label is only a word on a box. To see how perfume told women and men who to be, look at the ads.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== CHAPTER 2: NOTES ===================== -->
-  <section class="chapter-intro prose" id="notes">
-    <p class="kicker">Part 2</p>
-    <h2>What a “feminine” scent is made of</h2>
-    <p>Labels are one thing. The notes inside the bottle show what each era believed women and men should smell like.</p>
-  </section>
-
-  <section class="scrolly" data-chapter="notes" data-rail="1900,2025">
-    <figure class="scrolly__figure" aria-live="polite">
-      <div class="figure__head">
-        <div>
-          <p class="figure__title" data-bind="notes-title">Top 10 notes</p>
-          <div class="figure__big" data-bind="notes-period">–</div>
-        </div>
-        <ul class="legend" data-legend="gender" data-bind="notes-legend"></ul>
-      </div>
-      <div class="panels">
-        <div class="panel-view chart" data-view="bars"></div>
-        <div class="panel-view chart" data-view="lines"></div>
-        <div class="panel-view chart" data-view="gap"></div>
-        <div class="panel-view chart" data-view="dots"></div>
-      </div>
-      <figcaption class="figure__note" data-bind="notes-note"></figcaption>
-    </figure>
-
-    <div class="scrolly__steps">
-      <div class="step" data-view="bars" data-start="1900" data-end="1929" data-gender="women">
-        <div class="step__card">
-          <p>In the early 1900s, women’s perfumes were built around flowers. Jasmine and rose lead the list, a reflection of an ideal of femininity that expected women to be soft, graceful and romantic.</p>
-          <p><span class="guess">Check</span> Florals lead, but musk and woods sit right beside them, so “almost entirely floral” is too strong for this data.</p>
-        </div>
-      </div>
-      <div class="step" data-view="lines" data-notes="leather,oakmoss,vetiver" data-gender="women">
-        <div class="step__card">
-          <p>As women’s roles expanded, so did their scents. Dry, sharp notes long tied to men’s colognes, such as leather, oakmoss and vetiver, climbed in women’s perfumes and peaked in the 1960s and 70s.</p>
-          <p><span class="guess">Check</span> I picked these three as “masculine-coded”; swap in others if you prefer.</p>
-        </div>
-      </div>
-      <div class="step" data-view="lines" data-notes="leather,oakmoss,vetiver" data-gender="women" data-highlight="1970,1979">
-        <div class="step__card">
-          <p>No longer limited to one ideal, women were portrayed in new and unexpected ways. Fabergé’s <em>Tigress</em> sold women as fierce and animalistic.</p>
-          <div class="step__ad" data-ad="1970-faberge-png-women"></div>
-        </div>
-      </div>
-      <div class="step" data-view="lines" data-notes="leather,oakmoss,vetiver" data-gender="women" data-highlight="1970,1979">
-        <div class="step__card">
-          <p>Chanel No. 19 put a woman in a suit, relaxed and composed among a room full of businessmen. Chanel called it “The unexpected Chanel”.</p>
-          <div class="step__ads" data-ads="1979-chanel19-2-png-women,1979-chanel19-1-png-women"></div>
-        </div>
-      </div>
-      <div class="step" data-view="gap" data-rail="1950,2025">
-        <div class="step__card">
-          <p>Yet one thing barely moved. Compare the mix of note families in women’s and men’s perfumes, decade by decade, and the gap has stayed at about <span data-stat="gap:women:men:2020"></span> for 70 years.</p>
-          <p>What changed is the label. In the 1990s unisex smelled much like men’s perfume; today it sits right between the two. <mark>The labels changed faster than the scents.</mark></p>
-        </div>
-      </div>
-      <div class="step" data-view="dots" data-start="2020" data-end="2024">
-        <div class="step__card">
-          <p>Today the same notes top every label, just in different amounts. Rose and jasmine still lean feminine and lavender and vetiver masculine, while unisex perfumes sit in between.</p>
-          <p>Explore every year, label and note family yourself <a href="#explore">below</a>.</p>
-        </div>
-      </div>
+  <!-- ===================== CHAPTER 2: ADS ===================== -->
+  <section class="chapter-intro page" id="ads">
+    <div class="page__inner prose">
+      <p class="kicker">Part 3</p>
+      <h2>Who Is in the Picture?</h2>
+      <p>The label says who a perfume is for. The ad says who they should be. And each time that idea of a woman, or a man, shifted, perfume shifted too. I collected <span data-stat="ads"></span> perfume ads across four eras to watch it happen.</p>
+  
     </div>
-  </section>
-
-  <!-- ===================== CHAPTER 3: ADS ===================== -->
-  <section class="chapter-intro prose" id="ads">
-    <p class="kicker">Part 3</p>
-    <h2>Who is in the picture?</h2>
-    <p>I collected <span data-stat="ads"></span> perfume ads and grouped them into four eras by their approach to gender. For each ad: who it targets, who appears in it, and how they are portrayed.</p>
   </section>
 
   <section class="scrolly" data-chapter="ads">
@@ -184,102 +175,177 @@
         </div>
         <ul class="legend" data-legend="subject"></ul>
       </div>
-      <p class="figure__note" data-bind="era-desc" style="margin: 0 0 var(--space-3)"></p>
       <div class="chart" data-chart="ads-story"></div>
-      <figcaption class="figure__note">Each square is one ad, placed in a column by who the perfume targets and framed in the colour of who appears in it. Tap a square to open it.</figcaption>
     </figure>
 
     <div class="scrolly__steps">
-      <div class="step" data-era="idealized-femininity">
+      <div class="step" data-era="idealized-femininity" data-milestones="1918,1920,1921">
         <div class="step__card">
-          <p><strong>Idealized Femininity, 1900–1949.</strong> Perfume was a symbol of grace and social ritual. Most ads target women and show women, alone, among flowers.</p>
-          <div class="step__ad" data-ad="1910-femmes-png-women"></div>
+          <p><strong>Idealized Femininity, 1900–1949.</strong> Women won the vote, and their perfume grew bolder: in 1921, Chanel No. 5 refused to smell like any one flower.</p>
+          <p>The ads were slower to change. She is still elegant, calm and graceful, and lovely for someone else: a 1938 ad for Le Vertige promises that “he will remember only your eyes”.</p>
+          <div class="step__ads" data-ads="1910-femmes-png-women,1938-coty-png-women"></div>
         </div>
       </div>
-      <div class="step" data-era="binary-boom" data-hi-target="men" data-hi-subject="women">
+      <div class="step" data-era="binary-boom" data-hi-target="men" data-hi-subject="women" data-milestones="1947,1953">
         <div class="step__card">
-          <p><strong>Binary Boom, 1950–1989.</strong> Gender roles were rigid. Scent was sold as a way to attract the opposite sex, not as self-expression.</p>
-          <p>These two Old Spice ads target men but feature only women: “The whole idea of a man’s cologne is to start a kind of fire in a woman.”</p>
+          <p><strong>Binary Boom, 1950–1989.</strong> After the war, everyone was sent back to their places. She was soft and pretty. He was strong and in charge, and she was his reward: “The whole idea of a man’s cologne is to start a kind of fire in a woman.”</p>
+          <p>Stepping out of line had a price. From 1953, gay people were barred from US federal jobs.</p>
           <div class="step__ads" data-ads="1970-oldspice-png-men,1970-oldspice-2-png-men"></div>
         </div>
       </div>
-      <div class="step" data-era="fluidity-emerges" data-hi-target="unisex">
+      <div class="step" data-era="binary-boom" data-hi-target="women" data-milestones="1972,1973:Roe">
         <div class="step__card">
-          <p><strong>Fluidity Emerges, 1990–2009.</strong> In 1994 CK One launched with a diverse cast: casually dressed, unposed and unconcerned with gender rules. It became a massive hit and the start of modern unisex marketing.</p>
+          <p>Then women demanded more, and perfume followed them out the door. In 1973, Revlon’s <em>Charlie</em> strode down the street in trousers, alone and going somewhere. She was created <mark>partly in response to the women’s movement</mark>.</p>
+          <p>Fabergé’s <em>Tigress</em> didn’t wait to be chased, either: “Because men are such animals.”</p>
+          <div class="step__ads" data-ads="1970-revlon-png-women,1970-faberge-png-women"></div>
+        </div>
+      </div>
+      <div class="step" data-era="binary-boom" data-hi-target="women" data-milestones="1975,1979">
+        <div class="step__card">
+          <p>Next, she walked into his world. In 1979 Chanel No. 19 put a woman in a jacket and tie, at ease in what looks like a gentlemen’s club. Another ad called the scent “witty, confident, devastatingly feminine”.</p>
+          <p>With her own job and her own money, she could buy her own perfume. <mark>It no longer had to be a gift from him, or for him.</mark></p>
+          <div class="step__ads" data-ads="1979-chanel19-2-png-women,1979-chanel19-1-png-women"></div>
+        </div>
+      </div>
+      <div class="step" data-era="binary-boom" data-hi-target="women" data-milestones="1981">
+        <div class="step__card">
+          <p><mark>As women gained power, their perfume stopped being polite.</mark> The late 1970s and 80s brought shoulder pads, corner offices and scents with names like a dare: <em>Opium</em>, <em>Poison</em>.</p>
+          <p>Opium was cloves, pepper and incense, the kind of spice once set aside for men. Poison drowned its white flowers in dark plum and honey. Neither was trying to be delicate.</p>
+          <div class="step__ads" data-ads="1980-opium-png-women,1986-poison-jpg-women"></div>
+        </div>
+      </div>
+      <div class="step" data-era="fluidity-emerges" data-hi-target="women">
+        <div class="step__card">
+          <p><strong>Fluidity Emerges, 1990–2009.</strong> Change didn’t move in a straight line. Power was soon repackaged as sex appeal: glossy, famous and often undressed. Omar Sharif told women seduction should be “a game”, Britney Spears asked “Do you dare?”, and Agent Provocateur and Valentino made the female body the selling point.</p>
+          <div class="step__ads" data-ads="1991-omar-png-women,2004-britney-png-women,2006-provocateur-png-women,2008-valentino-png-women"></div>
+        </div>
+      </div>
+      <div class="step" data-era="fluidity-emerges" data-hi-target="unisex" data-milestones="1994,1996">
+        <div class="step__card">
+          <p>Then a new generation dropped the act. CK One (1994) was citrus and green tea, clean and simple, made for “a man or a woman”. Its cast, including the openly queer model Jenny Shimizu, wasn’t seducing anyone. They were just being themselves.</p>
+          <p><mark>The ad was ahead of the law.</mark> Two years later, the US passed the Defense of Marriage Act, which defined marriage as between a man and a woman.</p>
           <div class="step__ads" data-ads="1994-ckone-1-png-unisex,1994-ckone-2-png-unisex"></div>
+        </div>
+      </div>
+      <div class="step" data-era="age-of-expression" data-milestones="2015:Same-Sex,2017,2020">
+        <div class="step__card">
+          <p><strong>Age of Expression, 2010–today.</strong> As the rules of gender loosened, so did the picture. Same-sex marriage became legal across the US, #MeToo went global, and there’s no single script left. She strides alone through a desert, or grins in braces and overalls. He holds a lily, or kisses another man.</p>
+          <p><mark>Perfume used to tell you who to be. Now it asks who you are.</mark></p>
+          <div class="step__ads" data-ads="2019-ysl-libre-jpg-women,2020-byredo-lil-fleur-jpg-unisex,2023-gucci-guilty-jpg-men,2022-byredo-eyes-closed-jpg-unisex"></div>
         </div>
       </div>
       <div class="step" data-era="age-of-expression" data-hi-target="unisex">
         <div class="step__card">
-          <p><strong>Age of Expression, 2010–today.</strong> Ads are more playful, diverse and fluid. Many show no one at all, just a mood, a place or a story.</p>
-          <div class="step__ads" data-ads="2025-phlur-png-unisex,2017-glossier-png-unisex"></div>
+          <p>And some ads show no one at all, just a mood, a place or a story. With nobody in the picture, there’s no one to live up to.</p>
+          <div class="step__ads" data-ads="2013-jazzclub-png-unisex,2017-glossier-png-unisex"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== CHAPTER 4: TODAY'S SHELF ===================== -->
-  <section class="chapter-intro prose" id="shelf">
-    <p class="kicker">Part 4</p>
-    <h2>Today’s shelf</h2>
-    <p>The history ends at the store. Brands have started to move past gender. Has the shelf?</p>
+  <!-- ===================== CHAPTER 3: NOTES ===================== -->
+  <section class="chapter-intro page" id="notes">
+    <div class="page__inner prose">
+      <p class="kicker">Part 4</p>
+      <h2>Inside the Bottle</h2>
+      <p>The labels moved and the ads changed their cast. Did the scents change too? What a perfume smells like shows what every era thought women and men should smell like.</p>
+  
+    </div>
   </section>
 
-  <section class="scrolly" data-chapter="shelf" data-rail="2010,2026">
+  <section class="scrolly" data-chapter="notes" data-rail="1950,2025">
     <figure class="scrolly__figure" aria-live="polite">
       <div class="figure__head">
         <div>
-          <p class="figure__title" data-bind="shelf-kicker">–</p>
-          <div class="figure__big" data-bind="shelf-title">–</div>
+          <p class="figure__title" data-bind="notes-title">–</p>
+          <div class="figure__big" data-bind="notes-period">–</div>
         </div>
-        <ul class="legend" data-legend="gender"></ul>
       </div>
+      <div class="figure__controls" data-bind="rank-controls" hidden></div>
       <div class="panels">
-        <div class="panel-view chart" data-view="shelf"></div>
-        <div class="panel-view chart" data-view="sites"></div>
+        <div class="panel-view" data-view="pyramid"></div>
+        <div class="panel-view chart" data-view="rank"></div>
+        <div class="panel-view chart" data-view="lean"></div>
+        <div class="panel-view chart" data-view="lines"></div>
+        <div class="panel-view chart" data-view="perceived"></div>
       </div>
-      <ul class="legend" data-legend="region" style="margin-top: var(--space-2)"></ul>
-      <figcaption class="figure__note" data-bind="shelf-note"></figcaption>
     </figure>
 
     <div class="scrolly__steps">
-      <div class="step" data-view="shelf" data-mode="label">
+      <div class="step" data-view="pyramid" data-rail="1921,1921">
         <div class="step__card">
-          <p>Walk into a store or open a retailer’s site, in the US, Europe or Asia, and fragrance is still shelved the old way: for women, for men, and often a third box for unisex.</p>
+          <p>Every perfume is built in layers. Chanel No. 5 opens with aldehydes and ylang-ylang, settles into iris, jasmine and rose, and dries down to civet, musk and sandalwood. Those are its <strong>notes</strong>: the ingredients.</p>
+          <p>Fragrantica members also sum up how the whole thing smells, its <strong>accords</strong>: No. 5 is powdery, woody and aldehydic. Notes are the recipe; accords are the taste. This chapter compares accords, because nearly every perfume has them and they’re scored on one scale.</p>
         </div>
       </div>
-      <div class="step" data-view="shelf" data-mode="scent">
+      <div class="step" data-view="rank" data-gender="women" data-era="1950–69" data-hi="floral,powdery,green" data-rail="1950,1969">
         <div class="step__card">
-          <p>Niche brands like Le Labo, Byredo and Tamburins sort the other way, by what a perfume smells like. Put the same bottles on their shelves and every scent family mixes all three labels.</p>
+          <p>In the 1950s and 60s, a woman’s perfume smelled of flowers and powder. Floral defined <span data-stat="accord:floral:women:1950–69"></span> of women’s perfumes, powdery <span data-stat="accord:powdery:women:1950–69"></span>, and green, the smell of crushed leaves, <span data-stat="accord:green:women:1950–69"></span>.</p>
         </div>
       </div>
-      <div class="step" data-view="shelf" data-mode="label" data-highlight="ck-one" data-move-to="women">
+      <div class="step" data-view="rank" data-gender="women" data-era="2020–25" data-hi="sweet,fruity,vanilla" data-compare-era="1950–69" data-rail="2020,2025">
         <div class="step__card">
-          <p>One irony: CK One, launched in 1994 “for a man or a woman”, is filed under women on Calvin Klein’s own site today.</p>
+          <p>Today the list has been rewritten. <strong>Sweet</strong> now leads, defining <span data-stat="accord:sweet:women:2020–25"></span> of women’s perfumes, up from <span data-stat="accord:sweet:women:1950–69"></span>. Fruity and vanilla moved up; green dropped out. The ticks show where each accord stood in the 1950s and 60s.</p>
         </div>
       </div>
-      <div class="step" data-view="sites" data-hi-group="retailer">
+      <div class="step" data-view="rank" data-gender="men" data-era="2020–25" data-hi="woody,aromatic,citrus,fresh spicy" data-compare-era="1950–69" data-rail="1950,2025">
         <div class="step__card">
-          <p>We checked how <span data-stat="sites:all"></span> fragrance shops and brand sites sort their menus. Of the <span data-stat="sites:retailer:checked"></span> retailers we could confirm, <mark><span data-stat="sites:retailer:gendered"></span> sort by gender</mark>, from Sephora’s “Unisex / Genderless” to Douglas’s “Damendüfte” and Watsons Taiwan’s 中性香水. Unisex became a third box, not the end of the boxes.</p>
-          <p>At SOGO Taiwan, Isetan and @cosme, only men get a box of their own. Women are the default.</p>
+          <p>Men’s perfume, meanwhile, has barely changed. Woody, aromatic, citrus and fresh spicy have been its top four accords in every era since the 1950s, and most bars still sit close to their ticks. <mark>Women’s scents were rewritten; men’s stayed put.</mark></p>
+          <p>Try the buttons above the chart to compare any label and era.</p>
         </div>
       </div>
-      <div class="step" data-view="sites" data-hi-group="niche">
+      <div class="step" data-view="lean" data-hi="sweet,fruity,vanilla" data-rail="1970,2025">
         <div class="step__card">
-          <p>Every niche and lifestyle brand we checked has dropped gender from its menu. Jo Malone, Margiela and Tom Ford keep “for her” and “for him” only for gifts.</p>
+          <p>So the two labels didn’t drift together. Sweet was barely a women’s accord in the 1970s and 80s: it defined <span data-stat="accord:sweet:women:1970–89"></span> of women’s perfumes and <span data-stat="accord:sweet:men:1970–89"></span> of men’s. Now it’s <span data-stat="accord:sweet:women:2020–25"></span> against <span data-stat="accord:sweet:men:2020–25"></span>, as strong a feminine marker as white flowers. Fruity and vanilla took the same path. <mark>Sweet became the new “for her”.</mark></p>
         </div>
       </div>
-      <div class="step" data-view="sites" data-hi-group="heritage" data-hi-nav="yes">
+      <div class="step" data-view="lean" data-hi="amber,green,powdery,citrus" data-rail="1970,2025">
         <div class="step__card">
-          <p>Heritage houses keep the split in every region: Chanel, Dior, Gucci, YSL. Their genderless scents are the premium lines, like Les Exclusifs de Chanel and Dior’s La Collection Privée. <mark>Genderless costs more.</mark></p>
-          <p>Where brands control the shelf, the label went away. On the shared shelf, it stays.</p>
+          <p>Other accords switched sides or lost their gender. <strong>Amber</strong> was more common in women’s perfumes in the 1970s and 80s (<span data-stat="accord:amber:women:1970–89"></span> vs <span data-stat="accord:amber:men:1970–89"></span>); today it’s a men’s and unisex accord (<span data-stat="accord:amber:women:2020–25"></span> vs <span data-stat="accord:amber:men:2020–25"></span>). Green and powdery, once clear women’s codes, faded toward the middle, and citrus, a men’s staple, is drifting there too.</p>
+        </div>
+      </div>
+      <div class="step" data-view="lines" data-notes="aldehydes,oakmoss,lily-of-the-valley" data-gender="women" data-big="Three classics that faded" data-rail="1950,2025">
+        <div class="step__card">
+          <p>Not every change is about gender. Aldehydes, the sparkle of No. 5, simply went out of style. Oakmoss was capped by the industry’s safety rules (IFRA) from the early 2000s, and key lily-of-the-valley molecules were later banned in the EU. All three were pillars of women’s perfume.</p>
+          <p>New materials arrived too. Saffron and oud, rare before 2000, went mostly into unisex perfumes: saffron is in <span data-stat="note:saffron:unisex:2020:2025"></span> of unisex perfumes from 2020–25, against <span data-stat="note:saffron:women:2020:2025"></span> of women’s.</p>
+        </div>
+      </div>
+      <div class="step" data-view="rank" data-gender="unisex" data-era="2020–25" data-hi="woody,citrus,amber,sweet" data-compare-gender="men" data-compare-era="2020–25" data-rail="2020,2025">
+        <div class="step__card">
+          <p>And unisex? Its top accords today are woody, citrus, amber and sweet: the backbone of men’s perfume with a layer of sugar on top. The ticks show men’s perfumes from the same years: unisex matches their amber and warm spice, goes lighter on the aromatic, fresh-spicy notes of a classic cologne, and is sweeter.</p>
+        </div>
+      </div>
+      <div class="step" data-view="perceived">
+        <div class="step__card">
+          <p>Voters notice. Fragrantica members vote on whether each perfume smells feminine, masculine or in between. Perfumes “for women” and “for men” read the way they’re labeled about nine times in ten. Only <span data-stat="perceived:unisex:between"></span> of unisex perfumes read as in between, and the smell decides which way the rest tip: <span data-stat="unisexRead:floral:feminine"></span> of unisex perfumes with a strong floral accord read feminine; <span data-stat="unisexRead:leather:masculine"></span> of those with leather read masculine.</p>
+          <p>The gap grew as unisex boomed. Of unisex perfumes from the 1990s, <span data-stat="perceivedPeriod:unisex:1990:between"></span> read as in between; of those from 2020–25, <span data-stat="perceivedPeriod:unisex:2020:between"></span>. <mark>Often “unisex” is a new label on a familiar, gendered scent.</mark></p>
+          <p>Explore every year, label and note yourself <a href="#explore-notes">below</a>.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="outro prose">
-    <p>Scents aren’t “his” or “hers” anymore. They’re just yours, if they feel right. Look back, trace the shifts, and follow the journey that brought us here.</p>
+  <!-- ===================== ENDING: BLIND SCENT FINDER (src/explore/scentFinder.js) ===================== -->
+  <section class="finder" id="find-yours" aria-labelledby="finder-title">
+    <div class="finder__intro prose">
+      <p class="kicker">Find yours</p>
+      <h2 id="finder-title">Scents aren’t “his” or “hers”. They’re yours, if they feel right.</h2>
+      <p>Pick what you like the smell of. We’ll find six well-loved perfumes that match, without telling you who they were made for.</p>
+    </div>
+    <div class="finder__moods-pick" role="group" aria-label="Scent moods" data-bind="finder-moods"></div>
+    <div class="finder__actions">
+      <button type="button" class="finder__btn" data-action="find" disabled>Find my six</button>
+      <p class="finder__hint" data-bind="finder-hint" aria-live="polite"></p>
+    </div>
+    <div class="finder__results" data-bind="finder-results" hidden>
+      <ul class="finder__list" data-bind="finder-list"></ul>
+      <p class="finder__summary" data-bind="finder-summary" aria-live="polite"></p>
+      <p class="finder__closer">All fragrances are genderless, if they’re right for you.</p>
+      <div class="finder__actions">
+        <button type="button" class="finder__btn" data-action="reveal">Reveal who they were made for</button>
+        <button type="button" class="finder__btn finder__btn--quiet" data-action="again" hidden>Try another mix</button>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== EXPLORE ===================== -->
@@ -287,11 +353,40 @@
     <div class="explore__inner">
       <div class="prose" style="padding: 0; margin: 0 0 var(--space-8)">
         <p class="kicker">Explore</p>
-        <h2>Your turn</h2>
+        <h2>Go Deeper</h2>
       </div>
 
       <div class="panel">
-        <h3>Notes through time</h3>
+        <h3>The Ad Archive</h3>
+        <div class="controls">
+          <div class="control"><span class="visually-hidden" id="era-label">Era</span>
+            <div class="seg seg--wrap" role="group" aria-labelledby="era-label" data-seg="era"></div>
+          </div>
+          <div class="control"><span class="visually-hidden" id="target-label">Ad targets</span>
+            <div class="seg" role="group" aria-labelledby="target-label" data-seg="target">
+              <button type="button" data-value="all" aria-pressed="true">Any target</button>
+              <button type="button" data-value="women" aria-pressed="false">Women</button>
+              <button type="button" data-value="men" aria-pressed="false">Men</button>
+              <button type="button" data-value="unisex" aria-pressed="false">Unisex</button>
+            </div>
+          </div>
+          <div class="control"><span class="visually-hidden" id="subject-label">Who appears</span>
+            <div class="seg seg--wrap" role="group" aria-labelledby="subject-label" data-seg="subject"></div>
+          </div>
+        </div>
+        <ul class="legend" data-legend="subject" style="margin-bottom: var(--space-3)"></ul>
+        <p class="figure__note" data-bind="ads-summary" style="margin: 0 0 var(--space-3)"></p>
+        <div class="ads-explore">
+          <div class="chart" data-chart="ads-explore"></div>
+          <div>
+            <p class="figure__title">Emotions shown by women and men</p>
+            <div class="chart" data-chart="emotions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="explore-notes">
+        <h3>Notes Through Time</h3>
         <div class="controls">
           <div class="control">
             <label for="year-slider">Year: <strong data-bind="explore-period">–</strong></label>
@@ -331,37 +426,6 @@
             <p class="figure__title">Share of perfumes containing <span data-bind="note-name"></span></p>
             <ul class="legend" data-legend="gender"></ul>
             <div class="chart" data-chart="note-trend"></div>
-            <p class="figure__note">5-year bins; gaps where a label has fewer than 15 perfumes.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>The ad archive</h3>
-        <div class="controls">
-          <div class="control"><span class="visually-hidden" id="era-label">Era</span>
-            <div class="seg seg--wrap" role="group" aria-labelledby="era-label" data-seg="era"></div>
-          </div>
-          <div class="control"><span class="visually-hidden" id="target-label">Ad targets</span>
-            <div class="seg" role="group" aria-labelledby="target-label" data-seg="target">
-              <button type="button" data-value="all" aria-pressed="true">Any target</button>
-              <button type="button" data-value="women" aria-pressed="false">Women</button>
-              <button type="button" data-value="men" aria-pressed="false">Men</button>
-              <button type="button" data-value="unisex" aria-pressed="false">Unisex</button>
-            </div>
-          </div>
-          <div class="control"><span class="visually-hidden" id="subject-label">Who appears</span>
-            <div class="seg seg--wrap" role="group" aria-labelledby="subject-label" data-seg="subject"></div>
-          </div>
-        </div>
-        <ul class="legend" data-legend="subject" style="margin-bottom: var(--space-3)"></ul>
-        <p class="figure__note" data-bind="ads-summary" style="margin: 0 0 var(--space-3)"></p>
-        <div class="ads-explore">
-          <div class="chart" data-chart="ads-explore"></div>
-          <div>
-            <p class="figure__title">Expressed emotions in the selected ads</p>
-            <p class="figure__note" style="margin: 0 0 var(--space-2)">Share of the women and men pictured who show each emotion.</p>
-            <div class="chart" data-chart="emotions"></div>
           </div>
         </div>
       </div>
@@ -369,8 +433,34 @@
   </section>
 
   <footer class="methods prose" id="methods">
-    <h3>About the data</h3>
+    <h3>About the Data</h3>
     <ul data-bind="methods"></ul>
+
+    <!-- sources from the thesis (3.1 Data Collection and Sources, 5. Bibliography) -->
+    <h3 id="sources">Sources</h3>
+    <h4>Data</h4>
+    <ul class="sources">
+      <li><strong>Perfume history:</strong> Joe Schwarcz, “The Story of Perfume”, McGill Office for Science and Society (2017), <a href="https://www.mcgill.ca/oss/article/history/story-perfume">mcgill.ca</a>; Deborah Washington (International Perfume Bottle Association), “Perfume: Egypt to the Modern Vanity Table”, <em>Journal of Antiques &amp; Collectibles</em> (2016), <a href="https://journalofantiques.com/digital-publications/joac-magazine/features/perfume-egypt-modern-vanity-table/">journalofantiques.com</a>.</li>
+      <li><strong>Perfume ads and gender history:</strong> Deirdre Bird, Helen Caldwell and Mark DeFanti, “A Fragrance to Empower Women: The History of ‘Charlie’”, <em>CHARM Proceedings</em> (2011), <a href="https://ojs.library.carleton.ca/index.php/pcharm/article/view/1434/1289">ojs.library.carleton.ca</a>; “Charlie Perfume”, National Museum of American History, <a href="https://americanhistory.si.edu/collections/nmah_1360354">americanhistory.si.edu</a>; Collier Schorr, “CK1”, <em>Artforum</em> (February 1995), <a href="https://www.artforum.com/columns/ck1-202649/">artforum.com</a>; “CK One Turns 25”, <em>Dazed</em>, <a href="https://www.dazeddigital.com/beauty/article/43918/1/ck-one-turns-25-calvin-klein-fragrance">dazeddigital.com</a>; Defense of Marriage Act (1996), <a href="https://www.congress.gov/bill/104th-congress/house-bill/3396">congress.gov</a>.</li>
+      <li><strong>Perfume and men in the 1700s:</strong> William Tullett, “The Macaroni’s ‘Ambrosial Essences’: Perfume, Identity and Public Space in Eighteenth-Century England”, <em>Journal for Eighteenth-Century Studies</em> 38 (2015), <a href="https://doi.org/10.1111/1754-0208.12177">doi.org/10.1111/1754-0208.12177</a>; William Cowper, “Conversation” (1782).</li>
+      <li><strong>Historical objects:</strong> The Metropolitan Museum of Art, Open Access (public domain), linked from each caption. <a href="https://www.metmuseum.org/about-the-met/policies-and-documents/open-access">metmuseum.org</a></li>
+      <li><strong>Perfumes, notes, accords and perceived gender:</strong> Le Decanteur, “Fragrantica Perfumes: Ratings, Notes, Votes &amp; More”, the full Fragrantica catalogue (140,228 perfumes, captured 19 September 2026). Kaggle, 2026, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>; the perfume data files this site publishes are shared under the same licence. <a href="https://www.kaggle.com/datasets/ledecanteur/fragrantica-perfumes">Kaggle</a></li>
+      <li><strong>Releases per year:</strong> Parfumo, Release Years, perfumes released each year for women, men and unisex. <a href="https://www.parfumo.com/Release_Years">parfumo.com</a></li>
+      <li><strong>Note families:</strong> Fragrantica’s notes directory, grouped into families after <em>Fragrances of the World</em> and Perfume Direct’s guide to fragrance types. <a href="https://www.fragrantica.com/notes/">fragrantica.com</a></li>
+      <li><strong>Ads:</strong> Ad*Access, Duke University Libraries (U.S. and Canadian print ads, 1911–1955), <a href="https://repository.duke.edu/dc/adaccess">repository.duke.edu</a>; The Advertising Archives, <a href="https://www.advertisingarchives.co.uk/">advertisingarchives.co.uk</a>; and brand websites and official social accounts, credited in each ad’s detail view.</li>
+      <li><strong>Ad analysis:</strong> each ad described by a vision model (GPT-4o for the thesis set, Claude for ads added in 2026) answering the same questions about who appears, expressions, body language, nudity and mood.</li>
+      <li><strong>Gender milestones:</strong> compiled from PBS American Experience, <a href="https://www.pbs.org/wgbh/americanexperience/features/stonewall-milestones-american-gay-rights-movement/">Milestones in the American Gay Rights Movement</a>, and CNN, <a href="https://www.cnn.com/2015/06/19/us/lgbt-rights-milestones-fast-facts/index.html">LGBTQ Rights Milestones Fast Facts</a> (2025), with other historical timelines.</li>
+    </ul>
+    <h4>Further reading</h4>
+    <ul class="sources">
+      <li>Cerulo, Karen A. “Scents and Sensibility: Olfaction, Sense-Making, and Meaning Attribution.” <em>American Sociological Review</em> 83, no. 2 (2018): 361–89. <a href="https://www.jstor.org/stable/48589219">JSTOR</a></li>
+      <li>Moeran, Brian. “Japanese Fragrance Descriptives and Gender Constructions: Preliminary Steps towards an Anthropology of Olfaction.” <em>Etnofoor</em> 18, no. 1 (2005): 97–123. <a href="http://www.jstor.org/stable/25758088">JSTOR</a></li>
+      <li>Pearlstine, Elise Vernon, and Lara Call Gastinger. “Scented Worlds: Industry and Fashion.” In <em>Scent: A Natural History of Fragrance</em>, 215–26. Yale University Press, 2022. <a href="https://doi.org/10.2307/j.ctv2jn91s8.22">doi</a></li>
+      <li>Kim, J. “How Perfume Empowers Me to Explore My Gender Identity.” <em>Popsugar</em>, November 5, 2021. <a href="https://www.popsugar.com/beauty/perfume-gender-identity-essay-48586546">popsugar.com</a></li>
+      <li>“Does Scent Have a Gender? And Who Decides That?” <em>Smell Stories</em>. <a href="https://www.smellstories.be/en/blogs/blog/does-scent-have-a-gender-and-who-decides-that/">smellstories.be</a></li>
+    </ul>
+    <p class="credit">The thesis used an earlier, partial Kaggle scrape of Fragrantica (about 24,000 perfumes, <a href="https://www.kaggle.com/datasets/olgagmiufana1/fragrantica-com-fragrance-dataset">Kaggle</a>); this site uses the full catalogue above.</p>
+    <p class="credit">Fluidnotes began as <em>Fluidnotes: Visualizing Gender Fluidity in Fragrance Culture</em>, Annie Lee’s M.S. Data Visualization thesis at Parsons School of Design (May 2025), advised by Sam Lavigne.</p>
   </footer>
 
   <div class="tooltip" role="tooltip"></div>
