@@ -3,7 +3,7 @@
 // Words live in story.zh.js (the essay) and terms.zh.js (charts, interface,
 // scent names). Anything without a translation shows in English.
 import { STORY } from './story.zh.js';
-import { UI, MILESTONES, MILESTONES_SHORT, SCENTS, MOODS, DATA_NOTES } from './terms.zh.js';
+import { UI, MILESTONES, MILESTONES_SHORT, SCENTS, MOODS } from './terms.zh.js';
 
 function pickLang() {
   const asked = new URLSearchParams(location.search).get('lang');
@@ -33,7 +33,6 @@ export const milestoneShort = (m) => (isZh && MILESTONES_SHORT[m.title]) || null
 /** "1950s" → "1950 年代"; other labels go through t() */
 export const period = (label) => (isZh && /^\d{4}s$/.test(label) ? `${label.slice(0, 4)} 年代` : t(label));
 export const listSep = isZh ? '、' : ', ';
-export const dataNotes = isZh ? DATA_NOTES : [];
 
 // same shape as the English column of story.zh.js
 const norm = (html) => html.replace(/<span data-stat="([^"]+)">[^<]*<\/span>/g, '{$1}').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -67,5 +66,5 @@ export function applyLanguage() {
   document.querySelectorAll('[aria-label]').forEach((el) => el.setAttribute('aria-label', t(el.getAttribute('aria-label'))));
   document.querySelectorAll('[placeholder]').forEach((el) => { el.placeholder = t(el.placeholder); });
   document.querySelectorAll('[data-seg="target"] [data-value]').forEach((b) => { if (b.dataset.value !== 'all') b.textContent = t(b.dataset.value); });
-  document.querySelectorAll('.sources, .methods h4, .credit').forEach((el) => { el.lang = 'en'; });
+  document.querySelector('.methods').lang = 'en'; // data notes and sources stay in English
 }

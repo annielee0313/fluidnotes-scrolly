@@ -15,7 +15,7 @@ export const STORY = [
   ],
   [
     `What smells “feminine” or “masculine” isn’t chemistry. It’s culture, time and storytelling. It changes — just like our ideas of gender.`,
-    `什麼聞起來「女性化」或「男性化」，從來不是化學問題，而是文化、時代與故事。它會改變，就像我們對性別的想像。`,
+    `什麼聞起來「女性化」或「男性化」，從來不是化學問題，而是文化、時代與故事。它會改變，就像我們對性別的理解。`,
   ],
   [
     `By Annie Lee <span aria-hidden="true">·</span> <span data-bind="read-time">10</span> min read`,
@@ -75,11 +75,11 @@ export const STORY = [
   ],
   [
     `A Century of “For Her”<br> and “For Him”`,
-    `「給她」與「給他」<br>的一百年`,
+    `「她的」與「他的」<br>一百年`,
   ],
   [
     `Once perfume had two sides, it had two scripts. She was soft, floral and elegant. He was strong, woody and confident. The labels on new perfumes, next to milestones in gender history, show how long those scripts held, and how they came apart.`,
-    `香水一分成兩邊，也就有了兩套劇本。她溫柔、優雅，帶著花香；他強壯、自信，帶著木質香。把新香水上的性別標示和性別史上的重要時刻放在一起看，就能看出這兩套劇本撐了多久，又是怎麼鬆動的。`,
+    `香水一分成兩邊，也就有了兩套劇本。女人溫柔、優雅，帶著花香；男人強壯、自信，帶著木質香。把新香水上的性別標示和性別史上的重要時刻放在一起看，就能看出這兩套劇本撐了多久，又是怎麼鬆動的。`,
   ],
   [
     `Share of new perfumes, by gender label`,
@@ -87,11 +87,11 @@ export const STORY = [
   ],
   [
     `Follow the two lines into the 20th century and perfume is a <mark>binary</mark>: almost every new scent is for her or for him, and most are for her. The ideal woman was soft, graceful and at home, and perfume was part of the picture.`,
-    `跟著這兩條線走進二十世紀，香水是<mark>二元</mark>的：幾乎每一款新香水，不是給她，就是給他，而且大多是給她。理想的女人溫柔、優雅、以家庭為重，香水也是這個形象的一部分。`,
+    `跟著這兩條線走進二十世紀，香水是<mark>二元</mark>的：幾乎每一款新香水，不是女香就是男香，而且以女香居多。理想的女人溫柔、優雅、以家庭為重，香水也是這個形象的一部分。`,
   ],
   [
     `She was already changing. In 1920 American women won the vote. A year later came Chanel No. 5, an abstract perfume for a new, independent woman. Coco Chanel is often quoted as wanting a scent that would make a woman “smell like a woman, not a rose”.`,
-    `但她已經在改變。1920 年，美國女性贏得投票權。隔年，Chanel No. 5 問世，這款抽象的香水，是為獨立的新女性而生。常有人引述 Coco Chanel 的話，說她想要一款讓女人「聞起來像女人，而不是像玫瑰」的香水。`,
+    `但女性已經在改變。1920 年，美國女性贏得投票權。隔年，Chanel No. 5 問世，這款抽象的香水，是為獨立的新女性而生。常有人引述 Coco Chanel 的話，說她想要一款讓女人「聞起來像女人，而不是像玫瑰」的香水。`,
   ],
   [
     `Men’s fragrance grew after the war, and it came with a script of its own: strong, confident, successful.`,
@@ -99,7 +99,7 @@ export const STORY = [
   ],
   [
     `By the 1960s and 70s, people were openly challenging the rules of gender, from Stonewall to the women’s movement. <mark>Perfume still asked: for her, or for him?</mark>`,
-    `到了 1960、70 年代，從石牆事件到婦女運動，人們開始公開挑戰性別的規則。<mark>香水卻還在問：給她，還是給他？</mark>`,
+    `到了 1960、70 年代，從石牆事件到婦女運動，人們開始公開挑戰性別的規則。<mark>香水卻還在問：這是女香，還是男香？</mark>`,
   ],
   [
     `Then the lines began to blur. In 1994 CK One sold one bottle to everyone. Niche houses like Le Labo followed, naming perfumes after what’s inside instead of who should wear them.`,
@@ -141,7 +141,7 @@ export const STORY = [
   ],
   [
     `<strong>Binary Boom, 1950–1989.</strong> After the war, everyone was sent back to their places. She was soft and pretty. He was strong and in charge, and she was his reward: “The whole idea of a man’s cologne is to start a kind of fire in a woman.”`,
-    `<strong>二元全盛期，1950–1989。</strong>戰後，每個人都被送回自己的位置。她溫柔美麗；他強壯、主導一切，而她是他的獎賞。廣告寫著：「男士古龍水的用意，就是在女人心裡點起一把火。」`,
+    `<strong>二元全盛期，1950–1989。</strong>戰後，每個人都被送回自己的位置。女人溫柔美麗；男人強壯、主導一切，而女人是他的獎賞。廣告寫著：「男士古龍水的用意，就是在女人心裡點起一把火。」`,
   ],
   [
     `Stepping out of line had a price. From 1953, gay people were barred from US federal jobs.`,
@@ -235,7 +235,7 @@ export const STORY = [
   ],
   [
     `So the two labels didn’t drift together. Sweet was barely a women’s accord in the 1970s and 80s: it defined {accord:sweet:women:1970–89} of women’s perfumes and {accord:sweet:men:1970–89} of men’s. Now it’s {accord:sweet:women:2020–25} against {accord:sweet:men:2020–25}, as strong a feminine marker as white flowers. Fruity and vanilla took the same path. <mark>Sweet became the new “for her”.</mark>`,
-    `所以，兩種標示並沒有一起改變。在 1970、80 年代，甜香還稱不上女香的特徵：女香中占 {accord:sweet:women:1970–89}，男香中占 {accord:sweet:men:1970–89}。如今是 {accord:sweet:women:2020–25} 對 {accord:sweet:men:2020–25}，和白花一樣，成了鮮明的女性化標記。果香與香草也走上同一條路。<mark>甜，成了新的「給她」。</mark>`,
+    `所以，兩種標示並沒有一起改變。在 1970、80 年代，甜香還稱不上女香的特徵：女香中占 {accord:sweet:women:1970–89}，男香中占 {accord:sweet:men:1970–89}。如今是 {accord:sweet:women:2020–25} 對 {accord:sweet:men:2020–25}，和白花一樣，成了鮮明的女性化特徵。果香與香草也走上同一條路。<mark>甜，成了女香的新標記。</mark>`,
   ],
   [
     `Other accords switched sides or lost their gender. <strong>Amber</strong> was more common in women’s perfumes in the 1970s and 80s ({accord:amber:women:1970–89} vs {accord:amber:men:1970–89}); today it’s a men’s and unisex accord ({accord:amber:women:2020–25} vs {accord:amber:men:2020–25}). Green and powdery, once clear women’s codes, faded toward the middle, and citrus, a men’s staple, is drifting there too.`,
@@ -285,7 +285,7 @@ export const STORY = [
   ],
   [
     `All fragrances are genderless, if they’re right for you.`,
-    `只要適合你，每一款香水都沒有性別。`,
+    `香氣本來就沒有性別，有性別的是標籤。`,
   ],
   [
     `Reveal who they were made for`,
@@ -396,13 +396,5 @@ export const STORY = [
   [
     `Share of perfumes containing <span data-bind="note-name"></span>`,
     `含有<span data-bind="note-name"></span>的香水比例`,
-  ],
-  [
-    `About the Data`,
-    `關於資料`,
-  ],
-  [
-    `Sources`,
-    `資料來源`,
   ],
 ];

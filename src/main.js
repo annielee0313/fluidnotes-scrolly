@@ -20,7 +20,7 @@ import { setupPageExits, setReadTime } from './intro/pageExits.js';
 import { setupScrollGate } from './intro/scrollGate.js';
 import { setupScentFinder } from './explore/scentFinder.js';
 import { renderLogo } from './intro/logo.js';
-import { applyLanguage, dataNotes } from './i18n/index.js';
+import { applyLanguage } from './i18n/index.js';
 
 applyLanguage();
 
@@ -65,8 +65,7 @@ async function init() {
   const tip = document.querySelector('.tooltip');
   window.addEventListener('scroll', () => tip?.classList.remove('is-visible'), { passive: true });
 
-  document.querySelector('[data-bind="methods"]').innerHTML = dataNotes.map((n) => `<li>${n}</li>`).join('')
-    + data.meta.notes.map((n) => `<li lang="en">${n}</li>`).join('');
+  document.querySelector('[data-bind="methods"]').innerHTML = data.meta.notes.map((n) => `<li>${n}</li>`).join('');
 
   // the language links come back to the title page
   if (location.hash === '#lede') document.querySelector('#lede').scrollIntoView();

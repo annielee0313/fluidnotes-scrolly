@@ -113,14 +113,3 @@ export const MOODS = {
   // interaction
   alone: '獨自一人', none: '無', group: '群體',
 };
-
-/** the short Chinese summary shown above the English data notes */
-export const DATA_NOTES = [
-  '新香水數量來自 Parfumo（1900–2024，約 10 萬款）；香材、香調與投票來自 Fragrantica 全站資料（140,228 款，2026 年 9 月擷取，CC BY-NC-SA 4.0）。',
-  '性別標示採用 Fragrantica 目前的分類，老香水也是如此，不一定是當年上市時的標示。',
-  '一種香調的評分達到 50 分以上（滿分 100），就算是一款香水的主調。',
-  '「聞起來偏女性／偏男性」來自今日 Fragrantica 會員的投票，不代表當年的人怎麼想。',
-  '廣告中的人物、情緒與氛圍由 AI 標註（論文時期的廣告用 GPT-4o，2026 年新增的用 Claude）。',
-  '里程碑、廣告與香水以美國和歐洲為主，並未涵蓋台灣或亞洲其他地區。',
-  '以下的詳細說明與資料來源以英文呈現。',
-];
