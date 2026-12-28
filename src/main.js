@@ -1,3 +1,5 @@
+// adds .transition() to D3 selections; without this line the production build drops it
+import 'd3-transition';
 import './styles/tokens.css';
 import './styles/base.css';
 import { loadData } from './lib/data.js';
