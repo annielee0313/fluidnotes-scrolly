@@ -340,11 +340,14 @@
     <div class="finder__results" data-bind="finder-results" hidden>
       <ul class="finder__list" data-bind="finder-list"></ul>
       <p class="finder__summary" data-bind="finder-summary" aria-live="polite"></p>
-      <p class="finder__closer">All fragrances are genderless, if they’re right for you.</p>
       <div class="finder__actions">
         <button type="button" class="finder__btn" data-action="reveal">Reveal who they were made for</button>
         <button type="button" class="finder__btn finder__btn--quiet" data-action="again" hidden>Try another mix</button>
       </div>
+    </div>
+    <!-- the conclusion: fades in, one paragraph after the other, when it scrolls into view -->
+    <div class="finder__closer" data-bind="closer">
+      <p>Fluidnotes is yours to explore. Look back, trace the shifts, and follow the journey that brought us here.</p>
     </div>
   </section>
 

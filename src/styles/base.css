@@ -351,25 +351,26 @@ dialog.ad-modal::backdrop { background: rgb(0 0 0 / 0.5); }
 .finder__mood[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); }
 .finder__mood:disabled { opacity: 0.35; cursor: default; }
 .finder__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
-.finder__btn { border: 1px solid var(--color-ink); background: var(--color-ink); color: var(--color-bg); border-radius: 999px;
-  padding: var(--space-3) var(--space-6); cursor: pointer; font-size: var(--type-body); font-weight: var(--weight-bold); }
+.finder__btn { border: 1px solid var(--color-ink); background: var(--color-ink); color: var(--color-bg); border-radius: var(--radius);
+  padding: var(--space-2) var(--space-4); cursor: pointer; font-size: var(--type-body); }
 .finder__btn:disabled { opacity: 0.3; cursor: default; }
-.finder__btn--quiet { background: none; color: var(--color-ink); }
+.finder__btn--quiet { background: var(--color-surface); border-color: var(--color-rule); color: var(--color-ink); }
+.finder__btn--quiet:hover { border-color: var(--color-ink); }
 .finder__hint { flex-basis: 100%; margin: 0; font-size: var(--type-small); color: var(--color-ink-muted); }
 .finder__results { margin-top: var(--space-12); scroll-margin-top: var(--space-8); }
-.finder__list { list-style: none; padding: 0; margin: 0 auto; max-width: 60rem; text-align: left;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-4); }
+.finder__list { list-style: none; padding: 0; margin: 0 auto; max-width: 45rem; text-align: left;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
 .finder__card { --fold-color: var(--color-rule); background: var(--color-surface); box-shadow: var(--shadow-card);
-  border-radius: var(--radius); padding: var(--space-6) var(--space-6) var(--space-8); --fold: 2.5rem; }
+  border-radius: var(--radius); padding: var(--space-4) var(--pad-x); --pad-x: var(--space-4); --fold: 1.5rem; }
 .finder__card::after { transition: width 300ms ease, background 500ms var(--ease); }
 .finder__brand { margin: 0; font-size: var(--type-small); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--color-ink-muted); }
-.finder__name { margin: var(--space-1) 0 0; font-size: var(--type-sub); line-height: var(--leading-sub); }
-.finder__year { margin: 0 0 var(--space-3); font-size: var(--type-small); color: var(--color-ink-muted); }
-.finder__moods { list-style: none; padding: 0; margin: 0 0 var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.finder__name { margin: var(--space-1) 0 0; font-size: 1.125rem; line-height: 1.25; overflow-wrap: anywhere; }
+.finder__year { margin: 0 0 var(--space-2); font-size: var(--type-small); color: var(--color-ink-muted); }
+.finder__moods { list-style: none; padding: 0; margin: 0 0 var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .finder__moods li { font-size: var(--type-small); padding: 0.1em 0.6em; border-radius: 999px; border: 1px solid var(--color-rule); color: var(--color-ink-muted); }
 .finder__moods li.is-match { border-color: var(--color-ink); color: var(--color-ink); }
 .finder__notes { margin: 0; font-size: var(--type-small); color: var(--color-ink-muted); }
-.finder__label { margin: var(--space-4) 0 0; display: flex; align-items: center; gap: var(--space-2);
+.finder__label { margin: var(--space-3) 0 0; display: flex; align-items: center; gap: var(--space-2);
   font-size: var(--type-small); font-weight: var(--weight-bold); opacity: 0; transform: translateY(4px);
   transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
 .finder.is-revealed .finder__label { opacity: 1; transform: none; }
@@ -381,7 +382,14 @@ dialog.ad-modal::backdrop { background: rgb(0 0 0 / 0.5); }
 .finder.is-revealed .finder__card[data-g='men'] { --fold-color: var(--color-men); }
 .finder.is-revealed .finder__card[data-g='unisex'] { --fold-color: var(--color-unisex); }
 .finder.is-revealed .finder__card::after { width: calc(var(--fold) * 1.3); }
-@media (max-width: 600px) { .finder__card { --fold: 1.75rem; padding: var(--space-4) var(--space-4) var(--space-6); } }
+@media (max-width: 600px) {
+  .finder__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .finder__card { --fold: 1.25rem; --pad-x: var(--space-3); padding: var(--space-3) var(--pad-x); }
+  .finder__name { font-size: 1rem; }
+  .finder__moods li:not(.is-match) { display: none; } /* two columns: only the moods you picked */
+}
+/* keep the last lines clear of the opened fold (1.3 × --fold wide) */
+.finder__label, .finder__read { padding-right: calc(var(--fold) * 1.3 - var(--pad-x) + var(--space-2)); }
 /* stagger the reveal card by card */
 .finder.is-revealed .finder__card:nth-child(2) .finder__label, .finder.is-revealed .finder__card:nth-child(2)::after { transition-delay: 120ms; }
 .finder.is-revealed .finder__card:nth-child(3) .finder__label, .finder.is-revealed .finder__card:nth-child(3)::after { transition-delay: 240ms; }
@@ -390,12 +398,13 @@ dialog.ad-modal::backdrop { background: rgb(0 0 0 / 0.5); }
 .finder.is-revealed .finder__card:nth-child(6) .finder__label, .finder.is-revealed .finder__card:nth-child(6)::after { transition-delay: 600ms; }
 .finder__summary { max-width: 34rem; margin: var(--space-8) auto 0; text-wrap: balance; }
 .finder__summary:empty { display: none; }
-/* the thesis's closing line, shown once the labels are revealed */
-.finder__closer { display: none; margin: var(--space-8) auto 0; max-width: 30rem; font-family: var(--font-display);
-  font-size: var(--type-title); line-height: var(--leading-title); letter-spacing: var(--tracking-display); color: var(--color-ink); text-wrap: balance; }
-.finder.is-revealed .finder__closer { display: block; animation: finder-closer 1000ms var(--ease) 700ms both; }
+/* the conclusion: always there, revealed one paragraph after the other on scroll (scentFinder.js) */
+.finder__closer { margin: var(--space-section) auto 0; max-width: 32rem; font-family: var(--font-display);
+  font-size: var(--type-sub); line-height: 1.5; color: var(--color-ink); }
+.finder__closer p { margin: 0; text-wrap: balance; opacity: 0; }
+.finder__closer.is-in p { animation: finder-closer 1000ms var(--ease) 200ms both; }
 @keyframes finder-closer { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .finder.is-revealed .finder__closer { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .finder__closer p, .finder__closer.is-in p { animation: none; opacity: 1; } }
 .finder__summary strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--type-sub); line-height: var(--leading-sub); margin-bottom: var(--space-2); }
 @media (prefers-reduced-motion: reduce) {
   .finder__card::after, .finder__label { transition: none !important; }
@@ -434,12 +443,15 @@ dialog.ad-modal::backdrop { background: rgb(0 0 0 / 0.5); }
 
 /* Part 1: history prelude */
 .history-fig { gap: var(--space-2); }
-.history__stage { position: relative; flex: 0 0 auto; height: calc(40svh + var(--space-16)); display: flex; }
+.history__stage { position: relative; flex: 0 0 auto; height: calc(40svh + 5rem); display: flex; }
 .history__objects { flex: 1; display: flex; gap: var(--space-4); align-items: flex-start; }
 .hist-obj { margin: 0; flex: 0 1 auto; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: var(--space-2); animation: hist-in 600ms var(--ease) both; }
 .hist-obj + .hist-obj { animation-delay: 150ms; }
 .hist-obj__frame img { display: block; max-width: 100%; max-height: 40svh; border-radius: var(--radius); }
-.hist-obj figcaption { font-size: var(--type-small); line-height: var(--leading-small); color: var(--color-ink-muted); }
+/* width 0 + min-width 100%: the photo alone sets the width, the caption wraps to fit it */
+.hist-obj figcaption { width: 0; min-width: 100%; font-size: var(--type-small); line-height: var(--leading-small); color: var(--color-ink-muted); }
+.hist-obj figcaption strong, .hist-obj figcaption span { display: block; }
+.hist-obj figcaption a { white-space: nowrap; }
 .hist-obj figcaption strong { color: var(--color-ink); font-weight: var(--weight-bold); }
 @keyframes hist-in { from { opacity: 0; transform: translateY(0.5rem); } }
 @media (prefers-reduced-motion: reduce) { .hist-obj { animation: none; } }
@@ -463,8 +475,12 @@ dialog.ad-modal::backdrop { background: rgb(0 0 0 / 0.5); }
   .axis text, .chart text { font-size: var(--type-small); }
   .figure__big { font-size: var(--type-sub); }
   /* Part 1: keep the objects and the time line in the top half, above the step cards */
-  .history__stage { height: 34svh; }
+  .history__stage { height: calc(24svh + 5.25rem); } /* photo plus a four-line caption */
   .hist-obj__frame img { max-height: 24svh; }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .history__stage { height: calc(21svh + 5.25rem); }
+  .hist-obj__frame img { max-height: 21svh; }
 }
 @media (max-width: 47.99rem) {
   /* the tight title tracking runs words together at phone sizes */

@@ -60,6 +60,15 @@ export function setupScentFinder(root) {
   }));
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '800px 0px' }).observe(root);
 
+  // the conclusion fades in when it is properly on screen; it steps aside while
+  // six unrevealed cards are up, then plays again after the reveal
+  const closer = root.querySelector('[data-bind="closer"]');
+  const closerSeen = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { closer.classList.add('is-in'); closerSeen.disconnect(); }
+  }, { threshold: 0.4 });
+  const playCloser = () => { closer.hidden = false; closer.classList.remove('is-in'); closerSeen.disconnect(); closerSeen.observe(closer); };
+  playCloser();
+
   chipsEl.innerHTML = MOODS.map((m) =>
     `<button type="button" class="finder__mood" data-mood="${m.id}" aria-pressed="false">${t(m.label)}</button>`).join('');
 
@@ -141,17 +150,20 @@ export function setupScentFinder(root) {
       listEl.innerHTML = '';
       summaryEl.textContent = t('Nothing matched that mix. Try a different combination.');
       resultsEl.hidden = false; revealBtn.hidden = true; againBtn.hidden = false;
+      closer.hidden = false;
       return;
     }
     listEl.innerHTML = found.map(card).join('');
     listEl.dataset.counts = JSON.stringify(found.reduce((c, it) => ({ ...c, [it.g]: (c[it.g] || 0) + 1 }), {}));
     listEl.dataset.misread = String(found.filter(misread).length);
     resultsEl.hidden = false; revealBtn.hidden = false; againBtn.hidden = true;
+    closer.hidden = true;
     resultsEl.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
 
   revealBtn.addEventListener('click', () => {
     root.classList.add('is-revealed');
+    playCloser();
     revealBtn.hidden = true; againBtn.hidden = false;
     const counts = JSON.parse(listEl.dataset.counts || '{}');
     const off = +(listEl.dataset.misread || 0);

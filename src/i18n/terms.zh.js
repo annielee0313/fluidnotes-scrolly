@@ -17,7 +17,7 @@ export const UI = {
   'Ancient Egypt': '古埃及', 'Greece and Rome': '希臘與羅馬', 'The Islamic world': '伊斯蘭世界', Europe: '歐洲', 'The split': '分家',
   'c. 3000–30 BCE': '約西元前 3000–30 年', 'c. 600 BCE–400 CE': '約西元前 600 年–西元 400 年', 'c. 800–1200': '約 800–1200 年', '1600s–1700s': '十七至十八世紀', '1800s': '十九世紀',
   '3000 BCE': '西元前 3000', '600 BCE': '西元前 600',
-  'Ointment jar inscribed with the name of King Pepi I': '刻有國王 Pepi I 名字的香膏罐', 'Unguent vase of Queen Kiya': '王后 Kiya 的香膏瓶',
+  'Ointment jar of King Pepi I': '國王 Pepi I 的香膏罐', 'Unguent vase of Queen Kiya': '王后 Kiya 的香膏瓶',
   'Aryballos (oil flask), Corinth': '科林斯的小油瓶（aryballos）', 'Glass perfume bottle, Roman': '羅馬玻璃香水瓶', 'Glass bottle, Islamic world': '伊斯蘭世界的玻璃瓶',
   'Perfume bottle, Europe': '歐洲香水瓶', 'Perfume bottle, American or French': '美國或法國香水瓶',
   'c. 2289–2255 BCE': '約西元前 2289–2255 年', 'c. 1347–1330 BCE': '約西元前 1347–1330 年', 'c. 595–570 BCE': '約西元前 595–570 年', '1st century CE': '西元一世紀', '10th–11th century': '十至十一世紀', '1760s': '1760 年代', '1840–50': '1840–50 年',

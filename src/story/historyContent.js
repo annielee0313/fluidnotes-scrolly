@@ -9,7 +9,7 @@ export const MOMENTS = [
   {
     key: 'egypt', start: '3000 BCE', era: 'Ancient Egypt', dates: 'c. 3000–30 BCE',
     objects: [
-      { id: 543933, src: 'history/met-543933.jpg', title: 'Ointment jar inscribed with the name of King Pepi I', date: 'c. 2289–2255 BCE' },
+      { id: 543933, src: 'history/met-543933.jpg', title: 'Ointment jar of King Pepi I', date: 'c. 2289–2255 BCE' },
       { id: 544530, src: 'history/met-544530.jpg', title: 'Unguent vase of Queen Kiya', date: 'c. 1347–1330 BCE' },
     ],
   },

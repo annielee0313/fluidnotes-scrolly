@@ -81,7 +81,7 @@ export function setupHistory() {
     objectsEl.innerHTML = m.objects.map((o) => `
       <figure class="hist-obj">
         <div class="hist-obj__frame"><img src="${import.meta.env.BASE_URL}${o.src}" alt="${esc(t(o.title))}"></div>
-        <figcaption><strong>${esc(t(o.title))}</strong>${isZh ? '，' : ', '}${esc(t(o.date))}${isZh ? '。' : '. '}<a href="${o.url}" target="_blank" rel="noopener">${t('The Met')}</a></figcaption>
+        <figcaption><strong>${esc(t(o.title))}</strong><span>${esc(t(o.date))}${isZh ? '，' : ', '}<a href="${o.url}" target="_blank" rel="noopener">${t('The Met')}</a></span></figcaption>
       </figure>`).join('');
   }
 

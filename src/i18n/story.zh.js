@@ -284,8 +284,8 @@ export const STORY = [
     `找出我的六款`,
   ],
   [
-    `All fragrances are genderless, if they’re right for you.`,
-    `香氣本來就沒有性別，有性別的是標籤。`,
+    `Fluidnotes is yours to explore. Look back, trace the shifts, and follow the journey that brought us here.`,
+    `Fluidnotes 接下來交給你探索。回頭看看，找出那些轉變，也看看我們是怎麼一路走到今天的。`,
   ],
   [
     `Reveal who they were made for`,
